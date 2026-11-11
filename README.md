@@ -2,7 +2,7 @@
 
 Interactieve webapplicatie + CMS voor de tentoonstelling *Ontmoet de Oudegracht* (maart 2027) van Het Utrechts Archief, rond de filmopname uit 1929 van de Oudegracht (Gaardbrug → Bezembrug).
 
-**Team:** _teamnaam volgt_ · solo, 3e jaars Webdevelopment
+**Team:** Snelle Boot · solo, 3e jaars Webdevelopment
 **Oplevering:** maandag 7 december 2026, 10:00, Het Utrechts Archief
 
 ## Structuur

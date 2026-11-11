@@ -6,7 +6,7 @@
 | **Datum** | 11 november 2026 |
 | **Geldig tot** | 11 december 2026 |
 | **Aan** | Het Utrechts Archief, t.a.v. Ellen Blom, Hamburgerstraat 28, 3512 NS Utrecht |
-| **Van** | _teamnaam_ (Webdevelopment, 3e jaar) |
+| **Van** | Snelle Boot (Webdevelopment, 3e jaar) |
 | **Betreft** | Interactieve webapplicatie en CMS voor de tentoonstelling *Ontmoet de Oudegracht* |
 
 Beste Ellen,

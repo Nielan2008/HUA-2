@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Opdrachtgever** | Het Utrechts Archief (HUA), Ellen Blom, educator |
-| **Opdrachtnemer** | _teamnaam_ (solo, 3e jaars Webdevelopment) |
+| **Opdrachtnemer** | Snelle Boot (solo, 3e jaars Webdevelopment) |
 | **Datum briefing** | 28 oktober 2026, toelichting 11 november 2026 |
 | **Oplevering** | maandag 7 december 2026, 10:00–12:00, auditorium HUA, Hamburgerstraat 28, Utrecht |
 
