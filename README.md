@@ -29,3 +29,4 @@ src/admin/     CMS voor medewerkers (PHP/MySQL)
 ## Documenten
 
 - [Debriefing](docs/debriefing.md)
+- [Technisch ontwerp](docs/technisch-ontwerp.md)

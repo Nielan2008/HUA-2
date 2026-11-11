@@ -1,0 +1,4 @@
+graphify-out/
+src/includes/config.php
+src/uploads/*
+!src/uploads/.gitkeep
