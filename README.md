@@ -30,3 +30,5 @@ src/admin/     CMS voor medewerkers (PHP/MySQL)
 
 - [Debriefing](docs/debriefing.md)
 - [Technisch ontwerp](docs/technisch-ontwerp.md)
+- [Plan van aanpak](docs/plan-van-aanpak.md)
+- [Offerte](docs/offerte.md)
