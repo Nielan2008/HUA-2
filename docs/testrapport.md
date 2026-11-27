@@ -77,7 +77,7 @@ Uitgevoerd met curl en in de browser.
 
 ## 4b. Beveiliging
 
-Uitgevoerd met `bash tests/security.sh` (51 aanvallen, alle geslaagd) en `php tests/totp.test.php`. Onderdelen: afgeschermde bestanden, SQL-injectie, brute force per IP en per account, geen informatie over bestaande accounts (melding en reactietijd), CSRF, sessie-overname, beveiligingsheaders, rechten omzeilen met "element inspecteren", wachtwoord vergeten (eenmalig, gehashte token, Host-header), 2FA (replay, raden, verplicht na wachtwoord) en het beëindigen van sessies na een wachtwoordwijziging. Details en gevonden problemen: [beveiliging.md](beveiliging.md).
+Uitgevoerd met `bash tests/security.sh` (55 aanvallen, alle geslaagd) en `php tests/totp.test.php`. Onderdelen: afgeschermde bestanden, SQL-injectie, brute force per IP en per account, geen informatie over bestaande accounts (melding en reactietijd), CSRF, sessie-overname, beveiligingsheaders, rechten omzeilen met "element inspecteren", wachtwoord vergeten (eenmalig, gehashte token, Host-header), 2FA (replay, raden, verplicht na wachtwoord) en het beëindigen van sessies na een wachtwoordwijziging. Details en gevonden problemen: [beveiliging.md](beveiliging.md).
 
 ## 5. Toegankelijkheid
 

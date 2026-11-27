@@ -2,16 +2,18 @@
 
 Versie 1.0 · 27 november 2026 · hoort bij het [technisch ontwerp](technisch-ontwerp.md) §8
 
+B12–B15 kwamen uit een tweede, automatische review van de eerste oplossingen.
+
 Dit document beschrijft de beveiligingsaudit van het CMS, wat er gevonden is, hoe het is opgelost en hoe je het zelf opnieuw test.
 
 ## 1. Opnieuw testen
 
 ```
-bash tests/security.sh        # 51 aanvallen op het CMS; zet daarna de database terug naar seed.sql
+bash tests/security.sh        # 55 aanvallen op het CMS; zet daarna de database terug naar seed.sql
 php tests/totp.test.php       # 2FA-codes tegen de officiële testwaarden uit RFC 6238
 ```
 
-Laatste resultaat: **51 geslaagd, 0 mislukt**. Draai het script alleen op een testdatabase.
+Laatste resultaat: **55 geslaagd, 0 mislukt**. Draai het script alleen op een testdatabase.
 
 ## 2. Gevonden bij de audit en opgelost
 
@@ -28,6 +30,10 @@ Laatste resultaat: **51 geslaagd, 0 mislukt**. Draai het script alleen op een te
 | B9 | Laag | Geen Content-Security-Policy. | Strenge CSP op CMS, webapp en uploads: alleen eigen scripts, geen inline scripts, geen frames. |
 | B10 | Laag | Een beheerder kon zijn eigen wachtwoord via *Gebruikers* wijzigen zonder het huidige wachtwoord. | Eigen account alleen via *Mijn account*, met huidig wachtwoord. |
 | B11 | Laag | E-mailadressen langer dan 190 tekens gaven een databasefout. Gemanipuleerde quizvelden werden opgeslagen. | Lengte gecontroleerd; zoekopdrachten slaan altijd antwoord 0 op. |
+| B12 | Middel | Na een geslaagde login werden ook de mislukte pogingen van dat IP-adres gewist. Een aanvaller kon zo tussendoor met een eigen account inloggen en de teller voor andere accounts op nul zetten. | Alleen de pogingen op het account dat inlogt worden gewist; tellers per IP verlopen vanzelf. |
+| B13 | Middel | Op *Mijn account* werden het huidige wachtwoord en 2FA-codes zonder limiet gecontroleerd. Met een overgenomen sessie kon iemand het wachtwoord raden of 2FA uitzetten. | Zelfde limieten als bij inloggen; bij te veel fouten wordt de sessie uitgelogd. |
+| B14 | Laag | Twee gelijktijdige verzoeken met dezelfde 2FA-code konden allebei slagen (race condition). | De gebruikte code wordt atomair vastgelegd (`UPDATE … WHERE totp_last_step < ?`); alleen het eerste verzoek slaagt. |
+| B15 | Laag | 2FA aanzetten vroeg niet om het wachtwoord. Wie een open sessie overneemt, kon 2FA aanzetten met een eigen telefoon en de eigenaar buitensluiten. | Aanzetten vraagt nu ook het huidige wachtwoord. |
 
 ## 3. Tweestapsverificatie (2FA)
 

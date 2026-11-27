@@ -52,7 +52,7 @@ Al een database met content? Gebruik dan `src/database/migratie-beveiliging.sql`
 ```
 node tests/route.test.mjs       # koppeling film en kaart
 php tests/totp.test.php         # 2FA-codes (RFC 6238)
-bash tests/security.sh          # 51 aanvallen op het CMS (alleen op een testdatabase)
+bash tests/security.sh          # 55 aanvallen op het CMS (alleen op een testdatabase)
 ```
 
 Het volledige testrapport staat in [docs/testrapport.md](docs/testrapport.md).

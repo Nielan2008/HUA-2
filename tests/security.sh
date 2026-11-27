@@ -62,6 +62,14 @@ r=$(login bf2 "$EDITOR" "$EDITOR_PW")
 check "10 pogingen vanaf wisselende IP's blokkeren het account" '[[ $r != *index.php* ]]'
 sql "DELETE FROM login_attempts"
 
+sql "DELETE FROM login_attempts"
+for i in 1 2 3 4; do login bf3 "$EDITOR" "fout$i" >/dev/null; done
+login own "$ADMIN" "$NEW_PW" >/dev/null   # aanvaller logt tussendoor in met een eigen account
+login bf3 "$EDITOR" "fout5" >/dev/null
+r=$(login bf3 "$EDITOR" "$EDITOR_PW")
+check "inloggen met een eigen account zet de IP-teller niet op nul" '[[ $r != *index.php* ]]'
+sql "DELETE FROM login_attempts"
+
 echo "5. Geen informatie over bestaande accounts"
 m1=$(t=$(tok e1 "$BASE/login.php"); curl -s -b "$TMP/e1" -d "csrf=$t&email=bestaat.niet@hua.local&password=x" "$BASE/login.php" | grep -o 'role="alert"[^<]*>[^<]*')
 m2=$(t=$(tok e2 "$BASE/login.php"); curl -s -b "$TMP/e2" -d "csrf=$t&email=$EDITOR&password=x" "$BASE/login.php" | grep -o 'role="alert"[^<]*>[^<]*')
@@ -140,10 +148,12 @@ t=$(tok a "$BASE/account.php")
 page=$(curl -s -b "$TMP/a" -c "$TMP/a" -L -d "csrf=$t&action=2fa_start" "$BASE/account.php")
 secret=$(grep -o 'secret=[A-Z2-7]*' <<<"$page" | head -1 | cut -d= -f2)
 check "QR/sleutel getoond bij instellen" '[[ ${#secret} == 32 ]]'
-curl -s -b "$TMP/a" -o /dev/null -d "csrf=$t&action=2fa_confirm&code=000000" "$BASE/account.php"
+curl -s -b "$TMP/a" -o /dev/null --data-urlencode "csrf=$t" -d action=2fa_confirm --data-urlencode "current=$NEW_PW" -d "code=000000" "$BASE/account.php"
 check "verkeerde bevestigingscode zet 2FA niet aan" '[[ $(sql "SELECT totp_secret IS NULL FROM users WHERE id=1") == 1 ]]'
-curl -s -b "$TMP/a" -o /dev/null -d "csrf=$t&action=2fa_confirm&code=$(totp_now "$secret")" "$BASE/account.php"
-check "goede code zet 2FA aan" '[[ $(sql "SELECT totp_secret FROM users WHERE id=1") == "$secret" ]]'
+curl -s -b "$TMP/a" -o /dev/null --data-urlencode "csrf=$t" -d action=2fa_confirm --data-urlencode "current=fout" -d "code=$(totp_now "$secret")" "$BASE/account.php"
+check "2FA aanzetten zonder juist wachtwoord lukt niet" '[[ $(sql "SELECT totp_secret IS NULL FROM users WHERE id=1") == 1 ]]'
+curl -s -b "$TMP/a" -o /dev/null --data-urlencode "csrf=$t" -d action=2fa_confirm --data-urlencode "current=$NEW_PW" -d "code=$(totp_now "$secret")" "$BASE/account.php"
+check "goede code + wachtwoord zet 2FA aan" '[[ $(sql "SELECT totp_secret FROM users WHERE id=1") == "$secret" ]]'
 r=$(login z "$ADMIN" "$NEW_PW")
 check "wachtwoord alleen is niet genoeg: door naar stap 2" '[[ $r == *login-2fa.php* ]]'
 c=$(curl -s -b "$TMP/z" -o /dev/null -w "%{redirect_url}" "$BASE/index.php")
@@ -164,6 +174,17 @@ t=$(tok z2 "$BASE/login-2fa.php")
 r=$(curl -s -b "$TMP/z2" -c "$TMP/z2" -o /dev/null -w "%{redirect_url}" -d "csrf=$t&code=$(totp_now "$secret" 1)" "$BASE/login-2fa.php")
 check "na 5 foute codes geblokkeerd (codes raden kan niet)" '[[ $r != *index.php* ]]'
 sql "DELETE FROM login_attempts"
+
+echo "9b. Mijn account: wachtwoord raden met een overgenomen sessie"
+t=$(tok z "$BASE/account.php")
+for i in 1 2 3 4 5; do curl -s -b "$TMP/z" -c "$TMP/z" -o /dev/null -d "csrf=$t&action=password&current=gok$i&password=x&password2=x" "$BASE/account.php"; done
+c=$(curl -s -b "$TMP/z" -c "$TMP/z" -o /dev/null -w "%{redirect_url}" -d "csrf=$t&action=2fa_off&current=gok6&code_off=000000" "$BASE/account.php")
+check "na 5 foute wachtwoorden op Mijn account uitgelogd" '[[ $c == *login.php* ]]'
+check "2FA staat nog aan" '[[ $(sql "SELECT totp_secret IS NOT NULL FROM users WHERE id=1") == 1 ]]'
+sql "DELETE FROM login_attempts"
+sleep $(( 30 - $(date +%s) % 30 + 1 ))
+login z "$ADMIN" "$NEW_PW" >/dev/null; t=$(tok z "$BASE/login-2fa.php")
+curl -s -b "$TMP/z" -c "$TMP/z" -o /dev/null -d "csrf=$t&code=$(totp_now "$secret")" "$BASE/login-2fa.php"
 
 echo "10. Wachtwoordwijziging beëindigt andere sessies"
 t=$(tok z "$BASE/account.php")

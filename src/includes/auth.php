@@ -134,7 +134,12 @@ function verify_2fa(string $code): string
         record_attempt('2fa', $user['email']);
         return 'Deze code klopt niet. Kijk in je authenticator-app en probeer het opnieuw.';
     }
-    query('UPDATE users SET totp_last_step = ? WHERE id = ?', [$step, $id]);
+    // Atomair vastleggen: bij twee gelijktijdige verzoeken met dezelfde code wint er maar één.
+    $claimed = query('UPDATE users SET totp_last_step = ? WHERE id = ? AND (totp_last_step IS NULL OR totp_last_step < ?)', [$step, $id, $step])->rowCount();
+    if ($claimed === 0) {
+        record_attempt('2fa', $user['email']);
+        return 'Deze code is al gebruikt. Wacht op de volgende code in je app.';
+    }
     unset($_SESSION['2fa_user'], $_SESSION['2fa_since']);
     complete_login((int)$id);
     return '';
@@ -147,7 +152,9 @@ function complete_login(int $id): void
     $_SESSION['user_id'] = $id;
     $_SESSION['pw'] = pw_fingerprint($hash);
     $_SESSION['last_seen'] = time();
-    query("DELETE FROM login_attempts WHERE kind IN ('login', '2fa') AND (ip = ? OR email = (SELECT email FROM users WHERE id = ?))", [client_ip(), $id]);
+    // Alleen de pogingen op dít account wissen. Tellers per IP verlopen vanzelf, anders kan een aanvaller
+    // ze op nul zetten door tussendoor met een eigen account in te loggen.
+    query("DELETE FROM login_attempts WHERE kind IN ('login', '2fa') AND email = (SELECT LOWER(email) FROM users WHERE id = ?)", [$id]);
     query('UPDATE users SET last_login = NOW() WHERE id = ?', [$id]);
     audit('login', 'user', $id);
 }
