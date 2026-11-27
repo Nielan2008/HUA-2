@@ -113,3 +113,4 @@ Uitgevoerd met `bash tests/security.sh` (55 aanvallen, alle geslaagd) en `php te
 | Pagina zoomde per ongeluk bij dubbeltik/knijpen op touch | Standaard browsergedrag | `touch-action: pan-x pan-y`; kaart houdt eigen zoom |
 | Voorgelezen knopnaam bevatte niet de zichtbare tekst (WCAG 2.5.3, spraakbediening) | `aria-label` week af van de zichtbare tekst | Zichtbare tekst + verborgen actie ("…, vaar erheen"); axe/Lighthouse zonder fouten |
 | Op een laptop met muis oogde de app nog steeds ingezoomd | Alle maten waren afgestemd op vingers op een digibord | Met muis/touchpad (`pointer: fine`) compactere maten; met touch blijven de grote aanraakdoelen |
+| Kaarttegels toonden "Access blocked" van OpenStreetMap | De nieuwe header `Referrer-Policy: same-origin` stuurde geen Referer mee; OSM eist die | Alleen de kaarttegels sturen het domein mee (`strict-origin-when-cross-origin`); de rest blijft `same-origin` |

@@ -5,6 +5,8 @@ import { trailUntil } from './route.js';
 export function createMap(el, { onSelect, label }) {
   const map = L.map(el, { zoomSnap: 0.5 }).setView([52.091, 5.119], 16);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    // OSM eist een Referer; alleen het domein, geen pad (de rest van de site blijft 'same-origin')
+    referrerPolicy: 'strict-origin-when-cross-origin',
     maxZoom: 19,
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(map);
