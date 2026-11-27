@@ -13,6 +13,7 @@ De volledige geschiedenis staat in de commits (`git log`). Hier de hoofdlijnen p
 | 27 nov 2026 | Feedback: responsive, touch, punten in de film | Schaal op schermgrootte, paneel onder de kaart, geen per-ongeluk-zoom op touch; klikbare punten in de film, in te stellen in het CMS door in de film te tikken |
 | 27 nov 2026 | Beveiligingsaudit CMS | 11 problemen gevonden en opgelost (o.a. `.git` openbaar, foutmeldingen zichtbaar, brute force per account); 2FA, wachtwoord vergeten, verplicht eigen wachtwoord; 51 geautomatiseerde aanvalstests |
 | 27 nov 2026 | Eigen concept "patrijspoort" | Kaart over het hele scherm in sepia, film in een rond scheepsraampje, kaart vaart mee met de boot, vaarlijn als voortgang; onderscheidend ten opzichte van de standaardindeling film \| kaart |
+| 27 nov 2026 | Film groter, achtergrond naar keuze | Film in een groot 4:3-raam; in het CMS kiezen tussen OpenStreetMap en een eigen afbeelding (historische kaart), geplaatst met twee versleepbare hoeken |
 
 ## Gebruik van AI
 

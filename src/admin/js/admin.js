@@ -89,3 +89,48 @@ if (qrEl && window.qrcode) {
   img.alt = '';
   qrEl.append(img);
 }
+
+// Eigen achtergrond (bijv. historische kaart) op de kaart leggen met twee versleepbare hoeken.
+const bgEl = document.getElementById('bg-map');
+if (bgEl && window.L) {
+  const map = L.map(bgEl).setView([52.091, 5.119], 15);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    referrerPolicy: 'strict-origin-when-cross-origin', maxZoom: 19,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(map);
+  const route = JSON.parse(bgEl.dataset.route || '[]').map(p => [Number(p[1]), Number(p[2])]);
+  const line = route.length ? L.polyline(route, { color: '#008899', weight: 5 }).addTo(map) : null;
+  const input = document.getElementById('map_bounds');
+  const opacity = document.getElementById('bg-opacity');
+  const corner = L.divIcon({ className: 'bg-corner', iconSize: [28, 28] });
+  let overlay = null, nw = null, se = null;
+
+  const defaultBounds = () => (line ? line.getBounds().pad(0.3) : map.getBounds().pad(-0.2));
+  const save = () => {
+    const b = L.latLngBounds(nw.getLatLng(), se.getLatLng());
+    overlay.setBounds(b);
+    input.value = JSON.stringify([[b.getSouth(), b.getWest()], [b.getNorth(), b.getEast()]].map(p => p.map(n => +n.toFixed(6))));
+  };
+  const show = (url, bounds) => {
+    const b = bounds || defaultBounds();
+    if (overlay) overlay.setUrl(url); else overlay = L.imageOverlay(url, b, { opacity: opacity.value / 100 }).addTo(map);
+    if (!nw) {
+      nw = L.marker(b.getNorthWest(), { draggable: true, icon: corner, title: 'Hoek linksboven' }).addTo(map).on('drag', save);
+      se = L.marker(b.getSouthEast(), { draggable: true, icon: corner, title: 'Hoek rechtsonder' }).addTo(map).on('drag', save);
+    }
+    save();
+    map.fitBounds(L.latLngBounds(nw.getLatLng(), se.getLatLng()), { padding: [30, 30] });
+  };
+
+  let saved = null;
+  try { const v = JSON.parse(bgEl.dataset.bounds || 'null'); if (v) saved = L.latLngBounds(v); } catch { /* geen geldige plaats */ }
+  if (bgEl.dataset.image) show(bgEl.dataset.image, saved);
+  else if (line) map.fitBounds(line.getBounds(), { padding: [30, 30] });
+
+  // Gekozen bestand meteen laten zien, nog voor het opslaan
+  document.getElementById('map_image').addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (f) show(URL.createObjectURL(f), overlay ? overlay.getBounds() : null);
+  });
+  opacity.addEventListener('input', () => overlay?.setOpacity(opacity.value / 100));
+}

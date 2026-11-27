@@ -5,12 +5,12 @@
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
-# Cache. Geen build-stap, dus eigen CSS/JS/JSON zonder versienummer: kort cachen en daarna
-# met ETag controleren, zodat een nieuwe versie direct zichtbaar is. Vaste bibliotheken en
+# Cache. Geen build-stap, dus eigen CSS/JS/JSON zonder versienummer: altijd even navragen (ETag,
+# antwoord 304 van een paar bytes), zodat een nieuwe versie direct zichtbaar is zonder Ctrl+F5. Vaste bibliotheken en
 # afbeeldingen veranderen niet: een jaar cachen.
 <IfModule mod_headers.c>
   <FilesMatch "\.(css|js|json|html)$">
-    Header set Cache-Control "public, max-age=300, must-revalidate"
+    Header set Cache-Control "no-cache"
   </FilesMatch>
   <FilesMatch "\.(svg|png|jpe?g|webp|ico)$">
     Header set Cache-Control "public, max-age=2592000"

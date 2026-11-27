@@ -20,7 +20,7 @@ header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: same-origin');
 header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
-header("Content-Security-Policy: default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; media-src 'self'; "
+header("Content-Security-Policy: default-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self'; "
     . "script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
 header('Cache-Control: no-store');            // na uitloggen geen CMS-pagina's uit de cache met de terugknop
 if (!empty($_SERVER['HTTPS'])) header('Strict-Transport-Security: max-age=31536000');

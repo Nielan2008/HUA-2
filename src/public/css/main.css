@@ -76,6 +76,7 @@ img { max-width: 100%; }
 #map { position: absolute; inset: 0; background: #e9dfc8; }
 /* Kaart in 1929-tinten: warm sepia, iets minder verzadigd */
 #map .leaflet-tile-pane { filter: sepia(.55) saturate(.7) contrast(.95) brightness(1.04); }
+#map.own-image { background: #d8ccb0; }   /* rand rond een eigen afbeelding */
 /* Zachte rand zodat het scherm als een oude kaart oogt */
 .mapwrap::after {
   content: ""; position: absolute; inset: 0; z-index: 450; pointer-events: none;

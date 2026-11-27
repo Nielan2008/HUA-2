@@ -51,6 +51,8 @@ Versie 1.0 · 27 november 2026 · hoort bij het [technisch ontwerp](technisch-on
 | T20 | C1 | CMS: tik in de film om het punt te plaatsen; één veld leeg of > 100 | Waarden ingevuld en marker getoond; foutmelding; leeg = geen punt | Geslaagd |
 | T21 | M6 | Laptop 1536×720 (Windows 125%), muis | Compacte weergave: tekst 14px, knoppen 40px, alles past zonder scrollen | Geslaagd |
 | T22 | M5 | Digibord 1920×1080, touch | Grote weergave blijft: tekst 20px, knoppen 64px | Geslaagd |
+| T23 | C1 | CMS: eigen afbeelding als kaart kiezen zonder afbeelding / met plaats buiten Utrecht / met PHP-bestand als .png / met geldige afbeelding | Melding / melding / "niet toegestaan" / opgeslagen, standaard over de vaarroute gelegd | Geslaagd |
+| T24 | M2 | App met eigen afbeelding | Afbeelding als kaart, geen OSM-tegels, bron rechtsonder als tekst (HTML ge-escaped) | Geslaagd |
 
 ## 4. Functionele tests CMS
 

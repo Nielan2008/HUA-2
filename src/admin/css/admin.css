@@ -36,11 +36,12 @@ legend { font-weight: 700; font-size: 1.1em; padding: 0 .3rem; }
 label { display: block; margin: .9rem 0 .25rem; font-weight: 700; }
 label.check { display: flex; gap: .5rem; align-items: center; font-weight: 400; }
 .hint { color: var(--grijs); font-weight: 400; font-size: .9em; }
-input:not([type=checkbox]):not([type=file]), select, textarea {
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]), select, textarea {
   width: 100%; padding: .55rem .7rem; font: inherit; color: inherit;
   border: 2px solid var(--grijs); border-radius: 4px; background: #fff;
 }
-input[type=checkbox] { width: 1.3rem; height: 1.3rem; }
+input[type=checkbox], input[type=radio] { width: 1.3rem; height: 1.3rem; flex: none; }
+input[type=range] { width: 100%; accent-color: var(--paars); }
 [aria-invalid="true"] { border-color: var(--rood) !important; }
 .field-error { margin: .25rem 0 0; color: var(--rood); font-weight: 700; }
 .field-error::before { content: "⚠ "; }
@@ -91,3 +92,7 @@ td form { margin: 0; }
 .qr-wrap { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
 .qr img { display: block; background: #fff; image-rendering: pixelated; }
 .secret { font-size: 1.15em; letter-spacing: .08em; background: var(--licht); padding: .2rem .4rem; }
+
+.bg-corner { background: var(--groenbeige); border: 4px solid var(--paars); border-radius: 50%; box-shadow: 0 0 0 3px #fff; cursor: move; }
+#bg-map { height: 420px; margin-top: .5rem; }
+fieldset h3 { margin: 1.25rem 0 .25rem; font-size: 1em; }

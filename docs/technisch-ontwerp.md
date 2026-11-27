@@ -138,6 +138,8 @@ De briefing beschrijft een film met een kaart ernaast. Om op te vallen tussen de
 - De strook onderin is een vaarlijn: water met boeien per plek en het bootje als voortgang.
 - Staand scherm en telefoon: raam bovenaan, infokaart onderaan, kaart ertussen.
 
+**Achtergrond naar keuze (CMS → Instellingen).** De beheerder kiest tussen OpenStreetMap en een eigen afbeelding, bijvoorbeeld een historische kaart uit het archief of een luchtfoto. De afbeelding wordt op de kaart gelegd door twee hoeken te verslepen, met een schuifje voor doorzichtigheid, tot de straten overeenkomen. Omdat de afbeelding zo aan echte coördinaten hangt, blijven de hotspots en de vaarroute op hun plek. In de app worden dan geen kaarttegels van OpenStreetMap meer geladen.
+
 Alle eisen uit de briefing blijven gelden: de kaart loopt live mee (M2), punten aantikken laat de film varen (M4), en alles is met touch te bedienen (M5).
 
 | Token | Waarde | Gebruik |

@@ -66,6 +66,11 @@ try {
             'intro_title' => setting('intro_title', $lang) ?: setting('intro_title', 'nl'),
             'intro_text' => setting('intro_text', $lang) ?: setting('intro_text', 'nl'),
             'colofon_text' => setting('colofon_text', $lang) ?: setting('colofon_text', 'nl'),
+            // Achtergrond: 'osm' of 'image' (eigen afbeelding met de hoeken [[zuid, west], [noord, oost]])
+            'map_mode' => setting('map_mode') === 'image' && setting('map_image') !== '' ? 'image' : 'osm',
+            'map_image' => setting('map_image'),
+            'map_bounds' => json_decode(setting('map_bounds') ?: 'null'),
+            'map_credit' => setting('map_credit'),
         ],
         'route' => $route,
         'hotspots' => $hotspots,

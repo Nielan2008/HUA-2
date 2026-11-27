@@ -87,6 +87,10 @@ function render() {
   const src = UPLOADS + encodeURIComponent(s.video_file);
   if (video.getAttribute('src') !== src) video.setAttribute('src', src);
 
+  map.setBackground({
+    mode: s.map_mode, bounds: s.map_bounds, credit: s.map_credit,
+    url: s.map_image ? UPLOADS + encodeURIComponent(s.map_image) : '',
+  });
   map.setData(content.route, content.hotspots);
   renderStops();
   active = null; // forceer opnieuw tonen in de nieuwe taal
