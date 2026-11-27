@@ -12,6 +12,7 @@ De volledige geschiedenis staat in de commits (`git log`). Hier de hoofdlijnen p
 | 27 nov 2026 | Testen en verbeteren | Unittest film-kaart, functionele tests app en CMS, Lighthouse 100 toegankelijkheid; vijf fouten gevonden en opgelost (zie [testrapport](testrapport.md) §7) |
 | 27 nov 2026 | Feedback: responsive, touch, punten in de film | Schaal op schermgrootte, paneel onder de kaart, geen per-ongeluk-zoom op touch; klikbare punten in de film, in te stellen in het CMS door in de film te tikken |
 | 27 nov 2026 | Beveiligingsaudit CMS | 11 problemen gevonden en opgelost (o.a. `.git` openbaar, foutmeldingen zichtbaar, brute force per account); 2FA, wachtwoord vergeten, verplicht eigen wachtwoord; 51 geautomatiseerde aanvalstests |
+| 27 nov 2026 | Eigen concept "patrijspoort" | Kaart over het hele scherm in sepia, film in een rond scheepsraampje, kaart vaart mee met de boot, vaarlijn als voortgang; onderscheidend ten opzichte van de standaardindeling film \| kaart |
 
 ## Gebruik van AI
 

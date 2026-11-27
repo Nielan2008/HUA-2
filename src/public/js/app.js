@@ -1,5 +1,5 @@
 // Ontmoet de Oudegracht — hoofdscript van de webapp.
-import { positionAt, activeHotspot, neighbour, containRect } from './route.js';
+import { positionAt, activeHotspot, neighbour, coverRect, clampToCircle } from './route.js';
 import { createMap } from './map.js';
 import { createQuiz } from './quiz.js';
 
@@ -7,7 +7,8 @@ const $ = id => document.getElementById(id);
 const UPLOADS = '../uploads/';
 const RETRY_MS = 30000;
 const SAIL_MS = 900;
-const MAP_FRAME_MS = 100;   // kaart 10× per seconde bijwerken is vloeiend genoeg en spaart de processor
+const MAP_FRAME_MS = 40;    // meevaren: 25× per seconde, vloeiend en zuinig
+const IDLE_MAP_MS = 250;    // film staat stil: zelden bijwerken
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const video = $('video');
@@ -22,13 +23,19 @@ let lastTouch = Date.now();
 let attract = false;
 let retryTimer = null;
 let lastMapUpdate = 0;
+let lastMapTime = -1;
 let wantedLang = 'nl';  // taal die geladen moet worden, ook na een mislukte poging
 
 const t = (key, vars = {}) => (strings[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 const duration = () => video.duration || content?.route.at(-1)?.[0] || 1;
 
 const nr = h => content.hotspots.indexOf(h) + 1;
-const map = createMap($('map'), { onSelect: goTo, label: h => t('goTo', { n: nr(h), title: h.title }) });
+const map = createMap($('map'), {
+  onSelect: goTo,
+  label: h => t('goTo', { n: nr(h), title: h.title }),
+  onFollowChange: on => { $('follow-btn').hidden = on; updateTether(); },
+});
+map.setAnchor(boatAnchor);
 const quiz = createQuiz({
   getItems: () => content.quiz,
   t,
@@ -119,9 +126,12 @@ function tick(now) {
       time = sail.from + (sail.to - sail.from) * (1 - (1 - p) ** 3);
       if (p === 1) sail = null;
     }
-    if (sail || now - lastMapUpdate >= MAP_FRAME_MS) {
+    const moved = time !== lastMapTime;
+    if (sail || now - lastMapUpdate >= (moved ? MAP_FRAME_MS : IDLE_MAP_MS)) {
       map.setBoat(positionAt(content.route, time), time);
       lastMapUpdate = now;
+      lastMapTime = time;
+      updateTether();
     }
     $('progress').style.width = `${Math.min(100, (time / duration()) * 100)}%`;
     const h = activeHotspot(content.hotspots, video.currentTime);
@@ -171,8 +181,8 @@ function renderPin(h) {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = h.video_x > 60 ? 'pin flip' : 'pin'; // label naar links aan de rechterkant van het beeld
-  b.style.left = `${h.video_x}%`;
-  b.style.top = `${h.video_y}%`;
+  b.dataset.x = h.video_x;
+  b.dataset.y = h.video_y;
   const dot = document.createElement('span');
   dot.className = 'dot';
   dot.textContent = nr(h);
@@ -181,19 +191,59 @@ function renderPin(h) {
   b.append(dot, ' ', label, srOnly(t('readMore')));
   b.addEventListener('click', () => openMore(h));
   pins.append(b);
+  positionPins();
 }
 
-// Pinnen liggen over het echte beeld, niet over de zwarte balken naast de film.
+// Het raampje toont het midden van de film (object-fit: cover). Een punt komt op dezelfde plek
+// in het beeld en blijft binnen het ronde glas, zodat de bol altijd te zien en aan te tikken is.
 function positionPins() {
+  const w = video.clientWidth, h = video.clientHeight;
+  Object.assign($('pins').style, { left: '0', top: '0', width: `${w}px`, height: `${h}px` });
   if (!video.videoWidth) return;
-  const r = containRect(video.clientWidth, video.clientHeight, video.videoWidth, video.videoHeight);
-  Object.assign($('pins').style, {
-    left: `${video.offsetLeft + r.left}px`, top: `${video.offsetTop + r.top}px`,
-    width: `${r.width}px`, height: `${r.height}px`,
+  const r = coverRect(w, h, video.videoWidth, video.videoHeight);
+  $('pins').querySelectorAll('.pin').forEach(pin => {
+    const [x, y] = clampToCircle(r.left + (pin.dataset.x / 100) * r.width, r.top + (pin.dataset.y / 100) * r.height, w / 2, h / 2, w * 0.36);
+    pin.style.left = `${x}px`;
+    pin.style.top = `${y}px`;
+  });
+}
+
+// ---------- Raampje en boot ----------
+
+function stageRect(el) {
+  const s = $('map').getBoundingClientRect(), r = el.getBoundingClientRect();
+  return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height };
+}
+
+/** Waar de boot op het scherm moet staan: rechts naast het raampje, of eronder op een staand scherm. */
+function boatAnchor() {
+  const p = stageRect(document.querySelector('.porthole'));
+  const m = $('map');
+  const portrait = m.clientHeight > m.clientWidth;
+  return portrait
+    ? { x: p.x + p.w / 2, y: Math.min(p.y + p.h + Math.max(90, m.clientHeight * 0.14), m.clientHeight * 0.6) }
+    : { x: Math.min(p.x + p.w + Math.max(90, m.clientWidth * 0.12), m.clientWidth * 0.6), y: p.y + p.h / 2 };
+}
+
+/** Stippellijn van de rand van het raampje naar de boot. */
+function updateTether() {
+  const el = $('tether');
+  const b = map.boatPoint();
+  const p = stageRect(document.querySelector('.porthole'));
+  if (!b) { el.hidden = true; return; }
+  const cx = p.x + p.w / 2, cy = p.y + p.h / 2, R = p.w / 2 + 14;
+  const dx = b.x - cx, dy = b.y - cy, d = Math.hypot(dx, dy);
+  el.hidden = d < R + 30;   // boot achter of vlak naast het raampje: geen lijn
+  if (el.hidden) return;
+  const len = d - R - 22;
+  Object.assign(el.style, {
+    left: `${cx + (dx / d) * R}px`, top: `${cy + (dy / d) * R - 2}px`,
+    width: `${len}px`, transform: `rotate(${Math.atan2(dy, dx)}rad)`,
   });
 }
 
 function goTo(h) {
+  map.follow();
   if (!reducedMotion.matches) sail = { from: video.currentTime, to: h.video_time, start: performance.now() };
   video.currentTime = h.video_time;
   video.play().catch(() => {});
@@ -276,7 +326,7 @@ async function enterAttract() {
   video.play().catch(() => {});
   $('attract').hidden = false;
   document.body.classList.add('attract-on');
-  map.resetView(); // volgende bezoeker begint met de hele route in beeld
+  map.follow(true); // volgende bezoeker begint weer met meevaren
 }
 
 function leaveAttract() {
@@ -329,7 +379,8 @@ track.addEventListener('pointermove', e => { if (track.hasPointerCapture(e.point
 
 $('quiz-btn').addEventListener('click', () => { $('info').hidden = true; quiz.start(); });
 // Paneelhoogte verandert de kaartgrootte; Leaflet moet dat weten.
-new ResizeObserver(() => map.invalidate()).observe($('map'));
+new ResizeObserver(() => { map.invalidate(); positionPins(); updateTether(); }).observe($('map'));
+$('follow-btn').addEventListener('click', () => map.follow());
 $('sound-btn').addEventListener('click', () => {
   soundOn = !soundOn;
   $('sound-btn').setAttribute('aria-pressed', String(soundOn));
@@ -337,7 +388,6 @@ $('sound-btn').addEventListener('click', () => {
 });
 $('lang-btn').addEventListener('click', () => { quiz.stop(); load(lang === 'nl' ? 'en' : 'nl'); });
 $('retry-btn').addEventListener('click', () => load(wantedLang));
-addEventListener('resize', () => map.resize());
 
 // ---------- Start ----------
 

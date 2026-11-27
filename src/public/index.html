@@ -34,36 +34,42 @@
   </header>
 
   <main class="stage">
-    <section class="film" aria-labelledby="film-label">
-      <h2 id="film-label" class="sr-only" data-i18n="film">Film uit 1929</h2>
-      <video id="video" playsinline muted loop preload="auto" aria-describedby="caption"></video>
-      <div id="pins" class="pins"></div>
-      <p id="caption" class="caption" aria-hidden="true"></p>
-      <button type="button" class="btn play" id="play-btn" aria-label="Pauzeer de film">❚❚</button>
-    </section>
-
+    <!-- Concept "patrijspoort": de kaart vult het scherm, de film speelt in een rond scheepsraampje
+         en de kaart schuift eronder door alsof je meevaart. -->
     <section class="mapwrap" aria-labelledby="map-label">
       <h2 id="map-label" class="sr-only" data-i18n="map">Kaart van de vaartocht</h2>
       <div id="map"></div>
-      <article id="info" class="panel" aria-labelledby="info-title">
-        <p class="slashes" aria-hidden="true">/ / /</p>
-        <h3 id="info-title"></h3>
-        <p id="info-summary"></p>
-        <button type="button" class="btn primary" id="more-btn" data-i18n="more">Lees meer</button>
-      </article>
-      <article id="quiz" class="panel" hidden aria-labelledby="quiz-title">
-        <p class="slashes" aria-hidden="true">/ / /</p>
-        <h3 id="quiz-title" data-i18n="quiz">Speurtocht</h3>
-        <p id="quiz-progress" class="muted"></p>
-        <p id="quiz-question" class="big"></p>
-        <div id="quiz-options" class="options"></div>
-        <p id="quiz-feedback" role="status"></p>
-        <div class="row">
-          <button type="button" class="btn primary" id="quiz-next" data-i18n="next">Volgende</button>
-          <button type="button" class="btn" id="quiz-stop" data-i18n="stop">Stoppen</button>
-        </div>
-      </article>
+      <button type="button" class="btn follow" id="follow-btn" hidden data-i18n="follow">Volg de boot</button>
     </section>
+
+    <div id="tether" class="tether" aria-hidden="true"></div>
+
+    <section class="film porthole" aria-labelledby="film-label">
+      <h2 id="film-label" class="sr-only" data-i18n="film">Film uit 1929</h2>
+      <video id="video" playsinline muted loop preload="auto" aria-describedby="caption"></video>
+      <div id="pins" class="pins"></div>
+      <button type="button" class="btn play" id="play-btn" aria-label="Pauzeer de film">❚❚</button>
+      <p id="caption" class="caption" aria-hidden="true"></p>
+    </section>
+
+    <article id="info" class="panel" aria-labelledby="info-title">
+      <p class="slashes" aria-hidden="true">/ / /</p>
+      <h3 id="info-title"></h3>
+      <p id="info-summary"></p>
+      <button type="button" class="btn primary" id="more-btn" data-i18n="more">Lees meer</button>
+    </article>
+    <article id="quiz" class="panel" hidden aria-labelledby="quiz-title">
+      <p class="slashes" aria-hidden="true">/ / /</p>
+      <h3 id="quiz-title" data-i18n="quiz">Speurtocht</h3>
+      <p id="quiz-progress" class="muted"></p>
+      <p id="quiz-question" class="big"></p>
+      <div id="quiz-options" class="options"></div>
+      <p id="quiz-feedback" role="status"></p>
+      <div class="row">
+        <button type="button" class="btn primary" id="quiz-next" data-i18n="next">Volgende</button>
+        <button type="button" class="btn" id="quiz-stop" data-i18n="stop">Stoppen</button>
+      </div>
+    </article>
   </main>
 
   <nav class="strip" id="strip" aria-labelledby="strip-label" tabindex="-1">

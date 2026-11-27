@@ -70,21 +70,66 @@ img { max-width: 100%; }
 #lang-btn span { opacity: .6; }
 #lang-btn span.on { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
 
-/* Film + kaart */
-.stage {
-  display: grid; grid-template-columns: 3fr 2fr; gap: 1rem;
-  padding: 1rem; min-height: 0;
+/* ===== Concept "patrijspoort": kaart over het hele scherm, film in een rond scheepsraampje ===== */
+.stage { position: relative; min-height: 0; overflow: hidden; background: #e9dfc8; }
+.mapwrap { position: absolute; inset: 0; }
+#map { position: absolute; inset: 0; background: #e9dfc8; }
+/* Kaart in 1929-tinten: warm sepia, iets minder verzadigd */
+#map .leaflet-tile-pane { filter: sepia(.55) saturate(.7) contrast(.95) brightness(1.04); }
+/* Zachte rand zodat het scherm als een oude kaart oogt */
+.mapwrap::after {
+  content: ""; position: absolute; inset: 0; z-index: 450; pointer-events: none;
+  box-shadow: inset 0 0 120px rgba(80, 55, 20, .35);
 }
-.film { position: relative; background: #000; border-radius: var(--radius); overflow: hidden; min-height: 0; }
-.film video { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.porthole {
+  --size: min(52vmin, 600px);
+  --ring: calc(var(--size) * .06);
+  position: absolute; z-index: 800;
+  left: clamp(1rem, 5vw, 5rem); top: 50%; transform: translateY(-55%);
+  width: var(--size); height: var(--size);
+  border-radius: 50%; background: #000;
+  border: var(--ring) solid var(--hua-paars);
+  box-shadow:
+    0 0 0 4px var(--hua-groenbeige),
+    0 0 0 10px var(--hua-paars),
+    0 22px 60px rgba(1, 0, 68, .5);
+}
+.porthole video {
+  display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+  filter: sepia(.2) contrast(1.05);
+}
+/* Klinknagels in de rand en een glans op het glas */
+.porthole::before {
+  content: ""; position: absolute; inset: calc(var(--ring) * -1); border-radius: 50%; pointer-events: none;
+  background: repeating-conic-gradient(var(--hua-groenbeige) 0 3deg, transparent 3deg 30deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 calc(50% - var(--ring) * .62), #000 calc(50% - var(--ring) * .62) calc(50% - var(--ring) * .38), transparent calc(50% - var(--ring) * .38));
+          mask: radial-gradient(circle, transparent 0 calc(50% - var(--ring) * .62), #000 calc(50% - var(--ring) * .62) calc(50% - var(--ring) * .38), transparent calc(50% - var(--ring) * .38));
+}
+.porthole::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse 60% 40% at 30% 22%, rgba(255, 255, 255, .22), transparent 70%);
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, .65);
+}
+.play {
+  position: absolute; z-index: 2; right: 2%; bottom: 2%;
+  border-radius: 50%; padding: 0; font-size: 1.1em;
+  background: var(--wit); border-color: var(--hua-paars);
+}
 .caption {
-  position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%);
-  margin: 0; padding: .3em .8em; max-width: 90%;
-  font-size: 1.6em; font-weight: 700; text-align: center;
-  color: var(--wit); background: rgba(1, 0, 68, .85); border-radius: var(--radius);
+  position: absolute; left: 50%; top: calc(100% + var(--ring) + 1.2rem); transform: translateX(-50%);
+  margin: 0; padding: .3em .9em; max-width: none; white-space: nowrap;
+  font-size: 1.5em; font-weight: 700; text-align: center;
+  color: var(--wit); background: var(--hua-paars); border-radius: 999px;
 }
 .caption:empty, .caption.pinned { display: none; }
 body.attract-on .caption.pinned { display: block; }
+
+/* Stippellijn van het raampje naar de boot op de kaart */
+.tether {
+  position: absolute; z-index: 700; height: 4px; transform-origin: 0 50%; pointer-events: none;
+  background: repeating-linear-gradient(90deg, var(--hua-paars) 0 10px, transparent 10px 18px);
+}
 
 /* Klikbare punten in de film */
 .pins { position: absolute; pointer-events: none; }
@@ -109,22 +154,22 @@ body.attract-on .caption.pinned { display: block; }
 @keyframes pop { from { opacity: 0; } }
 @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(178, 145, 10, .8); } 100% { box-shadow: 0 0 0 22px rgba(178, 145, 10, 0); } }
 body.attract-on .pins { display: none; }
-.play { position: absolute; left: 1rem; top: 1rem; font-size: 1.2em; background: rgba(255, 255, 255, .9); }
 
-.mapwrap { display: grid; grid-template-rows: minmax(45%, 1fr) minmax(0, auto); gap: .75rem; min-height: 0; }
-#map { min-height: 0; border-radius: var(--radius); background: #dde; }
-/* Paneel onder de kaart, niet eroverheen, zodat de kaart altijd zichtbaar blijft */
+/* Infokaart rechtsonder, als een kaartje op de kaart */
 .panel {
-  overflow: auto; min-height: 0;
-  padding: .8rem 1.1rem;
+  position: absolute; z-index: 900; right: clamp(1rem, 3vw, 3rem); bottom: clamp(1rem, 3vh, 2.5rem);
+  width: min(32rem, 38vw); max-height: calc(100% - 2rem); overflow: auto;
+  padding: 1rem 1.25rem;
   background: var(--wit); border-left: 10px solid var(--hua-groenbeige); border-radius: var(--radius);
+  box-shadow: 0 10px 40px rgba(1, 0, 68, .3);
 }
-.panel h3 { font-size: 1.25em; }
+.panel h3 { font-size: 1.3em; }
 .panel p { margin: 0 0 .6em; }
 .panel .slashes { font-size: 1.1em; }
 .options { display: grid; gap: .5rem; margin: .5rem 0; }
 .options .btn { text-align: left; }
 .options .btn.correct { background: var(--hua-groen); color: var(--wit); border-color: var(--hua-groen); }
+.follow { position: absolute; z-index: 850; top: 1rem; left: 50%; transform: translateX(-50%); box-shadow: 0 6px 20px rgba(1, 0, 68, .3); }
 
 /* Kaartmarkers */
 .hotspot-icon {
@@ -141,36 +186,41 @@ body.attract-on .pins { display: none; }
   pointer-events: none;
 }
 
-/* Filmstrook / positie-indicator */
+/* Vaarlijn onderin: water met boeien per plek en het bootje als voortgang */
 .strip {
   display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center;
-  padding: .5rem 1rem 1rem;
+  padding: .5rem 1rem .9rem; background: var(--licht);
 }
-.strip .nav { font-size: 1.3em; }
+.strip .nav { font-size: 1.3em; border-radius: 50%; padding: 0; }
 .track {
+  --mid: calc(var(--touch) * .35);   /* hoogte van het midden van de boeien */
   position: relative; height: calc(var(--touch) + 2.2em);
-  background: var(--wit); border: 3px solid var(--hua-paars); border-radius: var(--radius);
+  background: linear-gradient(transparent calc(var(--mid) - 7px), #c9e3e5 calc(var(--mid) - 7px) calc(var(--mid) + 7px), transparent calc(var(--mid) + 7px));
   touch-action: none; cursor: pointer;
 }
 .progress {
-  position: absolute; left: 0; top: 0; bottom: 0; width: 0;
-  background: repeating-linear-gradient(115deg, rgba(178, 145, 10, .25) 0 12px, rgba(178, 145, 10, .4) 12px 24px);
-  border-right: 5px solid var(--hua-paars);
+  position: absolute; left: 0; top: calc(var(--mid) - 7px); height: 14px; width: 0;
+  background: repeating-linear-gradient(90deg, var(--hua-groen) 0 14px, #2aa3b2 14px 28px);
   pointer-events: none;
 }
+.progress::after {   /* het bootje, net als op de kaart */
+  content: ""; position: absolute; right: -12px; top: 50%; width: 24px; height: 24px; margin-top: -12px; z-index: 1;
+  background: var(--hua-paars); border: 5px solid var(--wit); border-radius: 50%; box-shadow: 0 0 0 3px var(--hua-paars);
+}
 #stops { list-style: none; margin: 0; padding: 0; }
-#stops li { position: absolute; top: 4px; transform: translateX(-50%); }
+#stops li { position: absolute; top: 0; transform: translateX(-50%); z-index: 2; }
 #stops .stop {
   display: flex; flex-direction: column; align-items: center; gap: 2px;
   min-width: var(--touch); min-height: var(--touch); padding: 0 .3em;
   font: 700 .7em var(--font); color: var(--hua-paars); background: none; border: 0; cursor: pointer;
 }
 #stops .stop .dot {
-  display: grid; place-items: center; width: calc(var(--touch) * .75); height: calc(var(--touch) * .75);
+  display: grid; place-items: center; width: calc(var(--touch) * .7); height: calc(var(--touch) * .7);
   font-size: 1.3em; background: var(--hua-groenbeige); border: 3px solid var(--wit); border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
 }
 #stops .stop[aria-current="true"] .dot { background: var(--hua-rood); color: var(--wit); }
-#stops .stop .name { white-space: nowrap; background: rgba(255, 255, 255, .9); padding: 0 .2em; }
+#stops .stop .name { white-space: nowrap; padding: 0 .2em; }
 
 /* Dialogen */
 dialog {
@@ -207,13 +257,11 @@ body.attract-on .panel, body.attract-on .play { visibility: hidden; }
   background: var(--hua-paars); color: var(--wit); font-weight: 700; border-radius: var(--radius);
 }
 
-/* Staand scherm, tablet, laptop */
+/* Staand scherm, tablet, telefoon: raampje bovenaan, infokaart onderaan, kaart ertussen */
 @media (max-aspect-ratio: 1/1), (max-width: 900px) {
-  html, body { height: auto; }
-  body { overflow: auto; grid-template-rows: auto auto auto; }
-  .stage { grid-template-columns: 1fr; grid-template-rows: auto auto; }
-  .mapwrap { grid-template-rows: 45vh auto; }
-  .film video { height: auto; aspect-ratio: 4 / 3; }
+  .porthole { --size: min(64vw, 40vh); left: 50%; top: 1rem; transform: translateX(-50%); }
+  .caption { font-size: 1.15em; }
+  .panel { left: .75rem; right: .75rem; bottom: .75rem; width: auto; max-height: 34%; }
   .top { flex-wrap: wrap; }
   .top h1 { font-size: 1.2em; }
 }
@@ -222,9 +270,10 @@ body.attract-on .panel, body.attract-on .play { visibility: hidden; }
   .track { height: calc(var(--touch) + .6em); }
 }
 @media (max-width: 600px) {
+  .tools .btn[data-open="colofon"] { display: none; }   /* het logo opent hetzelfde venster */
   .top h1 { flex-basis: calc(100% - var(--touch) - 1rem); }
   .tools { justify-content: flex-start; }
-  .stage, .strip { padding-left: .5rem; padding-right: .5rem; gap: .5rem; }
+  .strip { padding-left: .5rem; padding-right: .5rem; gap: .5rem; }
 }
 
 /* Muis of touchpad (laptop/desktop): compacter, zoals een gewone website.
@@ -237,9 +286,8 @@ body.attract-on .panel, body.attract-on .play { visibility: hidden; }
   .btn { padding: .3em .8em; border-width: 2px; }
   .top { padding: .35rem 1rem; }
   .top h1 { font-size: 1.35em; }
-  .caption { font-size: 1.3em; }
-  .stage { gap: .75rem; padding: .75rem 1rem; }
-  .strip { padding: .25rem 1rem .75rem; }
+  .caption { font-size: 1.25em; }
+  .strip { padding: .25rem 1rem .6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

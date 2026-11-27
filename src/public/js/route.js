@@ -45,3 +45,16 @@ export function containRect(boxW, boxH, videoW, videoH) {
   const width = videoW * scale, height = videoH * scale;
   return { left: (boxW - width) / 2, top: (boxH - height) / 2, width, height };
 }
+
+/** Zichtbaar deel van een video met object-fit: cover (beeld vult de box, randen vallen weg). */
+export function coverRect(boxW, boxH, videoW, videoH) {
+  const scale = Math.max(boxW / videoW, boxH / videoH);
+  const width = videoW * scale, height = videoH * scale;
+  return { left: (boxW - width) / 2, top: (boxH - height) / 2, width, height };
+}
+
+/** Punt binnen een cirkel houden (het ronde raampje); punten erbuiten schuiven naar de rand. */
+export function clampToCircle(x, y, cx, cy, r) {
+  const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy);
+  return d <= r ? [x, y] : [cx + (dx / d) * r, cy + (dy / d) * r];
+}

@@ -126,6 +126,20 @@ route_points   (koppelt videotijd aan een positie op de kaart)
 
 ## 6. Vormgeving en huisstijl
 
+### 6.0 Concept: "patrijspoort" (versie 1.1, 27 november 2026)
+
+De briefing beschrijft een film met een kaart ernaast. Om op te vallen tussen de andere inzendingen draaien we dat om: **je kijkt vanuit de boot.**
+
+- De kaart vult het hele scherm, in warme 1929-tinten (sepia).
+- De film speelt in een rond scheepsraampje (patrijspoort) in HUA-paars met gouden klinknagels.
+- De kaart schuift onder het raampje door, zodat de boot steeds op dezelfde plek naast het raampje vaart, verbonden met een stippellijn. Zo voel je het meevaren in plaats van het op een kaartje te volgen.
+- Klikbare punten in de film blijven binnen het ronde glas.
+- Een bezoeker die zelf over de kaart schuift, kan vrij rondkijken; de knop "Volg de boot" (of een tik op een plek) zet het meevaren weer aan. De attract-modus begint altijd weer met meevaren.
+- De strook onderin is een vaarlijn: water met boeien per plek en het bootje als voortgang.
+- Staand scherm en telefoon: raampje bovenaan, infokaart onderaan, kaart ertussen.
+
+Alle eisen uit de briefing blijven gelden: de kaart loopt live mee (M2), punten aantikken laat de film varen (M4), en alles is met touch te bedienen (M5).
+
 | Token | Waarde | Gebruik |
 |---|---|---|
 | `--hua-paars` | `#010044` | Hoofdkleur: kopbalk, tekst op licht, knoppen |
