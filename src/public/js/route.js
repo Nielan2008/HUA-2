@@ -58,3 +58,14 @@ export function clampToCircle(x, y, cx, cy, r) {
   const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy);
   return d <= r ? [x, y] : [cx + (dx / d) * r, cy + (dy / d) * r];
 }
+
+/** Punt binnen een rechthoek houden, met marge tot de rand. */
+export function clampToRect(x, y, w, h, margin) {
+  return [Math.min(Math.max(x, margin), w - margin), Math.min(Math.max(y, margin), h - margin)];
+}
+
+/** Waar een lijn vanuit het midden van een rechthoek (breedte w, hoogte h) richting (dx, dy) de rand raakt. */
+export function rectExit(w, h, dx, dy) {
+  const t = Math.min(dx ? (w / 2) / Math.abs(dx) : Infinity, dy ? (h / 2) / Math.abs(dy) : Infinity);
+  return [dx * t, dy * t];
+}

@@ -1,5 +1,5 @@
 // Ontmoet de Oudegracht — hoofdscript van de webapp.
-import { positionAt, activeHotspot, neighbour, coverRect, clampToCircle } from './route.js';
+import { positionAt, activeHotspot, neighbour, coverRect, clampToRect, rectExit } from './route.js';
 import { createMap } from './map.js';
 import { createQuiz } from './quiz.js';
 
@@ -194,15 +194,15 @@ function renderPin(h) {
   positionPins();
 }
 
-// Het raampje toont het midden van de film (object-fit: cover). Een punt komt op dezelfde plek
-// in het beeld en blijft binnen het ronde glas, zodat de bol altijd te zien en aan te tikken is.
+// Het raam toont de film (object-fit: cover, bij 4:3 valt er niets weg). Een punt komt op dezelfde
+// plek in het beeld en blijft binnen het raam, zodat de bol altijd te zien en aan te tikken is.
 function positionPins() {
   const w = video.clientWidth, h = video.clientHeight;
   Object.assign($('pins').style, { left: '0', top: '0', width: `${w}px`, height: `${h}px` });
   if (!video.videoWidth) return;
   const r = coverRect(w, h, video.videoWidth, video.videoHeight);
   $('pins').querySelectorAll('.pin').forEach(pin => {
-    const [x, y] = clampToCircle(r.left + (pin.dataset.x / 100) * r.width, r.top + (pin.dataset.y / 100) * r.height, w / 2, h / 2, w * 0.36);
+    const [x, y] = clampToRect(r.left + (pin.dataset.x / 100) * r.width, r.top + (pin.dataset.y / 100) * r.height, w, h, 40);
     pin.style.left = `${x}px`;
     pin.style.top = `${y}px`;
   });
@@ -215,30 +215,31 @@ function stageRect(el) {
   return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height };
 }
 
-/** Waar de boot op het scherm moet staan: rechts naast het raampje, of eronder op een staand scherm. */
+/** Waar de boot op het scherm moet staan: rechts naast het raam, of eronder op een staand scherm. */
 function boatAnchor() {
   const p = stageRect(document.querySelector('.porthole'));
   const m = $('map');
   const portrait = m.clientHeight > m.clientWidth;
   return portrait
-    ? { x: p.x + p.w / 2, y: Math.min(p.y + p.h + Math.max(90, m.clientHeight * 0.14), m.clientHeight * 0.6) }
-    : { x: Math.min(p.x + p.w + Math.max(90, m.clientWidth * 0.12), m.clientWidth * 0.6), y: p.y + p.h / 2 };
+    ? { x: p.x + p.w / 2, y: Math.min(p.y + p.h + Math.max(60, m.clientHeight * 0.08), m.clientHeight * 0.7) }
+    : { x: Math.min(p.x + p.w + Math.max(70, m.clientWidth * 0.07), m.clientWidth * 0.8), y: p.y + p.h * 0.4 };
 }
 
-/** Stippellijn van de rand van het raampje naar de boot. */
+/** Stippellijn van de rand van het raam naar de boot. */
 function updateTether() {
   const el = $('tether');
   const b = map.boatPoint();
   const p = stageRect(document.querySelector('.porthole'));
   if (!b) { el.hidden = true; return; }
-  const cx = p.x + p.w / 2, cy = p.y + p.h / 2, R = p.w / 2 + 14;
+  const cx = p.x + p.w / 2, cy = p.y + p.h / 2;
   const dx = b.x - cx, dy = b.y - cy, d = Math.hypot(dx, dy);
-  el.hidden = d < R + 30;   // boot achter of vlak naast het raampje: geen lijn
+  const [ex, ey] = rectExit(p.w + 28, p.h + 28, dx, dy);   // +28: buiten de rand en de schaduw
+  const R = Math.hypot(ex, ey);
+  el.hidden = d < R + 30;   // boot achter of vlak naast het raam: geen lijn
   if (el.hidden) return;
-  const len = d - R - 22;
   Object.assign(el.style, {
-    left: `${cx + (dx / d) * R}px`, top: `${cy + (dy / d) * R - 2}px`,
-    width: `${len}px`, transform: `rotate(${Math.atan2(dy, dx)}rad)`,
+    left: `${cx + ex}px`, top: `${cy + ey - 2}px`,
+    width: `${d - R - 22}px`, transform: `rotate(${Math.atan2(dy, dx)}rad)`,
   });
 }
 
