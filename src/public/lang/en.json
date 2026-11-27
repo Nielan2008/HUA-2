@@ -18,12 +18,12 @@
   "retry": "Try again",
   "touch": "Raak het scherm aan",
   "idle": "Are you still there? Tap the screen to continue.",
-  "langLabel": "Language: English. Schakel naar Nederlands",
+  "langLabel": "NL | EN: language is English, schakel naar Nederlands",
   "play": "Play the film",
   "pause": "Pause the film",
   "prev": "Previous place",
   "nextPlace": "Next place",
-  "goTo": "Sail to {title}",
+  "goTo": "{n} {title}, sail there",
   "nowAt": "The boat is now at {title}",
   "found": "Found it!",
   "skipQ": "Skip",
@@ -38,5 +38,6 @@
   "end1": "Bezembrug",
   "idleTitle": "Sail along!",
   "idleText": "Tap a point on the map, in the film or in the strip below to sail there.",
-  "pinLabel": "More about {title}"
+  "sailThere": "sail there",
+  "readMore": "read more"
 }

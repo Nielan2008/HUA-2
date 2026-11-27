@@ -25,7 +25,8 @@ let wantedLang = 'nl';  // taal die geladen moet worden, ook na een mislukte pog
 const t = (key, vars = {}) => (strings[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 const duration = () => video.duration || content?.route.at(-1)?.[0] || 1;
 
-const map = createMap($('map'), { onSelect: goTo, label: h => t('goTo', { title: h.title }) });
+const nr = h => content.hotspots.indexOf(h) + 1;
+const map = createMap($('map'), { onSelect: goTo, label: h => t('goTo', { n: nr(h), title: h.title }) });
 const quiz = createQuiz({
   getItems: () => content.quiz,
   t,
@@ -93,14 +94,13 @@ function renderStops() {
     b.type = 'button';
     b.className = 'stop';
     b.dataset.id = h.id;
-    b.setAttribute('aria-label', t('goTo', { title: h.title }));
     const dot = document.createElement('span');
     dot.className = 'dot';
     dot.textContent = i + 1;
     const name = document.createElement('span');
     name.className = 'name';
     name.textContent = h.title;
-    b.append(dot, name);
+    b.append(dot, ' ', name, srOnly(t('sailThere')));
     b.addEventListener('click', () => goTo(h));
     li.append(b);
     list.append(li);
@@ -148,6 +148,14 @@ function showInfo(h) {
   panel.classList.add('fresh');
 }
 
+// Naam voor schermlezers = zichtbare tekst + actie (WCAG 2.5.3)
+function srOnly(text) {
+  const s = document.createElement('span');
+  s.className = 'sr-only';
+  s.textContent = `, ${text}`;
+  return s;
+}
+
 // ---------- Klikbare punten in de film ----------
 
 function renderPin(h) {
@@ -161,14 +169,12 @@ function renderPin(h) {
   b.className = h.video_x > 60 ? 'pin flip' : 'pin'; // label naar links aan de rechterkant van het beeld
   b.style.left = `${h.video_x}%`;
   b.style.top = `${h.video_y}%`;
-  b.setAttribute('aria-label', t('pinLabel', { title: h.title }));
   const dot = document.createElement('span');
   dot.className = 'dot';
-  dot.textContent = content.hotspots.indexOf(h) + 1;
-  dot.setAttribute('aria-hidden', 'true');
+  dot.textContent = nr(h);
   const label = document.createElement('span');
   label.textContent = h.title;
-  b.append(dot, label);
+  b.append(dot, ' ', label, srOnly(t('readMore')));
   b.addEventListener('click', () => openMore(h));
   pins.append(b);
 }

@@ -105,3 +105,4 @@ Uitgevoerd met curl en in de browser.
 | Na "Opnieuw proberen" bleef de taal NL terwijl EN gekozen was | Retry gebruikte de laatst gelukte taal | Gevraagde taal wordt onthouden |
 | Op een laptop oogde de app "ingezoomd" en het infopaneel bedekte de kaart | Lettergrootte en knoppen schaalden alleen met de breedte; paneel lag over de kaart | Schaal op breedte én hoogte (`vmin`), knoppen 48–80px, paneel onder de kaart |
 | Pagina zoomde per ongeluk bij dubbeltik/knijpen op touch | Standaard browsergedrag | `touch-action: pan-x pan-y`; kaart houdt eigen zoom |
+| Voorgelezen knopnaam bevatte niet de zichtbare tekst (WCAG 2.5.3, spraakbediening) | `aria-label` week af van de zichtbare tekst | Zichtbare tekst + verborgen actie ("…, vaar erheen"); axe/Lighthouse zonder fouten |
