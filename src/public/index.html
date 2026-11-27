@@ -7,7 +7,15 @@
   <meta name="description" content="Vaar mee over de Oudegracht in 1929: film, meelopende kaart en verhalen uit Het Utrechts Archief.">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/main.css">
+  <!-- Leaflet met defer vóór app.js: beide wachten tot de HTML er is en draaien in deze volgorde -->
+  <script defer src="vendor/leaflet/leaflet.js"></script>
   <script type="module" src="js/app.js"></script>
+  <!-- Afhankelijkheden meteen ophalen in plaats van na elkaar (kortere keten) -->
+  <link rel="modulepreload" href="js/route.js">
+  <link rel="modulepreload" href="js/map.js">
+  <link rel="modulepreload" href="js/quiz.js">
+  <link rel="preload" href="../api/content.php?lang=nl" as="fetch" crossorigin>
+  <link rel="preload" href="lang/nl.json" as="fetch" crossorigin>
 </head>
 <body>
   <a class="skip" href="#strip" data-i18n="skip">Naar de lijst met plekken</a>
@@ -111,6 +119,5 @@
   </div>
   <p id="idle-warning" class="toast" role="status" hidden data-i18n="idle">Ben je er nog? Tik op het scherm om verder te gaan.</p>
 
-  <script src="vendor/leaflet/leaflet.js"></script>
 </body>
 </html>

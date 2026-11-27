@@ -79,6 +79,20 @@ Uitgevoerd met curl en in de browser.
 
 Uitgevoerd met `bash tests/security.sh` (55 aanvallen, alle geslaagd) en `php tests/totp.test.php`. Onderdelen: afgeschermde bestanden, SQL-injectie, brute force per IP en per account, geen informatie over bestaande accounts (melding en reactietijd), CSRF, sessie-overname, beveiligingsheaders, rechten omzeilen met "element inspecteren", wachtwoord vergeten (eenmalig, gehashte token, Host-header), 2FA (replay, raden, verplicht na wachtwoord) en het beëindigen van sessies na een wachtwoordwijziging. Details en gevonden problemen: [beveiliging.md](beveiliging.md).
 
+## 4c. Snelheid (Lighthouse / Chrome Performance)
+
+| Meting | Voor | Na |
+|---|---|---|
+| LCP (grootste inhoud in beeld) | 321 ms | 238 ms |
+| Verschuivingen tijdens laden (CLS) | 0,00 | 0,00 |
+| Te besparen met cache | 765 kB | 249 kB (vooral kaarttegels van OSM) |
+| Leaflet over het netwerk | 147 kB | 43 kB (gzip) |
+| Kaart bijwerken | elk beeldje (60×/s) | 10×/s, vloeiend tijdens het varen |
+
+Maatregelen: compressie (mod_deflate), een jaar cache voor bibliotheken en uploads, korte cache met ETag voor eigen CSS/JS (geen build-stap, dus geen versienummers), Leaflet met `defer` en modules vooraf geladen, geen geforceerde herberekening van de layout in het infopaneel.
+
+Niet op te lossen in deze app: de kaarttegels van OpenStreetMap (PNG, cache bepaald door OSM). Bewust niet gedaan: CSS/JS verkleinen (minify) vraagt een build-stap; gzip levert al meer op.
+
 ## 5. Toegankelijkheid
 
 | Test | Resultaat |

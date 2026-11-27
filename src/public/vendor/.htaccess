@@ -1,0 +1,8 @@
+# Bibliotheken met een vaste versie (Leaflet 1.9.4, qrcode-generator 1.4.4): een jaar cachen.
+# Bij een update de map hernoemen of het versienummer in de bestandsnaam zetten.
+# FilesMatch (niet los) zodat deze regel voorgaat op die van public/.htaccess.
+<IfModule mod_headers.c>
+  <FilesMatch ".">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

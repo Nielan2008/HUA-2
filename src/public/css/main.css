@@ -122,8 +122,6 @@ body.attract-on .pins { display: none; }
 .panel h3 { font-size: 1.25em; }
 .panel p { margin: 0 0 .6em; }
 .panel .slashes { font-size: 1.1em; }
-.panel.fresh { animation: slide-in .35s ease-out; }
-@keyframes slide-in { from { transform: translateY(15%); opacity: 0; } }
 .options { display: grid; gap: .5rem; margin: .5rem 0; }
 .options .btn { text-align: left; }
 .options .btn.correct { background: var(--hua-groen); color: var(--wit); border-color: var(--hua-groen); }

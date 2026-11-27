@@ -7,6 +7,7 @@ const $ = id => document.getElementById(id);
 const UPLOADS = '../uploads/';
 const RETRY_MS = 30000;
 const SAIL_MS = 900;
+const MAP_FRAME_MS = 100;   // kaart 10× per seconde bijwerken is vloeiend genoeg en spaart de processor
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const video = $('video');
@@ -20,6 +21,7 @@ let audio = null;
 let lastTouch = Date.now();
 let attract = false;
 let retryTimer = null;
+let lastMapUpdate = 0;
 let wantedLang = 'nl';  // taal die geladen moet worden, ook na een mislukte poging
 
 const t = (key, vars = {}) => (strings[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
@@ -117,7 +119,10 @@ function tick(now) {
       time = sail.from + (sail.to - sail.from) * (1 - (1 - p) ** 3);
       if (p === 1) sail = null;
     }
-    map.setBoat(positionAt(content.route, time), time);
+    if (sail || now - lastMapUpdate >= MAP_FRAME_MS) {
+      map.setBoat(positionAt(content.route, time), time);
+      lastMapUpdate = now;
+    }
     $('progress').style.width = `${Math.min(100, (time / duration()) * 100)}%`;
     const h = activeHotspot(content.hotspots, video.currentTime);
     if (h !== active) setActive(h);
@@ -143,9 +148,8 @@ function showInfo(h) {
   $('info-title').textContent = h ? h.title : t('idleTitle');
   $('info-summary').textContent = h ? h.summary : t('idleText');
   $('more-btn').hidden = !h;
-  panel.classList.remove('fresh');
-  void panel.offsetWidth; // animatie opnieuw starten
-  panel.classList.add('fresh');
+  // Web Animations API: geen geforceerde herberekening van de layout nodig
+  if (!reducedMotion.matches) panel.animate([{ transform: 'translateY(15%)', opacity: 0 }, {}], { duration: 350, easing: 'ease-out' });
 }
 
 // Naam voor schermlezers = zichtbare tekst + actie (WCAG 2.5.3)

@@ -27,7 +27,7 @@ tests/           test van de koppeling tussen film en kaart
 
 ## Lokaal draaien
 
-1. Installeer XAMPP, zet Apache en MySQL aan en zet deze map in `htdocs` (dus `C:/xampp/htdocs/HUA-2`).
+1. Installeer XAMPP, zet Apache en MySQL aan en zet deze map in `htdocs` (dus `C:/xampp/htdocs/HUA-2`). Zet in `C:/xampp/apache/conf/httpd.conf` de regels voor `mod_deflate` en `mod_filter` aan (het `#` weghalen) voor compressie; op de meeste webhosting staat dat al aan.
 2. Maak de database met voorbeeldcontent:
    ```
    C:/xampp/mysql/bin/mysql -u root < src/database/schema.sql

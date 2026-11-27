@@ -4,3 +4,15 @@
   Header always set Referrer-Policy "same-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
+
+# Cache. Geen build-stap, dus eigen CSS/JS/JSON zonder versienummer: kort cachen en daarna
+# met ETag controleren, zodat een nieuwe versie direct zichtbaar is. Vaste bibliotheken en
+# afbeeldingen veranderen niet: een jaar cachen.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|json|html)$">
+    Header set Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(svg|png|jpe?g|webp|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
