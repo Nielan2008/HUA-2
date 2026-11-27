@@ -75,6 +75,10 @@ Uitgevoerd met curl en in de browser.
 | C-15 | C1 | Meerkeuzevraag aanmaken | Verschijnt in de API met de antwoorden | Geslaagd |
 | C-16 | C3 | Uitloggen | Daarna terug naar login | Geslaagd |
 
+## 4b. Beveiliging
+
+Uitgevoerd met `bash tests/security.sh` (51 aanvallen, alle geslaagd) en `php tests/totp.test.php`. Onderdelen: afgeschermde bestanden, SQL-injectie, brute force per IP en per account, geen informatie over bestaande accounts (melding en reactietijd), CSRF, sessie-overname, beveiligingsheaders, rechten omzeilen met "element inspecteren", wachtwoord vergeten (eenmalig, gehashte token, Host-header), 2FA (replay, raden, verplicht na wachtwoord) en het beëindigen van sessies na een wachtwoordwijziging. Details en gevonden problemen: [beveiliging.md](beveiliging.md).
+
 ## 5. Toegankelijkheid
 
 | Test | Resultaat |

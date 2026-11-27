@@ -2,7 +2,7 @@
 CREATE DATABASE IF NOT EXISTS oudegracht CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE oudegracht;
 
-DROP TABLE IF EXISTS quiz_item_translations, quiz_items, hotspot_media, hotspot_translations,
+DROP TABLE IF EXISTS password_resets, quiz_item_translations, quiz_items, hotspot_media, hotspot_translations,
   hotspots, route_points, settings, audit_log, login_attempts, users;
 
 CREATE TABLE users (
@@ -11,7 +11,18 @@ CREATE TABLE users (
   email VARCHAR(190) NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
   role ENUM('admin','editor') NOT NULL DEFAULT 'editor',
+  must_change_pw TINYINT(1) NOT NULL DEFAULT 0,   -- na aanmaken/reset door beheerder eerst eigen wachtwoord kiezen
+  totp_secret VARCHAR(64) NULL,                   -- 2FA-sleutel (base32), alleen gezet als 2FA aan staat
+  totp_last_step BIGINT NULL,                     -- laatst gebruikte code, tegen hergebruik
   last_login DATETIME NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE password_resets (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  token_hash CHAR(64) NOT NULL UNIQUE,            -- sha256 van de token; de token zelf staat alleen in de e-mail
+  expires_at DATETIME NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 CREATE TABLE audit_log (
@@ -26,9 +37,12 @@ CREATE TABLE audit_log (
 
 CREATE TABLE login_attempts (
   id INT AUTO_INCREMENT PRIMARY KEY,
+  kind ENUM('login','2fa','reset') NOT NULL DEFAULT 'login',
   ip VARCHAR(45) NOT NULL,
+  email VARCHAR(190) NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  INDEX (ip, created_at)
+  INDEX (kind, ip, created_at),
+  INDEX (kind, email, created_at)
 ) ENGINE=InnoDB;
 
 CREATE TABLE settings (

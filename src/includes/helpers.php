@@ -112,6 +112,7 @@ function page_header(string $title, ?array $user): void
           <?php foreach ($nav as $href => $label): ?>
             <li><a href="<?= $href ?>"<?= ($current === $href || ($href === 'index.php' && $current === 'hotspot-edit.php')) ? ' aria-current="page"' : '' ?>><?= $label ?></a></li>
           <?php endforeach; ?>
+          <li><a href="account.php"<?= $current === 'account.php' ? ' aria-current="page"' : '' ?>>Mijn account</a></li>
           <li><a href="../public/" target="_blank" rel="noopener">Bekijk de app</a></li>
         </ul>
       </nav>
@@ -131,4 +132,16 @@ function page_header(string $title, ?array $user): void
 function page_footer(): void
 {
     echo "  </main>\n  <script src=\"js/admin.js\"></script>\n</body>\n</html>\n";
+}
+
+/** Stuurt een e-mail, of schrijft hem in het logbestand bij mail_mode 'log' (ontwikkelen zonder mailserver). */
+function send_mail(string $to, string $subject, string $body): bool
+{
+    // Header-injectie voorkomen: geen regeleinden in adres of onderwerp
+    if (preg_match('/[\r\n]/', $to . $subject) || !filter_var($to, FILTER_VALIDATE_EMAIL)) return false;
+    if (config('mail_mode') === 'mail') {
+        $headers = 'From: ' . config('mail_from') . "\r\nContent-Type: text/plain; charset=UTF-8";
+        return mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
+    }
+    return file_put_contents(config('mail_log'), sprintf("[%s] Aan: %s\nOnderwerp: %s\n\n%s\n-----\n", date('c'), $to, $subject, $body), FILE_APPEND | LOCK_EX) !== false;
 }

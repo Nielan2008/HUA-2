@@ -75,3 +75,15 @@ if (overlay) {
   video.addEventListener('loadedmetadata', show);
   new ResizeObserver(show).observe(video);
 }
+
+// QR-code voor de authenticator-app (bibliotheek lokaal, geen externe dienst die de sleutel ziet)
+const qrEl = document.getElementById('totp-qr');
+if (qrEl && window.qrcode) {
+  const qr = window.qrcode(0, 'M');
+  qr.addData(qrEl.dataset.uri);
+  qr.make();
+  const img = new Image();
+  img.src = qr.createDataURL(5, 8);
+  img.alt = '';
+  qrEl.append(img);
+}

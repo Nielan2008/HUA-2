@@ -33,6 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'type' => ($_POST['type'] ?? '') === 'choice' ? 'choice' : 'find',
         'correct_answer' => max(0, (int)($_POST['correct_answer'] ?? 1) - 1),
     ];
+    if ($item['type'] === 'find') $item['correct_answer'] = 0;   // zoekopdracht heeft geen antwoordnummer
     if (!query('SELECT 1 FROM hotspots WHERE id = ?', [$item['hotspot_id']])->fetchColumn()) $errors['hotspot_id'] = 'Kies bij welke plek de vraag hoort.';
 
     $options = [];

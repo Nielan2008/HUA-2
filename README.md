@@ -36,7 +36,7 @@ tests/           test van de koppeling tussen film en kaart
 3. Andere databasegegevens? Kopieer `src/includes/config.example.php` naar `src/includes/config.php` en pas die aan.
 4. Open de app op <http://localhost/HUA-2/src/public/> en het CMS op <http://localhost/HUA-2/src/admin/>.
 
-**Demo-accounts.** Wijzig de wachtwoorden na installatie via *Gebruikers*.
+**Demo-accounts.** Bij de eerste login moet je een eigen wachtwoord kiezen. Zet daarna tweestapsverificatie aan via *Mijn account*.
 
 | Rol | E-mail | Wachtwoord |
 |---|---|---|
@@ -45,10 +45,14 @@ tests/           test van de koppeling tussen film en kaart
 
 De film in `src/uploads/film-1929.mp4` is een **voorbeeldfilm** tot HUA de echte opname aanlevert. Vervang hem via *Instellingen* en controleer daarna de vaarroute en de filmtijden van de hotspots.
 
+Al een database met content? Gebruik dan `src/database/migratie-beveiliging.sql` in plaats van stap 2; die voegt de nieuwe kolommen toe zonder iets te wissen.
+
 ## Testen
 
 ```
-node tests/route.test.mjs
+node tests/route.test.mjs       # koppeling film en kaart
+php tests/totp.test.php         # 2FA-codes (RFC 6238)
+bash tests/security.sh          # 51 aanvallen op het CMS (alleen op een testdatabase)
 ```
 
 Het volledige testrapport staat in [docs/testrapport.md](docs/testrapport.md).
@@ -62,3 +66,4 @@ Het volledige testrapport staat in [docs/testrapport.md](docs/testrapport.md).
 - [Planning](docs/planning.md)
 - [Testrapport](docs/testrapport.md)
 - [Logboek](docs/logboek.md)
+- [Beveiliging](docs/beveiliging.md)

@@ -1,6 +1,15 @@
 <?php
 declare(strict_types=1);
 
+// Nooit foutdetails (paden, SQL) aan bezoekers tonen; wel loggen voor de beheerder.
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+set_exception_handler(function (Throwable $e): void {
+    error_log('HUA: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+    if (!headers_sent()) http_response_code(500);
+    echo 'Er ging iets mis. Probeer het later opnieuw of neem contact op met de beheerder.';
+});
+
 function config(string $key)
 {
     static $cfg = null;

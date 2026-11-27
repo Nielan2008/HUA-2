@@ -87,3 +87,7 @@ td form { margin: 0; }
   .logout { margin-left: 0; }
   table { display: block; overflow-x: auto; }
 }
+
+.qr-wrap { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
+.qr img { display: block; background: #fff; image-rendering: pixelated; }
+.secret { font-size: 1.15em; letter-spacing: .08em; background: var(--licht); padding: .2rem .4rem; }

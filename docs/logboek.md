@@ -11,6 +11,7 @@ De volledige geschiedenis staat in de commits (`git log`). Hier de hoofdlijnen p
 | 27 nov 2026 | CMS | Login met rollen (redacteur/beheerder), CSRF, max. inlogpogingen, sessietime-out; beheer van hotspots, foto's, geluid, speurtocht, vaarroute (film pauzeren + tikken op de kaart), instellingen en gebruikers; audit-log |
 | 27 nov 2026 | Testen en verbeteren | Unittest film-kaart, functionele tests app en CMS, Lighthouse 100 toegankelijkheid; vijf fouten gevonden en opgelost (zie [testrapport](testrapport.md) §7) |
 | 27 nov 2026 | Feedback: responsive, touch, punten in de film | Schaal op schermgrootte, paneel onder de kaart, geen per-ongeluk-zoom op touch; klikbare punten in de film, in te stellen in het CMS door in de film te tikken |
+| 27 nov 2026 | Beveiligingsaudit CMS | 11 problemen gevonden en opgelost (o.a. `.git` openbaar, foutmeldingen zichtbaar, brute force per account); 2FA, wachtwoord vergeten, verplicht eigen wachtwoord; 51 geautomatiseerde aanvalstests |
 
 ## Gebruik van AI
 
