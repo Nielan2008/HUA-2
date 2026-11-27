@@ -179,6 +179,7 @@ page_header($id ? 'Hotspot bewerken: ' . ($tr['nl']['title'] ?? '') : 'Nieuwe ho
       </div>
       <div>
         <label for="window_before">Seconden vooraf tonen</label>
+        <p class="hint" id="window-hint">Bepaalt hoe lang de plek in beeld is: het punt in de film, de tekst onder de kaart, het geluid en de rode marker. Standaard 4 seconden vóór en 8 seconden ná de filmtijd, dus 12 seconden.</p>
         <input id="window_before" name="window_before" inputmode="decimal" value="<?= e((string)$h['window_before']) ?>"<?= invalid($errors, 'window_before') ?>>
         <?= field_error($errors, 'window_before') ?>
       </div>

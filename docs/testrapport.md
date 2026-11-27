@@ -49,6 +49,8 @@ Versie 1.0 · 27 november 2026 · hoort bij het [technisch ontwerp](technisch-on
 | T18 | M5 | Touch: dubbeltik of knijpen op de pagina | Pagina zoomt niet; kaart zoomt wel met knijpen; lang drukken opent geen menu | Geslaagd (`touch-action: pan-x pan-y`, contextmenu uit) |
 | T19 | M3, M4 | Klikbaar punt in de film (bij 92 s en 150 s) | Punt verschijnt op de plek in het beeld; tikken opent "Lees meer"; label klapt naar links aan de rechterkant van het beeld | Geslaagd |
 | T20 | C1 | CMS: tik in de film om het punt te plaatsen; één veld leeg of > 100 | Waarden ingevuld en marker getoond; foutmelding; leeg = geen punt | Geslaagd |
+| T21 | M6 | Laptop 1536×720 (Windows 125%), muis | Compacte weergave: tekst 14px, knoppen 40px, alles past zonder scrollen | Geslaagd |
+| T22 | M5 | Digibord 1920×1080, touch | Grote weergave blijft: tekst 20px, knoppen 64px | Geslaagd |
 
 ## 4. Functionele tests CMS
 
@@ -106,3 +108,4 @@ Uitgevoerd met curl en in de browser.
 | Op een laptop oogde de app "ingezoomd" en het infopaneel bedekte de kaart | Lettergrootte en knoppen schaalden alleen met de breedte; paneel lag over de kaart | Schaal op breedte én hoogte (`vmin`), knoppen 48–80px, paneel onder de kaart |
 | Pagina zoomde per ongeluk bij dubbeltik/knijpen op touch | Standaard browsergedrag | `touch-action: pan-x pan-y`; kaart houdt eigen zoom |
 | Voorgelezen knopnaam bevatte niet de zichtbare tekst (WCAG 2.5.3, spraakbediening) | `aria-label` week af van de zichtbare tekst | Zichtbare tekst + verborgen actie ("…, vaar erheen"); axe/Lighthouse zonder fouten |
+| Op een laptop met muis oogde de app nog steeds ingezoomd | Alle maten waren afgestemd op vingers op een digibord | Met muis/touchpad (`pointer: fine`) compactere maten; met touch blijven de grote aanraakdoelen |
