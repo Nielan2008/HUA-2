@@ -8,23 +8,50 @@ Interactieve webapplicatie + CMS voor de tentoonstelling *Ontmoet de Oudegracht*
 ## Structuur
 
 ```
-docs/          debriefing, technisch ontwerp, plan van aanpak, offerte, testrapport, logboek
-src/public/    webapplicatie voor het digibord (HTML/CSS/JS)
-src/admin/     CMS voor medewerkers (PHP/MySQL)
+docs/            debriefing, technisch ontwerp, plan van aanpak, offerte, testrapport, logboek
+src/public/      webapplicatie voor het digibord (HTML/CSS/JS, Leaflet lokaal)
+src/api/         content.php: alle content in één JSON-call
+src/admin/       CMS voor medewerkers (PHP)
+src/includes/    database, login, CSRF, uploads (niet direct opvraagbaar)
+src/database/    schema.sql en seed.sql (voorbeeldcontent)
+src/uploads/     film, foto's en geluiden (PHP-uitvoer uitgeschakeld)
+tests/           test van de koppeling tussen film en kaart
 ```
 
 ## Techniek
 
-- HTML, CSS, vanilla JavaScript
-- Leaflet + OpenStreetMap voor de meelopende kaart
-- PHP 8 + MySQL (XAMPP/Laragon) voor CMS en API
+- HTML, CSS, vanilla JavaScript (ES-modules, geen build-stap)
+- Leaflet 1.9.4 + OpenStreetMap voor de meelopende kaart
+- PHP 8 + MySQL/MariaDB met PDO prepared statements
 - WCAG 2.1 AA, touch-first (geen hover), geschikt voor digibord
 
 ## Lokaal draaien
 
-1. Installeer XAMPP of Laragon en zet Apache + MySQL aan.
-2. Wijs de document root naar `src/` (of kopieer/symlink `src` naar `htdocs/oudegracht`).
-3. Database-setup en inlog volgen zodra het CMS staat.
+1. Installeer XAMPP, zet Apache en MySQL aan en zet deze map in `htdocs` (dus `C:/xampp/htdocs/HUA-2`).
+2. Maak de database met voorbeeldcontent:
+   ```
+   C:/xampp/mysql/bin/mysql -u root < src/database/schema.sql
+   C:/xampp/mysql/bin/mysql -u root < src/database/seed.sql
+   ```
+3. Andere databasegegevens? Kopieer `src/includes/config.example.php` naar `src/includes/config.php` en pas die aan.
+4. Open de app op <http://localhost/HUA-2/src/public/> en het CMS op <http://localhost/HUA-2/src/admin/>.
+
+**Demo-accounts.** Wijzig de wachtwoorden na installatie via *Gebruikers*.
+
+| Rol | E-mail | Wachtwoord |
+|---|---|---|
+| Beheerder | admin@hua.local | Oudegracht-admin1 |
+| Redacteur | redacteur@hua.local | Oudegracht-redactie1 |
+
+De film in `src/uploads/film-1929.mp4` is een **voorbeeldfilm** tot HUA de echte opname aanlevert. Vervang hem via *Instellingen* en controleer daarna de vaarroute en de filmtijden van de hotspots.
+
+## Testen
+
+```
+node tests/route.test.mjs
+```
+
+Het volledige testrapport staat in [docs/testrapport.md](docs/testrapport.md).
 
 ## Documenten
 
@@ -33,3 +60,5 @@ src/admin/     CMS voor medewerkers (PHP/MySQL)
 - [Plan van aanpak](docs/plan-van-aanpak.md)
 - [Offerte](docs/offerte.md)
 - [Planning](docs/planning.md)
+- [Testrapport](docs/testrapport.md)
+- [Logboek](docs/logboek.md)

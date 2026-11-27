@@ -1,0 +1,289 @@
+// Ontmoet de Oudegracht — hoofdscript van de webapp.
+import { positionAt, activeHotspot, neighbour } from './route.js';
+import { createMap } from './map.js';
+import { createQuiz } from './quiz.js';
+
+const $ = id => document.getElementById(id);
+const UPLOADS = '../uploads/';
+const RETRY_MS = 30000;
+const SAIL_MS = 900;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+const video = $('video');
+let lang = 'nl';
+let content = null;
+let strings = {};
+let active = null;
+let sail = null;          // { from, to, start } tijdens de vaar-animatie
+let soundOn = true;
+let audio = null;
+let lastTouch = Date.now();
+let attract = false;
+let retryTimer = null;
+let wantedLang = 'nl';  // taal die geladen moet worden, ook na een mislukte poging
+
+const t = (key, vars = {}) => (strings[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+const duration = () => video.duration || content?.route.at(-1)?.[0] || 1;
+
+const map = createMap($('map'), { onSelect: goTo, label: h => t('goTo', { title: h.title }) });
+const quiz = createQuiz({
+  getItems: () => content.quiz,
+  t,
+  onSeek: id => { const h = content.hotspots.find(x => x.id === id); if (h) goTo(h); },
+  onEnd: () => showInfo(active),
+});
+
+// ---------- Laden en tekenen ----------
+
+async function load(newLang) {
+  clearTimeout(retryTimer);
+  wantedLang = newLang;
+  try {
+    const [c, s] = await Promise.all([
+      fetch(`../api/content.php?lang=${newLang}`).then(r => (r.ok ? r.json() : Promise.reject(new Error(r.status)))),
+      fetch(`lang/${newLang}.json`).then(r => r.json()),
+    ]);
+    content = c;
+    strings = s;
+    lang = newLang;
+    $('error').hidden = true;
+    render();
+    return true;
+  } catch (err) {
+    console.error(err);
+    $('error').hidden = false;
+    retryTimer = setTimeout(() => load(newLang), RETRY_MS);
+    return false;
+  }
+}
+
+function render() {
+  document.documentElement.lang = lang;
+  document.title = `${t('title')} · Het Utrechts Archief`;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  const [nl, en] = $('lang-btn').querySelectorAll('span');
+  nl.classList.toggle('on', lang === 'nl');
+  en.classList.toggle('on', lang === 'en');
+  $('lang-btn').setAttribute('aria-label', t('langLabel'));
+  $('prev-btn').setAttribute('aria-label', t('prev'));
+  $('next-btn').setAttribute('aria-label', t('nextPlace'));
+  $('compare-range').setAttribute('aria-label', t('compare'));
+  updatePlayLabel();
+
+  const s = content.settings;
+  $('intro-title').textContent = s.intro_title;
+  $('intro-text').textContent = s.intro_text;
+  $('colofon-text').textContent = s.colofon_text;
+  const src = UPLOADS + encodeURIComponent(s.video_file);
+  if (video.getAttribute('src') !== src) video.setAttribute('src', src);
+
+  map.setData(content.route, content.hotspots);
+  renderStops();
+  active = null; // forceer opnieuw tonen in de nieuwe taal
+}
+
+function renderStops() {
+  const list = $('stops');
+  list.replaceChildren();
+  content.hotspots.forEach((h, i) => {
+    const li = document.createElement('li');
+    li.style.left = `${(h.video_time / duration()) * 100}%`;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'stop';
+    b.dataset.id = h.id;
+    b.setAttribute('aria-label', t('goTo', { title: h.title }));
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.textContent = i + 1;
+    const name = document.createElement('span');
+    name.className = 'name';
+    name.textContent = h.title;
+    b.append(dot, name);
+    b.addEventListener('click', () => goTo(h));
+    li.append(b);
+    list.append(li);
+  });
+}
+
+// ---------- Film ↔ kaart ----------
+
+function tick(now) {
+  if (content) {
+    let time = video.currentTime;
+    if (sail) {
+      const p = Math.min(1, (now - sail.start) / SAIL_MS);
+      time = sail.from + (sail.to - sail.from) * (1 - (1 - p) ** 3);
+      if (p === 1) sail = null;
+    }
+    map.setBoat(positionAt(content.route, time), time);
+    $('progress').style.width = `${Math.min(100, (time / duration()) * 100)}%`;
+    const h = activeHotspot(content.hotspots, video.currentTime);
+    if (h !== active) setActive(h);
+  }
+  requestAnimationFrame(tick);
+}
+
+function setActive(h) {
+  active = h;
+  map.setActive(h?.id);
+  document.querySelectorAll('#stops .stop').forEach(b => b.setAttribute('aria-current', String(Number(b.dataset.id) === h?.id)));
+  $('caption').textContent = h?.title ?? '';
+  if (h) $('live').textContent = t('nowAt', { title: h.title });
+  if (!quiz.open) showInfo(h);
+  playSound(h);
+}
+
+function showInfo(h) {
+  $('info').hidden = !h;
+  if (!h) return;
+  $('info-title').textContent = h.title;
+  $('info-summary').textContent = h.summary;
+}
+
+function goTo(h) {
+  if (!reducedMotion.matches) sail = { from: video.currentTime, to: h.video_time, start: performance.now() };
+  video.currentTime = h.video_time;
+  video.play().catch(() => {});
+}
+
+function seekToFraction(clientX) {
+  const r = $('track').getBoundingClientRect();
+  video.currentTime = Math.max(0, Math.min(1, (clientX - r.left) / r.width)) * duration();
+}
+
+// ---------- Geluid (W1): zachte omgevingsgeluiden per plek ----------
+
+function fade(el, to, done) {
+  const step = (to - el.volume) / 15;
+  let n = 0;
+  const id = setInterval(() => {
+    el.volume = Math.max(0, Math.min(1, el.volume + step));
+    if (++n >= 15) { clearInterval(id); done?.(); }
+  }, 40);
+}
+
+function playSound(h) {
+  if (audio) { const old = audio; fade(old, 0, () => old.pause()); audio = null; }
+  if (!soundOn || attract || !h?.sound_file) return;
+  audio = new Audio(UPLOADS + encodeURIComponent(h.sound_file));
+  audio.loop = true;
+  audio.volume = 0;
+  audio.play().then(() => fade(audio, 0.6)).catch(() => {});
+}
+
+// ---------- Lees meer + toen en nu (W7) ----------
+
+function openMore() {
+  const h = active;
+  if (!h) return;
+  $('more-title').textContent = h.title;
+  $('more-body').textContent = h.body;
+  $('more-source').textContent = h.source_ref ? t('source', { source: h.source_ref }) : '';
+  const then = h.media.find(m => m.type === 'then');
+  const now = h.media.find(m => m.type === 'now');
+  $('compare').hidden = !then && !now;
+  $('compare').querySelector('.slider').hidden = !(then && now);
+  for (const [img, m] of [[$('img-then'), then], [$('img-now'), now]]) {
+    img.hidden = !m;
+    if (m) { img.src = UPLOADS + encodeURIComponent(m.file); img.alt = m.alt; }
+  }
+  $('compare-credit').textContent = [then, now].filter(Boolean).map(m => m.credit).filter(Boolean).join(' · ');
+  $('compare-range').value = 50;
+  updateCompare();
+  video.pause(); // niet doorvaren tijdens het lezen
+  $('more').showModal();
+}
+
+function updateCompare() {
+  const v = $('compare-range').value;
+  $('img-then').style.clipPath = $('img-now').hidden ? 'none' : `inset(0 ${100 - v}% 0 0)`;
+}
+
+// ---------- Attract-modus (M8, W8) ----------
+
+function resetIdle() {
+  lastTouch = Date.now();
+  $('idle-warning').hidden = true;
+}
+
+function checkIdle() {
+  if (attract || !content) return;
+  const idle = (Date.now() - lastTouch) / 1000;
+  const limit = content.settings.idle_timeout;
+  $('idle-warning').hidden = idle < limit - 10;
+  if (idle >= limit) enterAttract();
+}
+
+async function enterAttract() {
+  attract = true;
+  $('idle-warning').hidden = true;
+  document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  quiz.stop();
+  playSound(null);
+  if (lang !== 'nl') await load('nl');
+  video.play().catch(() => {});
+  $('attract').hidden = false;
+  document.body.classList.add('attract-on');
+}
+
+function leaveAttract() {
+  attract = false;
+  $('attract').hidden = true;
+  document.body.classList.remove('attract-on');
+  resetIdle();
+  playSound(active);
+  $('intro').showModal();
+}
+
+function updatePlayLabel() {
+  $('play-btn').textContent = video.paused ? '▶' : '❚❚';
+  $('play-btn').setAttribute('aria-label', t(video.paused ? 'play' : 'pause'));
+}
+
+// ---------- Gebeurtenissen ----------
+
+document.addEventListener('pointerdown', resetIdle, true);
+document.addEventListener('keydown', resetIdle, true);
+$('attract').addEventListener('pointerdown', e => { e.preventDefault(); leaveAttract(); });
+setInterval(checkIdle, 1000);
+
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => $(b.dataset.open).showModal()));
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+$('intro').addEventListener('close', () => video.play().catch(() => {}));
+$('more').addEventListener('close', () => video.play().catch(() => {}));
+
+$('more-btn').addEventListener('click', openMore);
+$('compare-range').addEventListener('input', updateCompare);
+$('play-btn').addEventListener('click', () => (video.paused ? video.play() : video.pause()));
+video.addEventListener('play', updatePlayLabel);
+video.addEventListener('pause', updatePlayLabel);
+video.addEventListener('loadedmetadata', () => content && renderStops());
+
+$('prev-btn').addEventListener('click', () => { const h = neighbour(content.hotspots, video.currentTime, -1); if (h) goTo(h); });
+$('next-btn').addEventListener('click', () => { const h = neighbour(content.hotspots, video.currentTime, 1); if (h) goTo(h); });
+
+const track = $('track');
+track.addEventListener('pointerdown', e => {
+  if (e.target.closest('.stop')) return;
+  track.setPointerCapture(e.pointerId);
+  sail = null;
+  seekToFraction(e.clientX);
+});
+track.addEventListener('pointermove', e => { if (track.hasPointerCapture(e.pointerId)) seekToFraction(e.clientX); });
+
+$('quiz-btn').addEventListener('click', () => { $('info').hidden = true; quiz.start(); });
+$('sound-btn').addEventListener('click', () => {
+  soundOn = !soundOn;
+  $('sound-btn').setAttribute('aria-pressed', String(soundOn));
+  playSound(soundOn ? active : null);
+});
+$('lang-btn').addEventListener('click', () => { quiz.stop(); load(lang === 'nl' ? 'en' : 'nl'); });
+$('retry-btn').addEventListener('click', () => load(wantedLang));
+addEventListener('resize', () => map.resize());
+
+// ---------- Start ----------
+
+if (await load('nl')) $('intro').showModal();
+requestAnimationFrame(tick);

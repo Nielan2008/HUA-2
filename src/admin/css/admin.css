@@ -1,0 +1,83 @@
+/* CMS Ontmoet de Oudegracht — huisstijl HUA, toegankelijk (WCAG 2.1 AA) */
+:root {
+  --paars: #010044;
+  --groenbeige: #B2910A;
+  --rood: #c41d17;      /* donkerder rood: 5.6:1 op wit */
+  --groen: #00707e;     /* 5.5:1 op wit */
+  --grijs: #4a4a68;
+  --licht: #f3f1ea;
+  font-family: "Akzidenz-Grotesk", Arial, Helvetica, sans-serif;
+  font-size: 17px;
+  color: var(--paars);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--licht); line-height: 1.5; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--groenbeige); outline-offset: 2px; }
+a { color: var(--paars); }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: .6rem 1.5rem; background: var(--paars); color: #fff; }
+.top .app { margin: 0; font-weight: 700; }
+.top nav ul { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.top nav a { display: block; padding: .5rem .8rem; color: #fff; text-decoration: none; border-radius: 4px; }
+.top nav a[aria-current="page"] { background: #fff; color: var(--paars); font-weight: 700; }
+.top nav a:focus-visible { outline-color: #fff; }
+.logout { margin-left: auto; display: flex; align-items: center; gap: .6rem; }
+.logout .btn { color: #fff; background: transparent; border-color: #fff; }
+
+main { max-width: 72rem; margin: 0 auto; padding: 1.5rem; }
+h1 { margin-top: 0; }
+.card { background: #fff; padding: 1.5rem; margin: 1.5rem 0; border-top: 6px solid var(--groenbeige); border-radius: 4px; }
+.narrow { max-width: 28rem; }
+fieldset { border: 1px solid #c9c6d8; border-radius: 4px; margin: 0 0 1.5rem; padding: 1rem 1.25rem; }
+legend { font-weight: 700; font-size: 1.1em; padding: 0 .3rem; }
+label { display: block; margin: .9rem 0 .25rem; font-weight: 700; }
+label.check { display: flex; gap: .5rem; align-items: center; font-weight: 400; }
+.hint { color: var(--grijs); font-weight: 400; font-size: .9em; }
+input:not([type=checkbox]):not([type=file]), select, textarea {
+  width: 100%; padding: .55rem .7rem; font: inherit; color: inherit;
+  border: 2px solid var(--grijs); border-radius: 4px; background: #fff;
+}
+input[type=checkbox] { width: 1.3rem; height: 1.3rem; }
+[aria-invalid="true"] { border-color: var(--rood) !important; }
+.field-error { margin: .25rem 0 0; color: var(--rood); font-weight: 700; }
+.field-error::before { content: "⚠ "; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0 1rem; }
+
+.btn {
+  display: inline-block; min-height: 44px; padding: .5rem 1rem; margin-top: 1rem;
+  font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+  color: var(--paars); background: #fff; border: 2px solid var(--paars); border-radius: 4px;
+}
+.btn.primary { color: #fff; background: var(--paars); }
+.btn.danger { color: var(--rood); border-color: var(--rood); }
+.btn.small { min-height: 36px; padding: .3rem .7rem; margin: 0; font-size: .9em; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; margin: 1rem 0; }
+caption { text-align: left; font-weight: 700; padding: .5rem 0; }
+th, td { padding: .6rem .7rem; text-align: left; border-bottom: 1px solid #ddd; vertical-align: middle; }
+th { background: var(--paars); color: #fff; }
+td form { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.inline { display: flex; gap: .4rem; }
+.inline input { width: 12rem !important; padding: .3rem .5rem !important; }
+.warn { color: var(--rood); }
+
+.flash { padding: .8rem 1rem; border-radius: 4px; border-left: 6px solid var(--groen); background: #e3f3f4; }
+.flash.error { border-color: var(--rood); background: #fde9e8; }
+.flash ul { margin: .3rem 0 0; }
+
+.picker { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.picker video { width: 100%; background: #000; border-radius: 4px; }
+.map { height: 340px; border-radius: 4px; }
+.media-list { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.media-list li { display: flex; gap: 1rem; align-items: flex-start; }
+.media-list img { border-radius: 4px; object-fit: cover; aspect-ratio: 4 / 3; }
+
+@media (max-width: 760px) {
+  .picker { grid-template-columns: 1fr; }
+  .logout { margin-left: 0; }
+  table { display: block; overflow-x: auto; }
+}

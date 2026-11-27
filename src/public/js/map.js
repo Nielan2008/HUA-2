@@ -1,0 +1,60 @@
+// Leaflet-kaart met vaarroute, gevaren spoor, bootmarker en hotspots.
+/* global L */
+import { trailUntil } from './route.js';
+
+export function createMap(el, { onSelect, label }) {
+  const map = L.map(el, { zoomSnap: 0.5 }).setView([52.091, 5.119], 16);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(map);
+
+  const routeLine = L.polyline([], { color: '#008899', weight: 6, opacity: 0.6, dashArray: '2 10' }).addTo(map);
+  const trail = L.polyline([], { color: '#010044', weight: 7 }).addTo(map);
+  const boat = L.marker([52.091, 5.119], {
+    icon: L.divIcon({ className: 'boat-icon', iconSize: [34, 34] }),
+    interactive: false, keyboard: false, zIndexOffset: 1000,
+  }).addTo(map);
+  let markers = new Map();
+  let route = [];
+
+  return {
+    setData(newRoute, hotspots) {
+      route = newRoute;
+      routeLine.setLatLngs(route.map(p => [p[1], p[2]]));
+      markers.forEach(m => m.remove());
+      markers = new Map();
+      hotspots.forEach((h, i) => {
+        const m = L.marker([h.lat, h.lng], {
+          icon: L.divIcon({ className: 'hotspot-icon', html: String(i + 1), iconSize: [64, 64] }),
+          keyboard: true, riseOnHover: false,
+        }).addTo(map);
+        m.on('click', () => onSelect(h));
+        const icon = m.getElement();
+        icon.setAttribute('role', 'button');
+        icon.setAttribute('aria-label', label(h));
+        markers.set(h.id, m);
+      });
+      fit();
+    },
+    setBoat(pos, t) {
+      if (!pos) return;
+      boat.setLatLng(pos);
+      trail.setLatLngs(trailUntil(route, t));
+    },
+    setActive(id) {
+      markers.forEach((m, key) => m.getElement()?.classList.toggle('active', key === id));
+    },
+    resize: fit,
+  };
+
+  // Wacht op de layout; onderaan ruimte laten voor het infopaneel.
+  function fit() {
+    requestAnimationFrame(() => {
+      map.invalidateSize();
+      if (route.length) map.fitBounds(routeLine.getBounds(), {
+        paddingTopLeft: [40, 40], paddingBottomRight: [40, Math.min(360, el.clientHeight * 0.45)], maxZoom: 17,
+      });
+    });
+  }
+}

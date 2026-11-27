@@ -1,0 +1,22 @@
+# Logboek — Ontmoet de Oudegracht
+
+De volledige geschiedenis staat in de commits (`git log`). Hier de hoofdlijnen per dag.
+
+| Datum | Wat | Resultaat |
+|---|---|---|
+| 28 okt 2026 | Briefing door HUA | Opdracht en rubric ontvangen |
+| 11 nov 2026 | Toelichting Ellen Blom; interview over keuzes | Debriefing, technisch ontwerp, plan van aanpak, offerte, planningsbord, vragen aan HUA (pdf) |
+| 27 nov 2026 | Database en API | `schema.sql`, `seed.sql` met zes voorbeeldhotspots, NL/EN, vaarroute en speurtocht; `api/content.php` levert alles in één call, valt terug op NL |
+| 27 nov 2026 | Webapplicatie | Film + meelopende kaart (Leaflet), hotspots met infopaneel, "varen" naar een plek, filmstrook met vorige/volgende, intro, colofon, NL/EN, geluid, speurtocht, toen-en-nu-slider, attract-modus, foutmelding met automatisch opnieuw proberen |
+| 27 nov 2026 | CMS | Login met rollen (redacteur/beheerder), CSRF, max. inlogpogingen, sessietime-out; beheer van hotspots, foto's, geluid, speurtocht, vaarroute (film pauzeren + tikken op de kaart), instellingen en gebruikers; audit-log |
+| 27 nov 2026 | Testen en verbeteren | Unittest film-kaart, functionele tests app en CMS, Lighthouse 100 toegankelijkheid; vijf fouten gevonden en opgelost (zie [testrapport](testrapport.md) §7) |
+
+## Gebruik van AI
+
+AI (Claude) is gebruikt bij het schrijven van code en documentatie, zoals toegestaan in de briefing. Alle onderdelen zijn getest volgens het testrapport.
+
+## Open punten
+
+- Echte film en bronmateriaal van HUA invoeren zodra ze binnen zijn; daarna de vaarroute opnieuw vastleggen.
+- Usability-test met een gezin, NVDA-test, test op het digibord.
+- Demonstratievideo en eindpresentatie (7 december).

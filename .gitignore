@@ -2,3 +2,6 @@ graphify-out/
 src/includes/config.php
 src/uploads/*
 !src/uploads/.gitkeep
+!src/uploads/.htaccess
+!src/uploads/film-1929.mp4
+!src/uploads/water.mp3

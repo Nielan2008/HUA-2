@@ -1,0 +1,193 @@
+/* Ontmoet de Oudegracht — webapp voor het digibord. Huisstijl HUA, touch-first, WCAG 2.1 AA. */
+:root {
+  --hua-paars: #010044;
+  --hua-groenbeige: #B2910A;
+  --hua-rood: #EE2D27;
+  --hua-groen: #008899;
+  --wit: #fff;
+  --grijs: #4a4a68;       /* 8.6:1 op wit */
+  --licht: #f3f1ea;
+  --touch: 64px;
+  --radius: 6px;
+  --font: "Akzidenz-Grotesk", "Akzidenz Grotesk", Arial, Helvetica, sans-serif;
+  font-size: clamp(16px, 0.6rem + 0.75vw, 28px);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  font-family: var(--font);
+  color: var(--hua-paars);
+  background: var(--licht);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+h1, h2, h3 { margin: 0 0 .5em; line-height: 1.15; }
+p { line-height: 1.45; max-width: 60ch; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--grijs); font-size: .85em; }
+.big { font-size: 1.2em; }
+.slashes { color: var(--hua-groenbeige); font-weight: 700; letter-spacing: .2em; margin: 0 0 .3em; font-size: 1.4em; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 2000; background: var(--wit); padding: 1rem; }
+
+:focus-visible { outline: 4px solid var(--hua-groenbeige); outline-offset: 3px; }
+
+/* Knoppen: minimaal 64×64, geen hover-afhankelijkheid */
+.btn {
+  min-width: var(--touch); min-height: var(--touch);
+  padding: .4em 1em;
+  font: inherit; font-weight: 700;
+  color: var(--hua-paars); background: var(--wit);
+  border: 3px solid var(--hua-paars); border-radius: var(--radius);
+  cursor: pointer; touch-action: manipulation;
+}
+.btn:active { transform: scale(.97); }
+.btn.primary { color: var(--wit); background: var(--hua-paars); }
+.btn[aria-pressed="false"] { opacity: .75; text-decoration: line-through; }
+.row { display: flex; gap: .6rem; flex-wrap: wrap; }
+
+/* Kopbalk */
+.top {
+  display: flex; align-items: center; gap: 1rem;
+  padding: .5rem 1rem;
+  background: var(--hua-paars); color: var(--wit);
+}
+.top h1 { margin: 0; font-size: 1.5em; flex: 1; }
+.top .btn { background: transparent; color: var(--wit); border-color: var(--wit); }
+.logo { min-width: var(--touch); min-height: var(--touch); padding: 2px; background: none; border: 0; cursor: pointer; }
+.logo img { display: block; width: 60px; height: 60px; }
+.tools { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; }
+#lang-btn span { opacity: .6; }
+#lang-btn span.on { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Film + kaart */
+.stage {
+  display: grid; grid-template-columns: 3fr 2fr; gap: 1rem;
+  padding: 1rem; min-height: 0;
+}
+.film { position: relative; background: #000; border-radius: var(--radius); overflow: hidden; min-height: 0; }
+.film video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.caption {
+  position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%);
+  margin: 0; padding: .3em .8em; max-width: 90%;
+  font-size: 1.6em; font-weight: 700; text-align: center;
+  color: var(--wit); background: rgba(1, 0, 68, .85); border-radius: var(--radius);
+}
+.caption:empty { display: none; }
+.play { position: absolute; left: 1rem; top: 1rem; font-size: 1.2em; background: rgba(255, 255, 255, .9); }
+
+.mapwrap { position: relative; min-height: 0; border-radius: var(--radius); overflow: hidden; }
+#map { position: absolute; inset: 0; background: #dde; }
+.panel {
+  position: absolute; left: .75rem; right: .75rem; bottom: .75rem; z-index: 1000;
+  max-height: calc(100% - 1.5rem); overflow: auto;
+  padding: 1rem 1.25rem;
+  background: var(--wit); border-left: 10px solid var(--hua-groenbeige); border-radius: var(--radius);
+  box-shadow: 0 6px 24px rgba(1, 0, 68, .25);
+  animation: slide-in .35s ease-out;
+}
+@keyframes slide-in { from { transform: translateY(30%); opacity: 0; } }
+.options { display: grid; gap: .5rem; margin: .5rem 0; }
+.options .btn { text-align: left; }
+.options .btn.correct { background: var(--hua-groen); color: var(--wit); border-color: var(--hua-groen); }
+
+/* Kaartmarkers */
+.hotspot-icon {
+  display: grid; place-items: center;
+  font: 700 1.1em var(--font); color: var(--hua-paars);
+  background: var(--hua-groenbeige); border: 4px solid var(--wit); border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+}
+.hotspot-icon.active { background: var(--hua-rood); color: var(--wit); }
+.boat-icon {
+  background: var(--hua-paars); border: 5px solid var(--wit); border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--hua-paars);
+  pointer-events: none;
+}
+
+/* Filmstrook / positie-indicator */
+.strip {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center;
+  padding: .5rem 1rem 1rem;
+}
+.strip .nav { font-size: 1.3em; }
+.track {
+  position: relative; height: calc(var(--touch) + 2.2em);
+  background: var(--wit); border: 3px solid var(--hua-paars); border-radius: var(--radius);
+  touch-action: none; cursor: pointer;
+}
+.progress {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 0;
+  background: repeating-linear-gradient(115deg, rgba(178, 145, 10, .25) 0 12px, rgba(178, 145, 10, .4) 12px 24px);
+  border-right: 5px solid var(--hua-paars);
+  pointer-events: none;
+}
+#stops { list-style: none; margin: 0; padding: 0; }
+#stops li { position: absolute; top: 4px; transform: translateX(-50%); }
+#stops .stop {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  min-width: var(--touch); min-height: var(--touch); padding: 0 .3em;
+  font: 700 .7em var(--font); color: var(--hua-paars); background: none; border: 0; cursor: pointer;
+}
+#stops .stop .dot {
+  display: grid; place-items: center; width: 48px; height: 48px;
+  font-size: 1.3em; background: var(--hua-groenbeige); border: 3px solid var(--wit); border-radius: 50%;
+}
+#stops .stop[aria-current="true"] .dot { background: var(--hua-rood); color: var(--wit); }
+#stops .stop .name { white-space: nowrap; background: rgba(255, 255, 255, .9); padding: 0 .2em; }
+
+/* Dialogen */
+dialog {
+  max-width: min(46rem, 92vw); max-height: 88vh; overflow: auto;
+  padding: 2rem; color: var(--hua-paars);
+  border: 0; border-top: 12px solid var(--hua-groenbeige); border-radius: var(--radius);
+}
+dialog::backdrop { background: rgba(1, 0, 68, .6); }
+dialog .btn { margin-top: 1rem; }
+.compare .frames { position: relative; aspect-ratio: 4 / 3; background: #ccc; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.compare .slider { display: flex; align-items: center; gap: 1rem; margin-top: .5rem; font-weight: 700; }
+.compare input[type=range] { flex: 1; height: var(--touch); accent-color: var(--hua-paars); }
+
+.error {
+  position: fixed; inset: 0; z-index: 3000;
+  display: grid; place-content: center; text-align: center; gap: 1rem;
+  background: var(--licht); font-size: 1.3em;
+}
+.attract {
+  position: fixed; inset: 0; z-index: 2500;
+  display: flex; flex-direction: column; justify-content: flex-start; align-items: center;
+  padding-top: 18vh;
+  background: linear-gradient(rgba(1, 0, 68, .75), transparent 45%);
+  color: var(--wit); font-size: 2.4em; font-weight: 700; text-align: center;
+}
+body.attract-on .panel, body.attract-on .play { display: none; }
+.attract p { margin: 0; animation: pulse 2s ease-in-out infinite; }
+.attract p + p { font-size: .6em; }
+@keyframes pulse { 50% { opacity: .55; } }
+.toast {
+  position: fixed; left: 50%; top: 6rem; transform: translateX(-50%); z-index: 2600;
+  margin: 0; padding: 1rem 1.5rem; max-width: none;
+  background: var(--hua-paars); color: var(--wit); font-weight: 700; border-radius: var(--radius);
+}
+
+/* Staand scherm, tablet, laptop */
+@media (max-aspect-ratio: 1/1), (max-width: 900px) {
+  html, body { height: auto; }
+  body { overflow: auto; grid-template-rows: auto auto auto; }
+  .stage { grid-template-columns: 1fr; grid-template-rows: auto 45vh; }
+  .film video { height: auto; aspect-ratio: 4 / 3; }
+  .top { flex-wrap: wrap; }
+  .top h1 { font-size: 1.2em; }
+  #stops .stop .name { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

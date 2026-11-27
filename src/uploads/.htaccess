@@ -1,0 +1,8 @@
+# Geen scripts uitvoeren in uploads
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+<FilesMatch "\.(php\d?|phtml|phar|cgi|pl)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes
