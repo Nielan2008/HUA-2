@@ -272,6 +272,7 @@ async function enterAttract() {
   video.play().catch(() => {});
   $('attract').hidden = false;
   document.body.classList.add('attract-on');
+  map.resetView(); // volgende bezoeker begint met de hele route in beeld
 }
 
 function leaveAttract() {

@@ -19,6 +19,9 @@ export function createMap(el, { onSelect, label }) {
   }).addTo(map);
   let markers = new Map();
   let route = [];
+  let userMoved = false;   // heeft de bezoeker zelf gezoomd of geschoven? Dan niet terugspringen.
+  el.addEventListener('pointerdown', () => { userMoved = true; });
+  el.addEventListener('wheel', () => { userMoved = true; }, { passive: true });
 
   return {
     setData(newRoute, hotspots) {
@@ -48,7 +51,9 @@ export function createMap(el, { onSelect, label }) {
       markers.forEach((m, key) => m.getElement()?.classList.toggle('active', key === id));
     },
     resize: fit,
-    invalidate: () => map.invalidateSize(),
+    // Kaart van grootte veranderd: opnieuw inpassen, tenzij de bezoeker zelf aan het kijken is.
+    invalidate: () => (userMoved ? map.invalidateSize() : fit()),
+    resetView: () => { userMoved = false; fit(); },
   };
 
   // Wacht op de layout voordat de route in beeld wordt gepast.
