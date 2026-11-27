@@ -35,5 +35,8 @@
   "source": "Source: {source}",
   "boat": "Boat",
   "start1": "Gaardbrug",
-  "end1": "Bezembrug"
+  "end1": "Bezembrug",
+  "idleTitle": "Sail along!",
+  "idleText": "Tap a point on the map, in the film or in the strip below to sail there.",
+  "pinLabel": "More about {title}"
 }

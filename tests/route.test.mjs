@@ -1,6 +1,6 @@
 // node tests/route.test.mjs
 import assert from 'node:assert/strict';
-import { positionAt, trailUntil, activeHotspot, neighbour } from '../src/public/js/route.js';
+import { positionAt, trailUntil, activeHotspot, neighbour, containRect } from '../src/public/js/route.js';
 
 const route = [[0, 52.0, 5.0], [10, 52.1, 5.2], [20, 52.1, 5.4]];
 assert.deepEqual(positionAt(route, -5), [52.0, 5.0], 'voor de start: eerste punt');
@@ -20,4 +20,6 @@ assert.equal(activeHotspot(hs, 17).id, 2, 'overlap: dichtstbijzijnde wint');
 assert.equal(neighbour(hs, 10, 1).id, 2);
 assert.equal(neighbour(hs, 10, -1), null);
 assert.equal(neighbour(hs, 25, -1).id, 2);
+assert.deepEqual(containRect(1600, 900, 4, 3), { left: 200, top: 0, width: 1200, height: 900 }, 'brede box: zwarte balken links/rechts');
+assert.deepEqual(containRect(800, 900, 4, 3), { left: 0, top: 150, width: 800, height: 600 }, 'hoge box: balken boven/onder');
 console.log('route.test: alles goed');

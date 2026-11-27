@@ -26,7 +26,7 @@ export function createMap(el, { onSelect, label }) {
       markers = new Map();
       hotspots.forEach((h, i) => {
         const m = L.marker([h.lat, h.lng], {
-          icon: L.divIcon({ className: 'hotspot-icon', html: String(i + 1), iconSize: [64, 64] }),
+          icon: L.divIcon({ className: 'hotspot-icon', html: String(i + 1), iconSize: null }), // grootte via CSS (--touch)
           keyboard: true, riseOnHover: false,
         }).addTo(map);
         m.on('click', () => onSelect(h));
@@ -46,14 +46,15 @@ export function createMap(el, { onSelect, label }) {
       markers.forEach((m, key) => m.getElement()?.classList.toggle('active', key === id));
     },
     resize: fit,
+    invalidate: () => map.invalidateSize(),
   };
 
-  // Wacht op de layout; onderaan ruimte laten voor het infopaneel.
+  // Wacht op de layout voordat de route in beeld wordt gepast.
   function fit() {
     requestAnimationFrame(() => {
       map.invalidateSize();
       if (route.length) map.fitBounds(routeLine.getBounds(), {
-        paddingTopLeft: [40, 40], paddingBottomRight: [40, Math.min(360, el.clientHeight * 0.45)], maxZoom: 17,
+        padding: [40, 40], maxZoom: 17,
       });
     });
   }

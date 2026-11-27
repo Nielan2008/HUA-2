@@ -70,7 +70,13 @@ td form { margin: 0; }
 .flash ul { margin: .3rem 0 0; }
 
 .picker { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.picker video { width: 100%; background: #000; border-radius: 4px; }
+.picker video { width: 100%; background: #000; border-radius: 4px; display: block; }
+.video-pick { position: relative; }
+.video-overlay { position: absolute; left: 0; top: 0; right: 0; bottom: 56px; cursor: crosshair; } /* bedieningsbalk vrijlaten */
+.video-marker {
+  position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; pointer-events: none;
+  background: var(--groenbeige); border: 4px solid #fff; border-radius: 50%; box-shadow: 0 0 0 3px var(--paars);
+}
 .map { height: 340px; border-radius: 4px; }
 .media-list { list-style: none; padding: 0; display: grid; gap: 1rem; }
 .media-list li { display: flex; gap: 1rem; align-items: flex-start; }

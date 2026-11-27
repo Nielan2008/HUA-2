@@ -29,6 +29,7 @@
     <section class="film" aria-labelledby="film-label">
       <h2 id="film-label" class="sr-only" data-i18n="film">Film uit 1929</h2>
       <video id="video" playsinline muted loop preload="auto" aria-describedby="caption"></video>
+      <div id="pins" class="pins"></div>
       <p id="caption" class="caption" aria-hidden="true"></p>
       <button type="button" class="btn play" id="play-btn" aria-label="Pauzeer de film">❚❚</button>
     </section>
@@ -36,7 +37,7 @@
     <section class="mapwrap" aria-labelledby="map-label">
       <h2 id="map-label" class="sr-only" data-i18n="map">Kaart van de vaartocht</h2>
       <div id="map"></div>
-      <article id="info" class="panel" hidden aria-labelledby="info-title">
+      <article id="info" class="panel" aria-labelledby="info-title">
         <p class="slashes" aria-hidden="true">/ / /</p>
         <h3 id="info-title"></h3>
         <p id="info-summary"></p>

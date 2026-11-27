@@ -1,5 +1,5 @@
 // Ontmoet de Oudegracht — hoofdscript van de webapp.
-import { positionAt, activeHotspot, neighbour } from './route.js';
+import { positionAt, activeHotspot, neighbour, containRect } from './route.js';
 import { createMap } from './map.js';
 import { createQuiz } from './quiz.js';
 
@@ -80,6 +80,7 @@ function render() {
   map.setData(content.route, content.hotspots);
   renderStops();
   active = null; // forceer opnieuw tonen in de nieuwe taal
+  showInfo(null);
 }
 
 function renderStops() {
@@ -130,15 +131,56 @@ function setActive(h) {
   document.querySelectorAll('#stops .stop').forEach(b => b.setAttribute('aria-current', String(Number(b.dataset.id) === h?.id)));
   $('caption').textContent = h?.title ?? '';
   if (h) $('live').textContent = t('nowAt', { title: h.title });
+  renderPin(h);
   if (!quiz.open) showInfo(h);
   playSound(h);
 }
 
+// Paneel blijft staan (kaart springt dan niet); zonder plek toont het uitleg.
 function showInfo(h) {
-  $('info').hidden = !h;
-  if (!h) return;
-  $('info-title').textContent = h.title;
-  $('info-summary').textContent = h.summary;
+  const panel = $('info');
+  panel.hidden = false;
+  $('info-title').textContent = h ? h.title : t('idleTitle');
+  $('info-summary').textContent = h ? h.summary : t('idleText');
+  $('more-btn').hidden = !h;
+  panel.classList.remove('fresh');
+  void panel.offsetWidth; // animatie opnieuw starten
+  panel.classList.add('fresh');
+}
+
+// ---------- Klikbare punten in de film ----------
+
+function renderPin(h) {
+  const pins = $('pins');
+  pins.replaceChildren();
+  const hasPin = h && h.video_x !== null && h.video_y !== null;
+  $('caption').classList.toggle('pinned', !!hasPin);
+  if (!hasPin) return;
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = h.video_x > 60 ? 'pin flip' : 'pin'; // label naar links aan de rechterkant van het beeld
+  b.style.left = `${h.video_x}%`;
+  b.style.top = `${h.video_y}%`;
+  b.setAttribute('aria-label', t('pinLabel', { title: h.title }));
+  const dot = document.createElement('span');
+  dot.className = 'dot';
+  dot.textContent = content.hotspots.indexOf(h) + 1;
+  dot.setAttribute('aria-hidden', 'true');
+  const label = document.createElement('span');
+  label.textContent = h.title;
+  b.append(dot, label);
+  b.addEventListener('click', () => openMore(h));
+  pins.append(b);
+}
+
+// Pinnen liggen over het echte beeld, niet over de zwarte balken naast de film.
+function positionPins() {
+  if (!video.videoWidth) return;
+  const r = containRect(video.clientWidth, video.clientHeight, video.videoWidth, video.videoHeight);
+  Object.assign($('pins').style, {
+    left: `${video.offsetLeft + r.left}px`, top: `${video.offsetTop + r.top}px`,
+    width: `${r.width}px`, height: `${r.height}px`,
+  });
 }
 
 function goTo(h) {
@@ -174,8 +216,7 @@ function playSound(h) {
 
 // ---------- Lees meer + toen en nu (W7) ----------
 
-function openMore() {
-  const h = active;
+function openMore(h = active) {
   if (!h) return;
   $('more-title').textContent = h.title;
   $('more-body').textContent = h.body;
@@ -254,12 +295,14 @@ document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e =
 $('intro').addEventListener('close', () => video.play().catch(() => {}));
 $('more').addEventListener('close', () => video.play().catch(() => {}));
 
-$('more-btn').addEventListener('click', openMore);
+$('more-btn').addEventListener('click', () => openMore());
 $('compare-range').addEventListener('input', updateCompare);
 $('play-btn').addEventListener('click', () => (video.paused ? video.play() : video.pause()));
 video.addEventListener('play', updatePlayLabel);
 video.addEventListener('pause', updatePlayLabel);
-video.addEventListener('loadedmetadata', () => content && renderStops());
+video.addEventListener('loadedmetadata', () => { positionPins(); if (content) renderStops(); });
+new ResizeObserver(positionPins).observe(video);
+document.addEventListener('contextmenu', e => e.preventDefault()); // lang drukken op touch opent geen menu
 
 $('prev-btn').addEventListener('click', () => { const h = neighbour(content.hotspots, video.currentTime, -1); if (h) goTo(h); });
 $('next-btn').addEventListener('click', () => { const h = neighbour(content.hotspots, video.currentTime, 1); if (h) goTo(h); });
@@ -274,6 +317,8 @@ track.addEventListener('pointerdown', e => {
 track.addEventListener('pointermove', e => { if (track.hasPointerCapture(e.pointerId)) seekToFraction(e.clientX); });
 
 $('quiz-btn').addEventListener('click', () => { $('info').hidden = true; quiz.start(); });
+// Paneelhoogte verandert de kaartgrootte; Leaflet moet dat weten.
+new ResizeObserver(() => map.invalidate()).observe($('map'));
 $('sound-btn').addEventListener('click', () => {
   soundOn = !soundOn;
   $('sound-btn').setAttribute('aria-pressed', String(soundOn));

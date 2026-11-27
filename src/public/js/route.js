@@ -38,3 +38,10 @@ export function neighbour(hotspots, t, dir) {
   const list = dir > 0 ? hotspots : [...hotspots].reverse();
   return list.find(h => (dir > 0 ? h.video_time > t + 1 : h.video_time < t - 1)) ?? null;
 }
+
+/** Zichtbaar beeldvlak van een video met object-fit: contain, voor het plaatsen van punten in de film. */
+export function containRect(boxW, boxH, videoW, videoH) {
+  const scale = Math.min(boxW / videoW, boxH / videoH);
+  const width = videoW * scale, height = videoH * scale;
+  return { left: (boxW - width) / 2, top: (boxH - height) / 2, width, height };
+}

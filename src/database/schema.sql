@@ -44,6 +44,8 @@ CREATE TABLE hotspots (
   lat DECIMAL(9,6) NOT NULL,
   lng DECIMAL(9,6) NOT NULL,
   video_time DECIMAL(7,2) NOT NULL,
+  video_x DECIMAL(5,2) NULL,          -- klikbaar punt in de film, % van de breedte (leeg = geen punt)
+  video_y DECIMAL(5,2) NULL,          -- % van de hoogte
   window_before DECIMAL(5,2) NOT NULL DEFAULT 4,
   window_after DECIMAL(5,2) NOT NULL DEFAULT 8,
   sound_file VARCHAR(120) NULL,

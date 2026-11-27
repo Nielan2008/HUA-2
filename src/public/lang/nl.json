@@ -35,5 +35,8 @@
   "source": "Bron: {source}",
   "boat": "Boot",
   "start1": "Gaardbrug",
-  "end1": "Bezembrug"
+  "end1": "Bezembrug",
+  "idleTitle": "Vaar mee!",
+  "idleText": "Tik op een punt op de kaart, in de film of in de strook onderin om erheen te varen.",
+  "pinLabel": "Meer over {title}"
 }

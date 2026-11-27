@@ -7,7 +7,7 @@ Versie 1.0 · 27 november 2026 · hoort bij het [technisch ontwerp](technisch-on
 | Onderdeel | Versie |
 |---|---|
 | Server | XAMPP: Apache, PHP 8.5, MariaDB 10.11, Windows 11 |
-| Browser | Chrome (via DevTools), schermen: 1920×1080 met touch (digibord), 1440×900 (laptop, CMS), 820×1180 staand met touch (iPad) |
+| Browser | Chrome (via DevTools), schermen: 1920×1080 met touch (digibord), 1280×720 en 1366×768 (laptop), 1440×900 (CMS), 820×1180 staand met touch (iPad), 390×844 (telefoon) |
 | Content | Voorbeeldcontent uit `src/database/seed.sql`, voorbeeldfilm van 200 seconden |
 | Hulpmiddelen | Chrome DevTools, Lighthouse, curl (CMS-scenario's), Node (`tests/route.test.mjs`) |
 
@@ -23,6 +23,7 @@ Versie 1.0 · 27 november 2026 · hoort bij het [technisch ontwerp](technisch-on
 | Gevaren spoor bevat gepasseerde punten + huidige positie | Geslaagd |
 | Actieve hotspot binnen/buiten het tijdvenster, bij overlap de dichtstbijzijnde | Geslaagd |
 | Vorige/volgende plek | Geslaagd |
+| Zichtbaar beeldvlak (zwarte balken) voor punten in de film | Geslaagd |
 
 ## 3. Functionele tests webapplicatie
 
@@ -43,6 +44,11 @@ Versie 1.0 · 27 november 2026 · hoort bij het [technisch ontwerp](technisch-on
 | T13 | M9, M10 | Tik op het logo of "Over deze app" | Colofon-venster | Geslaagd |
 | T14 | Robuust | API onbereikbaar | Melding "Opnieuw proberen", automatisch opnieuw na 30 s | Geslaagd (netwerk offline gezet in DevTools); na fix kiest "Opnieuw proberen" de gevraagde taal |
 | T15 | M6 | Staand 820×1180 | Video volledig, kaart eronder, geen horizontale scroll | Geslaagd na fix (zie §7) |
+| T16 | M6 | Laptop 1280×720 en 1366×768 | Alles past zonder scrollen, tekst 16px, kaart volledig zichtbaar | Geslaagd na fix (zie §7) |
+| T17 | M6 | Telefoon 390×844 | Gestapeld, geen horizontale scroll, knoppen ≥ 48px | Geslaagd |
+| T18 | M5 | Touch: dubbeltik of knijpen op de pagina | Pagina zoomt niet; kaart zoomt wel met knijpen; lang drukken opent geen menu | Geslaagd (`touch-action: pan-x pan-y`, contextmenu uit) |
+| T19 | M3, M4 | Klikbaar punt in de film (bij 92 s en 150 s) | Punt verschijnt op de plek in het beeld; tikken opent "Lees meer"; label klapt naar links aan de rechterkant van het beeld | Geslaagd |
+| T20 | C1 | CMS: tik in de film om het punt te plaatsen; één veld leeg of > 100 | Waarden ingevuld en marker getoond; foutmelding; leeg = geen punt | Geslaagd |
 
 ## 4. Functionele tests CMS
 
@@ -97,3 +103,5 @@ Uitgevoerd met curl en in de browser.
 | "Raak het scherm aan" overlapte de ondertitel | Tekst onderin | Tekst bovenin; infopaneel verborgen tijdens attract-modus |
 | Video afgekapt op staand scherm | Vaste paginahoogte | Pagina groeit mee in staande stand |
 | Na "Opnieuw proberen" bleef de taal NL terwijl EN gekozen was | Retry gebruikte de laatst gelukte taal | Gevraagde taal wordt onthouden |
+| Op een laptop oogde de app "ingezoomd" en het infopaneel bedekte de kaart | Lettergrootte en knoppen schaalden alleen met de breedte; paneel lag over de kaart | Schaal op breedte én hoogte (`vmin`), knoppen 48–80px, paneel onder de kaart |
+| Pagina zoomde per ongeluk bij dubbeltik/knijpen op touch | Standaard browsergedrag | `touch-action: pan-x pan-y`; kaart houdt eigen zoom |

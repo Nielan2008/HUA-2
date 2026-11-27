@@ -53,6 +53,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($time === null) $errors['video_time'] = 'Vul de filmtijd in seconden in (bijvoorbeeld 45).';
         if ($before === null) $errors['window_before'] = 'Vul een getal tussen 0 en 120 in.';
         if ($after === null) $errors['window_after'] = 'Vul een getal tussen 0 en 120 in.';
+        // Punt in de film is optioneel: allebei leeg, of allebei 0–100 (%).
+        $vx = post('video_x') === '' ? null : number_in(post('video_x'), 0, 100);
+        $vy = post('video_y') === '' ? null : number_in(post('video_y'), 0, 100);
+        if (($vx === null) !== ($vy === null) || (post('video_x') !== '' && $vx === null) || (post('video_y') !== '' && $vy === null)) {
+            $errors['video_x'] = 'Tik in de film om het punt te kiezen, of maak beide velden leeg voor geen punt.';
+        }
 
         // Teksten: NL verplicht; EN optioneel, maar als je begint dan compleet.
         $input = [];
@@ -76,7 +82,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($errors) {
             delete_upload($sound);
             $hotspot = array_merge($hotspot ?: [], ['lat' => post('lat'), 'lng' => post('lng'), 'video_time' => post('video_time'),
-                'window_before' => post('window_before'), 'window_after' => post('window_after'), 'is_published' => isset($_POST['is_published'])]);
+                'window_before' => post('window_before'), 'window_after' => post('window_after'), 'is_published' => isset($_POST['is_published']),
+                'video_x' => post('video_x'), 'video_y' => post('video_y')]);
         } else {
             $old_sound = $hotspot['sound_file'] ?? null;
             $new_sound = $sound ?? (isset($_POST['remove_sound']) ? null : $old_sound);
@@ -85,12 +92,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             db()->beginTransaction();
             if ($id) {
-                query('UPDATE hotspots SET lat=?, lng=?, video_time=?, window_before=?, window_after=?, sound_file=?, is_published=? WHERE id=?',
-                    [$lat, $lng, $time, $before, $after, $new_sound, $published, $id]);
+                query('UPDATE hotspots SET lat=?, lng=?, video_time=?, video_x=?, video_y=?, window_before=?, window_after=?, sound_file=?, is_published=? WHERE id=?',
+                    [$lat, $lng, $time, $vx, $vy, $before, $after, $new_sound, $published, $id]);
             } else {
                 $slug .= '-' . substr(bin2hex(random_bytes(3)), 0, 4); // slug is uniek
-                query('INSERT INTO hotspots (slug, lat, lng, video_time, window_before, window_after, sound_file, is_published) VALUES (?,?,?,?,?,?,?,?)',
-                    [$slug, $lat, $lng, $time, $before, $after, $new_sound, $published]);
+                query('INSERT INTO hotspots (slug, lat, lng, video_time, video_x, video_y, window_before, window_after, sound_file, is_published) VALUES (?,?,?,?,?,?,?,?,?,?)',
+                    [$slug, $lat, $lng, $time, $vx, $vy, $before, $after, $new_sound, $published]);
                 $id = (int)db()->lastInsertId();
             }
             foreach ($langs as $l => $_) {
@@ -110,7 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$h = $hotspot ?: ['lat' => '', 'lng' => '', 'video_time' => '', 'window_before' => 4, 'window_after' => 8, 'is_published' => 1, 'sound_file' => null];
+$h = $hotspot ?: ['video_x' => '', 'video_y' => '', 'lat' => '', 'lng' => '', 'video_time' => '', 'window_before' => 4, 'window_after' => 8, 'is_published' => 1, 'sound_file' => null];
 $media = $id ? query('SELECT * FROM hotspot_media WHERE hotspot_id = ? ORDER BY sort_order, id', [$id])->fetchAll() : [];
 $route = query('SELECT video_time, lat, lng FROM route_points ORDER BY video_time')->fetchAll(PDO::FETCH_NUM);
 $typeLabels = ['then' => 'Toen (1929)', 'now' => 'Nu', 'source' => 'Archiefbron'];
@@ -133,8 +140,13 @@ page_header($id ? 'Hotspot bewerken: ' . ($tr['nl']['title'] ?? '') : 'Nieuwe ho
     <legend>1. Waar en wanneer</legend>
     <div class="picker">
       <div>
-        <video id="picker-video" src="../uploads/<?= e(rawurlencode(setting('video_file'))) ?>" controls muted preload="metadata"></video>
+        <div class="video-pick">
+          <video id="picker-video" src="../uploads/<?= e(rawurlencode(setting('video_file'))) ?>" controls muted preload="metadata"></video>
+          <div id="video-overlay" class="video-overlay" aria-hidden="true"><span id="video-marker" class="video-marker" hidden></span></div>
+        </div>
+        <p class="hint">Pauzeer de film en tik in het beeld om het klikbare punt in de film te plaatsen.</p>
         <button type="button" class="btn" id="use-time">Gebruik de huidige filmtijd</button>
+        <button type="button" class="btn" id="clear-point">Geen punt in de film</button>
       </div>
       <div>
         <div id="picker-map" class="map" data-route="<?= e(json_encode($route)) ?>" role="application" aria-label="Kaart: tik om de plek van de hotspot te kiezen"></div>
@@ -155,6 +167,15 @@ page_header($id ? 'Hotspot bewerken: ' . ($tr['nl']['title'] ?? '') : 'Nieuwe ho
         <label for="video_time">Filmtijd (seconden)</label>
         <input id="video_time" name="video_time" inputmode="decimal" value="<?= e((string)$h['video_time']) ?>"<?= invalid($errors, 'video_time') ?>>
         <?= field_error($errors, 'video_time') ?>
+      </div>
+      <div>
+        <label for="video_x">Punt in film: van links (%)</label>
+        <input id="video_x" name="video_x" inputmode="decimal" value="<?= e((string)($h['video_x'] ?? '')) ?>"<?= invalid($errors, 'video_x') ?>>
+        <?= field_error($errors, 'video_x') ?>
+      </div>
+      <div>
+        <label for="video_y">Punt in film: van boven (%)</label>
+        <input id="video_y" name="video_y" inputmode="decimal" value="<?= e((string)($h['video_y'] ?? '')) ?>"<?= invalid($errors, 'video_x') ?>>
       </div>
       <div>
         <label for="window_before">Seconden vooraf tonen</label>

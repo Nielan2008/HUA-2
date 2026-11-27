@@ -26,13 +26,13 @@ INSERT INTO route_points (video_time, lat, lng) VALUES
 (170, 52.087400, 5.122480),
 (200, 52.084100, 5.124900);
 
-INSERT INTO hotspots (id, slug, lat, lng, video_time, sort_order, sound_file) VALUES
-(1, 'gaardbrug', 52.096120, 5.115420, 5, 1, NULL),
-(2, 'werven', 52.094380, 5.116910, 45, 2, 'water.mp3'),
-(3, 'bakkerbrug', 52.092540, 5.118560, 90, 3, NULL),
-(4, 'stadhuisbrug', 52.091520, 5.119310, 115, 4, NULL),
-(5, 'domtoren', 52.089600, 5.120900, 150, 5, NULL),
-(6, 'bezembrug', 52.084100, 5.124900, 195, 6, NULL);
+INSERT INTO hotspots (id, slug, lat, lng, video_time, sort_order, sound_file, video_x, video_y) VALUES
+(1, 'gaardbrug', 52.096120, 5.115420, 5, 1, NULL, 30, 40),
+(2, 'werven', 52.094380, 5.116910, 45, 2, 'water.mp3', 22, 70),
+(3, 'bakkerbrug', 52.092540, 5.118560, 90, 3, NULL, 68, 55),
+(4, 'stadhuisbrug', 52.091520, 5.119310, 115, 4, NULL, 55, 35),
+(5, 'domtoren', 52.089600, 5.120900, 150, 5, NULL, 62, 18),
+(6, 'bezembrug', 52.084100, 5.124900, 195, 6, NULL, 40, 60);
 
 INSERT INTO hotspot_translations (hotspot_id, lang, title, summary, body, source_ref) VALUES
 (1, 'nl', 'Gaardbrug', 'Hier begint de vaartocht. De boot vaart vanaf de noordkant de stad in.', 'De Gaardbrug ligt aan het noordelijke begin van de Oudegracht. Vanaf hier voeren schippers met hun lading de stad in, op weg naar de werven en de markten.', 'Voorbeeldtekst, bron volgt'),

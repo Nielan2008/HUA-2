@@ -11,7 +11,7 @@ $lang = ($_GET['lang'] ?? 'nl') === 'en' ? 'en' : 'nl';
 try {
     // Ontbrekende vertaling valt terug op Nederlands (COALESCE op de en-rij).
     $hotspots = query(
-        "SELECT h.id, h.slug, h.lat, h.lng, h.video_time, h.window_before, h.window_after, h.sound_file,
+        "SELECT h.id, h.slug, h.lat, h.lng, h.video_time, h.video_x, h.video_y, h.window_before, h.window_after, h.sound_file,
                 COALESCE(t.title, n.title) AS title, COALESCE(t.summary, n.summary) AS summary,
                 COALESCE(t.body, n.body) AS body, COALESCE(t.source_ref, n.source_ref) AS source_ref
          FROM hotspots h
@@ -40,6 +40,7 @@ try {
     foreach ($hotspots as &$h) {
         foreach (['lat', 'lng', 'video_time', 'window_before', 'window_after'] as $k) $h[$k] = (float)$h[$k];
         $h['id'] = (int)$h['id'];
+        foreach (['video_x', 'video_y'] as $k) $h[$k] = $h[$k] === null ? null : (float)$h[$k];
         $h['media'] = array_values(array_filter($media, fn($m) => (int)$m['hotspot_id'] === $h['id']));
     }
     unset($h);
