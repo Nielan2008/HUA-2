@@ -15,7 +15,9 @@ function config(string $key)
     static $cfg = null;
     if ($cfg === null) {
         $file = __DIR__ . '/config.php';
-        $cfg = require (is_file($file) ? $file : __DIR__ . '/config.example.php');
+        // Nooit stil terugvallen op config.example.php (root zonder wachtwoord, mail alleen in een log).
+        if (!is_file($file)) throw new RuntimeException('config.php ontbreekt: kopieer config.example.php naar config.php en vul hem in.');
+        $cfg = require $file;
     }
     return $cfg[$key] ?? null;
 }

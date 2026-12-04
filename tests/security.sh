@@ -13,7 +13,7 @@ ok()   { PASS=$((PASS+1)); echo "  OK   $1"; }
 bad()  { FAIL=$((FAIL+1)); echo "  FOUT $1"; }
 check() { if eval "$2"; then ok "$1"; else bad "$1"; fi; }
 sql()  { "$MYSQL" -uroot oudegracht -N -e "$1"; }
-reset_db() { "$MYSQL" -uroot < "$ROOT/src/database/schema.sql" && "$MYSQL" -uroot < "$ROOT/src/database/seed.sql"; rm -f "$ROOT/mail.log"; }
+reset_db() { "$MYSQL" -uroot < "$ROOT/src/database/schema.sql" && "$MYSQL" -uroot < "$ROOT/src/database/seed.sql" && "$MYSQL" -uroot < "$ROOT/src/database/demo-accounts.sql"; rm -f "$ROOT/mail.log"; }
 tok()  { curl -s -b "$TMP/$1" -c "$TMP/$1" "$2" | grep -o 'name="csrf" value="[a-f0-9]*"' | head -1 | sed 's/.*value="//;s/"//'; }
 login() { # login <jar> <email> <wachtwoord>  -> schrijft redirect-doel
   local t; t=$(tok "$1" "$BASE/login.php")
@@ -27,7 +27,7 @@ EDITOR=redacteur@hua.local; EDITOR_PW=Oudegracht-redactie1; EDITOR_NEW='Schrijve
 reset_db
 
 echo "1. Afgeschermde bestanden"
-for u in .git/config .git/HEAD tests/security.sh src/includes/config.example.php src/includes/db.php src/database/seed.sql mail.log; do
+for u in .git/config .git/HEAD tests/security.sh tools/maak-beheerder.php src/includes/config.php src/includes/config.example.php src/database/demo-accounts.sql src/includes/db.php src/database/seed.sql mail.log; do
   c=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost/HUA-2/$u"); check "$u niet opvraagbaar ($c)" '[[ $c == 403 || $c == 404 ]]'
 done
 

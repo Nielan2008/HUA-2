@@ -1,7 +1,7 @@
 # Alleen src/ hoort online. Op een echte server wijst de document root naar src/;
 # lokaal (XAMPP) staat de hele repository in htdocs, dus schermen we de rest af.
 Options -Indexes
-RedirectMatch 404 "(?i)/HUA-2/(\.git|\.env|graphify-out|tests|mail\.log|\.gitignore)"
+RedirectMatch 404 "(?i)/HUA-2/(\.git|\.env|graphify-out|tests|tools|mail\.log|\.gitignore)"
 RedirectMatch 404 "/\.(git|ht|env)"
 <FilesMatch "\.(log|sql|md|mjs|lock)$">
   Require all denied

@@ -79,7 +79,24 @@ Uitgevoerd met curl en in de browser.
 
 ## 4b. Beveiliging
 
-Uitgevoerd met `bash tests/security.sh` (55 aanvallen, alle geslaagd) en `php tests/totp.test.php`. Onderdelen: afgeschermde bestanden, SQL-injectie, brute force per IP en per account, geen informatie over bestaande accounts (melding en reactietijd), CSRF, sessie-overname, beveiligingsheaders, rechten omzeilen met "element inspecteren", wachtwoord vergeten (eenmalig, gehashte token, Host-header), 2FA (replay, raden, verplicht na wachtwoord) en het beëindigen van sessies na een wachtwoordwijziging. Details en gevonden problemen: [beveiliging.md](beveiliging.md).
+Uitgevoerd met `bash tests/security.sh` (58 aanvallen, alle geslaagd op 4 december 2026) en `php tests/totp.test.php`. Onderdelen: afgeschermde bestanden, SQL-injectie, brute force per IP en per account, geen informatie over bestaande accounts (melding en reactietijd), CSRF, sessie-overname, beveiligingsheaders, rechten omzeilen met "element inspecteren", wachtwoord vergeten (eenmalig, gehashte token, Host-header), 2FA (replay, raden, verplicht na wachtwoord) en het beëindigen van sessies na een wachtwoordwijziging. Details en gevonden problemen: [beveiliging.md](beveiliging.md).
+
+**Hertest 4 december 2026** (na het bronmateriaal, de schilderijlijst, het spoelen en het verplaatsen van de film):
+
+| Test | Resultaat |
+|---|---|
+| Unittest route, TOTP-vectoren, PHP-lint van alle bestanden, JS-syntax, taalbestanden | Geslaagd |
+| 58 aanvallen (`tests/security.sh`) | 58/58 geslaagd |
+| Stored XSS: `<img onerror>`, `<script>` en `<svg onload>` in titel, korte tekst, alt-tekst, bronvermelding en introtitel | Alles als tekst getoond, niets uitgevoerd (app gebruikt alleen `textContent`, CMS `e()`) |
+| API met rare invoer (`lang=xx`, SQL in `lang`, `lang[]=`, `<script>`) | Altijd 200 met NL-content; geen fouten of details |
+| Gevoelige bestanden (`config.php`, `.sql`, `.git`, `tests/`, `tools/`, `mail.log`, mappen) | 403/404 |
+| PHP-bestand in `uploads/` | 403, wordt niet uitgevoerd |
+| Archieffoto's | `nosniff`, sandbox-CSP, juiste `Content-Type` |
+| App zonder `config.php` | Algemene foutmelding (500), geen details |
+| Lighthouse app (desktop) | Toegankelijkheid, Best practices en SEO 100 |
+| Lighthouse CMS-login | Toegankelijkheid en Best practices 100; SEO 54 is bewust (`noindex`) |
+| Film verplaatsen, groter maken, spoelen, punt in de film, taal, speurtocht | Werkt; geen consolefouten |
+| Telefoon 390×844 | Geen horizontaal scrollen; grepen verborgen (film is al schermbreed) |
 
 ## 4c. Snelheid (Lighthouse / Chrome Performance)
 
@@ -129,4 +146,5 @@ Niet op te lossen in deze app: de kaarttegels van OpenStreetMap (PNG, cache bepa
 | Pagina zoomde per ongeluk bij dubbeltik/knijpen op touch | Standaard browsergedrag | `touch-action: pan-x pan-y`; kaart houdt eigen zoom |
 | Voorgelezen knopnaam bevatte niet de zichtbare tekst (WCAG 2.5.3, spraakbediening) | `aria-label` week af van de zichtbare tekst | Zichtbare tekst + verborgen actie ("…, vaar erheen"); axe/Lighthouse zonder fouten |
 | Op een laptop met muis oogde de app nog steeds ingezoomd | Alle maten waren afgestemd op vingers op een digibord | Met muis/touchpad (`pointer: fine`) compactere maten; met touch blijven de grote aanraakdoelen |
+| Op een telefoon stak de greep voor het formaat buiten beeld | Grepen ook op smalle schermen | Grepen en verplaatsen uit op schermen tot 600px |
 | Kaarttegels toonden "Access blocked" van OpenStreetMap | De nieuwe header `Referrer-Policy: same-origin` stuurde geen Referer mee; OSM eist die | Alleen de kaarttegels sturen het domein mee (`strict-origin-when-cross-origin`); de rest blijft `same-origin` |

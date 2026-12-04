@@ -316,6 +316,7 @@ body.attract-on .panel, body.attract-on .play { visibility: hidden; }
   .track { height: calc(var(--touch) + .6em); }
 }
 @media (max-width: 600px) {
+  .frame-btn { display: none; }   /* film is hier al schermbreed: verplaatsen/vergroten heeft geen zin */
   .tools .btn[data-open="colofon"] { display: none; }   /* het logo opent hetzelfde venster */
   .top h1 { flex-basis: calc(100% - var(--touch) - 1rem); }
   .tools { justify-content: flex-start; }

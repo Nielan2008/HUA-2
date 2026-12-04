@@ -34,6 +34,8 @@ Laatste resultaat: **55 geslaagd, 0 mislukt**. Draai het script alleen op een te
 | B13 | Middel | Op *Mijn account* werden het huidige wachtwoord en 2FA-codes zonder limiet gecontroleerd. Met een overgenomen sessie kon iemand het wachtwoord raden of 2FA uitzetten. | Zelfde limieten als bij inloggen; bij te veel fouten wordt de sessie uitgelogd. |
 | B14 | Laag | Twee gelijktijdige verzoeken met dezelfde 2FA-code konden allebei slagen (race condition). | De gebruikte code wordt atomair vastgelegd (`UPDATE … WHERE totp_last_step < ?`); alleen het eerste verzoek slaagt. |
 | B15 | Laag | 2FA aanzetten vroeg niet om het wachtwoord. Wie een open sessie overneemt, kon 2FA aanzetten met een eigen telefoon en de eigenaar buitensluiten. | Aanzetten vraagt nu ook het huidige wachtwoord. |
+| B16 | Hoog | Zonder `config.php` viel de app stil terug op `config.example.php`: database als `root` zonder wachtwoord, mail alleen in een logbestand en een localhost-adres in reset-links. Op een server die zo wordt neergezet, merkt niemand dat. | Geen terugval meer: zonder `config.php` stopt de app met een algemene foutmelding. README beschrijft een eigen databasegebruiker met alleen `SELECT, INSERT, UPDATE, DELETE`. |
+| B17 | Hoog | De demo-accounts met hun wachtwoorden stonden in `seed.sql` en in de openbare README. Wie op een echte server als eerste inlogt, kiest het "eigen" wachtwoord en heeft het beheerdersaccount. | Demo-accounts in een apart bestand `demo-accounts.sql` (alleen lokaal). Op een server maakt `php tools/maak-beheerder.php` de eerste beheerder met een willekeurig wachtwoord van 120 bits; het script werkt alleen op de commandoregel. |
 
 ## 3. Tweestapsverificatie (2FA)
 

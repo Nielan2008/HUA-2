@@ -427,11 +427,12 @@ function filmBox() {
   return { left: r.left - s.left, top: r.top - s.top, w: r.width };
 }
 
+const narrow = matchMedia('(max-width: 600px)');   // telefoon: film is al schermbreed, niet verplaatsen
 let drag = null;
 const capture = e => { try { film.setPointerCapture(e.pointerId); } catch { /* pointer al weg */ } };
 film.addEventListener('pointerdown', e => {
   const resize = e.target.id === 'resize-btn';
-  if (resize || e.target === film || e.target.id === 'move-btn') {   // e.target === film: de gouden lijst
+  if (!narrow.matches && (resize || e.target === film || e.target.id === 'move-btn')) {   // e.target === film: de gouden lijst
     e.preventDefault();
     drag = { mode: resize ? 'resize' : 'move', x: e.clientX, y: e.clientY, ...filmBox() };
     capture(e);
