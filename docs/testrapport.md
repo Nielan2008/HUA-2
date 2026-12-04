@@ -45,7 +45,8 @@ Versie 1.0 · 27 november 2026 · hoort bij het [technisch ontwerp](technisch-on
 | T14 | Robuust | API onbereikbaar | Melding "Opnieuw proberen", automatisch opnieuw na 30 s | Geslaagd (netwerk offline gezet in DevTools); na fix kiest "Opnieuw proberen" de gevraagde taal |
 | T15 | M6 | Staand 820×1180 | Video volledig, kaart eronder, geen horizontale scroll | Geslaagd na fix (zie §7) |
 | T16 | M6 | Laptop 1280×720 en 1366×768 | Alles past zonder scrollen, tekst 16px, kaart volledig zichtbaar | Geslaagd na fix (zie §7) |
-| T17 | M6 | Telefoon 390×844 | Gestapeld, geen horizontale scroll, knoppen ≥ 48px | Geslaagd |
+| T17 | M6 | Expert-walkthrough van alle 16 opdrachten uit de gebruikerstest (10 bezoeker, 6 beheerder) | 16/16 gelukt; bevindingen in [gebruikerstest](gebruikerstest.md) §3b. Test met echte gebruikers volgt |
+| Telefoon 390×844 | Gestapeld, geen horizontale scroll, knoppen ≥ 48px | Geslaagd |
 | T18 | M5 | Touch: dubbeltik of knijpen op de pagina | Pagina zoomt niet; kaart zoomt wel met knijpen; lang drukken opent geen menu | Geslaagd (`touch-action: pan-x pan-y`, contextmenu uit) |
 | T19 | M3, M4 | Klikbaar punt in de film (bij 92 s en 150 s) | Punt verschijnt op de plek in het beeld; tikken opent "Lees meer"; label klapt naar links aan de rechterkant van het beeld | Geslaagd |
 | T20 | C1 | CMS: tik in de film om het punt te plaatsen; één veld leeg of > 100 | Waarden ingevuld en marker getoond; foutmelding; leeg = geen punt | Geslaagd |
