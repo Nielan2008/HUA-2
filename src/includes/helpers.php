@@ -106,7 +106,7 @@ function page_header(string $title, ?array $user): void
   <header class="top">
     <img src="../public/img/logo-het-utrechts-archief.svg" alt="Het Utrechts Archief" width="48" height="48">
     <p class="app">CMS Ontmoet de Oudegracht</p>
-    <?php if ($user): ?>
+    <?php if ($user && empty($user['must_change_pw'])): // met een tijdelijk wachtwoord leidt elke link terug naar Mijn account, dus geen menu ?>
       <nav aria-label="Hoofdmenu">
         <ul>
           <?php foreach ($nav as $href => $label): ?>
@@ -116,6 +116,8 @@ function page_header(string $title, ?array $user): void
           <li><a href="../public/" target="_blank" rel="noopener">Bekijk de app</a></li>
         </ul>
       </nav>
+    <?php endif; ?>
+    <?php if ($user): ?>
       <form method="post" action="logout.php" class="logout">
         <?= csrf_field() ?>
         <span><?= e($user['name']) ?> (<?= $user['role'] === 'admin' ? 'beheerder' : 'redacteur' ?>)</span>

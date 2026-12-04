@@ -77,7 +77,7 @@ $pending = $_SESSION['totp_pending'] ?? null;
 page_header('Mijn account', $user);
 ?>
 <?php if ($user['must_change_pw']): ?>
-  <p class="flash error" role="alert">Je gebruikt een tijdelijk wachtwoord. Kies hieronder een eigen wachtwoord om verder te gaan.</p>
+  <p class="flash error" role="alert">Je gebruikt een tijdelijk wachtwoord. Kies hieronder een eigen wachtwoord om verder te gaan; daarna verschijnt het menu. Bij "Huidig wachtwoord" vul je het wachtwoord in waarmee je net bent ingelogd.</p>
 <?php endif; ?>
 
 <form method="post" class="card" novalidate aria-labelledby="pw-title">
