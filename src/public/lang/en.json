@@ -35,10 +35,11 @@
   "source": "Source: {source}",
   "boat": "Boat",
   "start1": "Gaardbrug",
-  "end1": "Bezembrug",
+  "end1": "Stadhuisbrug",
   "idleTitle": "Sail along!",
   "idleText": "Tap a point on the map, in the film or in the strip below to sail there.",
   "sailThere": "sail there",
   "readMore": "read more",
-  "follow": "Follow the boat"
+  "follow": "Follow the boat",
+  "archive": "From the archive"
 }

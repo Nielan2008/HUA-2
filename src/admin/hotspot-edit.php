@@ -227,8 +227,9 @@ page_header($id ? 'Hotspot bewerken: ' . ($tr['nl']['title'] ?? '') : 'Nieuwe ho
 
 <?php if ($id): ?>
 <section class="card" id="media" aria-labelledby="media-title">
-  <h2 id="media-title">Foto's: toen en nu</h2>
-  <p>Voeg een foto uit 1929 (toen) en een foto van nu toe. Dan kan de bezoeker ze met een schuifje vergelijken.</p>
+  <h2 id="media-title">Foto's</h2>
+  <p><strong>Archiefbron:</strong> foto's uit de beeldbank. De eerste staat in het kaartje tijdens het varen, alle foto's staan bij "Lees meer". Zet de beste foto bovenaan door hem als eerste toe te voegen.</p>
+  <p><strong>Toen (1929) en Nu:</strong> voeg van allebei één foto toe, dan kan de bezoeker ze met een schuifje vergelijken.</p>
   <?php if ($media): ?>
   <ul class="media-list">
     <?php foreach ($media as $m): ?>

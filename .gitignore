@@ -5,4 +5,5 @@ src/uploads/*
 !src/uploads/.htaccess
 !src/uploads/film-1929.mp4
 !src/uploads/water.mp3
+!src/uploads/archief-*.jpg
 mail.log

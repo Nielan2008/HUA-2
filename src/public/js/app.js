@@ -162,6 +162,10 @@ function showInfo(h) {
   $('info-title').textContent = h ? h.title : t('idleTitle');
   $('info-summary').textContent = h ? h.summary : t('idleText');
   $('more-btn').hidden = !h;
+  // Eerste archieffoto van de plek in het kaartje, zodat de beelden tijdens het varen in beeld komen
+  const img = $('info-img'), photo = h?.media.find(m => m.type === 'source');
+  img.hidden = !photo;
+  if (photo) { img.src = UPLOADS + encodeURIComponent(photo.file); img.alt = photo.alt; }
   // Web Animations API: geen geforceerde herberekening van de layout nodig
   if (!reducedMotion.matches) panel.animate([{ transform: 'translateY(15%)', opacity: 0 }, {}], { duration: 350, easing: 'ease-out' });
 }
@@ -297,6 +301,16 @@ function openMore(h = active) {
   $('compare-credit').textContent = [then, now].filter(Boolean).map(m => m.credit).filter(Boolean).join(' · ');
   $('compare-range').value = 50;
   updateCompare();
+  const photos = h.media.filter(m => m.type === 'source');
+  $('gallery').hidden = !photos.length;
+  $('gallery-list').replaceChildren(...photos.map(m => {
+    const li = document.createElement('li'), fig = document.createElement('figure');
+    const img = document.createElement('img'), cap = document.createElement('figcaption');
+    img.src = UPLOADS + encodeURIComponent(m.file); img.alt = m.alt; img.loading = 'lazy';
+    cap.textContent = m.credit;
+    fig.append(img, cap); li.append(fig);
+    return li;
+  }));
   video.pause(); // niet doorvaren tijdens het lezen
   $('more').showModal();
 }
