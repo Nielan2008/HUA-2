@@ -37,12 +37,13 @@ page_header('Vaarroute', $user);
   <li>Tik op de kaart waar de boot op dat moment is.</li>
   <li>Kies "Punt opslaan". Meer punten maken de kaart nauwkeuriger.</li>
 </ol>
+<p class="hint">Op de kaart vaart de <strong>boot</strong> mee met de film, precies zoals in de app; de <strong>rode lijn</strong> is het stuk dat al gevaren is. Vul je een nieuw punt in, dan zie je met de <strong>blauwe stippellijn</strong> hoe de route wordt, nog voordat je opslaat.</p>
 
 <form method="post" class="card" novalidate>
   <?= csrf_field() ?>
   <div class="picker">
     <video id="picker-video" src="../uploads/<?= e(rawurlencode(setting('video_file'))) ?>" controls muted preload="metadata"></video>
-    <div id="picker-map" class="map" data-route="<?= e(json_encode($route)) ?>" role="application" aria-label="Kaart: tik waar de boot nu is"></div>
+    <div id="picker-map" class="map" data-route="<?= e(json_encode($route)) ?>" data-preview="1" role="application" aria-label="Kaart: tik waar de boot nu is"></div>
   </div>
   <div class="grid">
     <div><label for="video_time">Filmtijd (seconden)</label><input id="video_time" name="video_time" inputmode="decimal"></div>

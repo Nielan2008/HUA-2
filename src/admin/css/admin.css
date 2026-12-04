@@ -99,3 +99,6 @@ td form { margin: 0; }
 .bg-corner { background: var(--hua-rood); border: 4px solid var(--hua-groen); border-radius: 50%; box-shadow: 0 0 0 3px #fff; cursor: move; }
 #bg-map { height: 420px; margin-top: .5rem; }
 fieldset h3 { margin: 1.25rem 0 .25rem; font-size: 1em; }
+/* Boot op de kaart in het CMS, zoals in de app */
+.cms-boat { background: var(--hua-groen); border: 4px solid #fff; border-radius: 50%; box-shadow: 0 0 0 3px var(--hua-groen); }
+.cms-boat-label { font: 700 13px/1.2 inherit; color: var(--tekst); }

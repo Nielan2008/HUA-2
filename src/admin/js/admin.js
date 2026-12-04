@@ -35,6 +35,42 @@ if (mapEl && window.L) {
   [lat, lng].forEach(input => input.addEventListener('change', () => {
     if (Number(lat.value) && Number(lng.value)) place(Number(lat.value), Number(lng.value));
   }));
+
+  // De boot zoals de app hem laat zien: zelfde rekenfunctie (route.js), dus het CMS toont precies wat de app doet.
+  const filmEl = document.getElementById('picker-video');
+  const saved = JSON.parse(mapEl.dataset.route || '[]').map(p => p.map(Number));
+  if (filmEl && saved.length) {
+    import('../../public/js/route.js').then(({ positionAt, trailUntil }) => {
+      const timeEl = document.getElementById('video_time');
+      const isRoutePage = mapEl.dataset.preview === '1';
+      const trail = L.polyline([], { color: '#d72f19', weight: 6 }).addTo(map);
+      const preview = L.polyline([], { color: '#455cc7', weight: 4, dashArray: '6 8' }).addTo(map);
+      const boat = L.marker(saved[0].slice(1), {
+        icon: L.divIcon({ className: 'cms-boat', iconSize: [26, 26] }), interactive: false, keyboard: false, zIndexOffset: 1000,
+      }).addTo(map).bindTooltip('', { permanent: true, direction: 'right', offset: [14, 0], className: 'cms-boat-label' });
+      // Op de routepagina: route inclusief het punt dat je nu invult (nog niet opgeslagen)
+      const routeNow = () => {
+        const t = Number(timeEl?.value), la = Number(lat.value), ln = Number(lng.value);
+        if (!isRoutePage || timeEl.value === '' || !la || !ln || !Number.isFinite(t)) return saved;
+        return [...saved.filter(p => p[0] !== t), [t, la, ln]].sort((a, b) => a[0] - b[0]);
+      };
+      const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+      const draw = () => {
+        const r = routeNow(), t = filmEl.currentTime;
+        boat.setLatLng(positionAt(r, t));
+        boat.setTooltipContent(`Boot op ${mmss(t)}`);
+        trail.setLatLngs(trailUntil(r, t));
+        preview.setLatLngs(r === saved ? [] : r.map(p => [p[1], p[2]]));
+      };
+      let raf = 0;
+      const loop = () => { draw(); raf = filmEl.paused ? 0 : requestAnimationFrame(loop); };
+      ['play', 'seeked', 'timeupdate', 'loadedmetadata'].forEach(ev => filmEl.addEventListener(ev, () => { if (!raf) loop(); }));
+      [timeEl, lat, lng].forEach(el => el?.addEventListener('input', draw));
+      map.on('click', () => setTimeout(draw));   // na het invullen van lat/lng hierboven
+      document.getElementById('use-time')?.addEventListener('click', () => setTimeout(draw));
+      draw();
+    });
+  }
 }
 
 const video = document.getElementById('picker-video');
