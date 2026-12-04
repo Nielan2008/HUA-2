@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($video) {
             $old = setting('video_file');
             save_setting('video_file', '', $video);
-            if ($old !== 'film-1929.mp4') delete_upload($old); // voorbeeldfilm uit de repository laten staan
+            delete_upload($old);   // de voorbeeldfilm uit de repository blijft staan (zie delete_upload)
         }
         if ($mapImage) {
             delete_upload(setting('map_image'));

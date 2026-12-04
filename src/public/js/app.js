@@ -25,6 +25,8 @@ let retryTimer = null;
 let lastMapUpdate = 0;
 let lastMapTime = -1;
 let wantedLang = 'nl';  // taal die geladen moet worden, ook na een mislukte poging
+let resumeAfterMore = false;   // speelde de film toen Lees meer openging?
+let scrubHeld = false;         // vinger of muis op de schuifbalk: niet terugzetten tijdens het slepen
 
 const t = (key, vars = {}) => (strings[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 const scrub = $('scrub');
@@ -99,6 +101,7 @@ function render() {
   });
   map.setData(content.route, content.hotspots);
   renderStops();
+  $('quiz-btn').hidden = !content.quiz.length;   // geen vragen bij zichtbare plekken: geen lege speurtocht
   active = null; // forceer opnieuw tonen in de nieuwe taal
   showInfo(null);
 }
@@ -144,7 +147,7 @@ function tick(now) {
       updateTether();
     }
     $('progress').style.width = `${Math.min(100, (time / duration()) * 100)}%`;
-    if (!scrub.matches(':active')) scrub.value = Math.round((video.currentTime / duration()) * 1000);
+    if (!scrubHeld) scrub.value = Math.round((video.currentTime / duration()) * 1000);
     const h = activeHotspot(content.hotspots, video.currentTime);
     if (h !== active) setActive(h);
   }
@@ -286,10 +289,11 @@ function fade(el, to, done) {
 function playSound(h) {
   if (audio) { const old = audio; fade(old, 0, () => old.pause()); audio = null; }
   if (!soundOn || attract || !h?.sound_file) return;
-  audio = new Audio(UPLOADS + encodeURIComponent(h.sound_file));
-  audio.loop = true;
-  audio.volume = 0;
-  audio.play().then(() => fade(audio, 0.6)).catch(() => {});
+  const a = new Audio(UPLOADS + encodeURIComponent(h.sound_file));
+  a.loop = true;
+  a.volume = 0;
+  audio = a;
+  a.play().then(() => { if (audio === a) fade(a, 0.6); }).catch(() => {});
 }
 
 // ---------- Lees meer + toen en nu (W7) ----------
@@ -320,6 +324,7 @@ function openMore(h = active) {
     fig.append(img, cap); li.append(fig);
     return li;
   }));
+  resumeAfterMore = !video.paused;
   video.pause(); // niet doorvaren tijdens het lezen
   $('more').showModal();
 }
@@ -346,8 +351,7 @@ function checkIdle() {
 
 async function enterAttract() {
   attract = true;
-  film.removeAttribute('style');   // volgende bezoeker begint met de film op de standaardplek
-  document.body.classList.remove('film-right');
+  resetFilm();   // volgende bezoeker begint met de film op de standaardplek
   $('idle-warning').hidden = true;
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
   quiz.stop();
@@ -384,7 +388,7 @@ document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click'
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 $('intro').addEventListener('close', () => video.play().catch(() => {}));
-$('more').addEventListener('close', () => video.play().catch(() => {}));
+$('more').addEventListener('close', () => { if (resumeAfterMore) video.play().catch(() => {}); });
 
 $('more-btn').addEventListener('click', () => openMore());
 $('compare-range').addEventListener('input', updateCompare);
@@ -411,6 +415,8 @@ track.addEventListener('pointermove', e => { if (track.hasPointerCapture(e.point
 const film = document.querySelector('.film');
 const seekTo = s => { sail = null; video.currentTime = Math.max(0, Math.min(duration() - 0.1, s)); };
 scrub.addEventListener('input', () => seekTo((scrub.value / 1000) * duration()));
+scrub.addEventListener('pointerdown', () => { scrubHeld = true; });
+['pointerup', 'pointercancel', 'lostpointercapture', 'blur'].forEach(ev => scrub.addEventListener(ev, () => { scrubHeld = false; }));
 // Lijst verplaatsen en groter/kleiner maken. Posities relatief aan het speelvlak.
 function placeFilm(x, y, w) {
   const W = film.offsetParent.clientWidth, H = film.offsetParent.clientHeight, M = 24;   // M: ruimte voor de grepen
@@ -430,6 +436,9 @@ function filmBox() {
 }
 
 const narrow = matchMedia('(max-width: 600px)');   // telefoon: film is al schermbreed, niet verplaatsen
+function resetFilm() { film.removeAttribute('style'); document.body.classList.remove('film-right'); }
+// zelfde voorwaarde als de staande indeling in main.css
+matchMedia('(max-aspect-ratio: 1/1), (max-width: 900px)').addEventListener('change', resetFilm);
 let drag = null;
 const capture = e => { try { film.setPointerCapture(e.pointerId); } catch { /* pointer al weg */ } };
 film.addEventListener('pointerdown', e => {

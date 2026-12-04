@@ -72,7 +72,11 @@ function handle_upload(string $field, string $kind): array
 function delete_upload(?string $name): void
 {
     // basename voorkomt dat een naam uit de database buiten de map wijst
-    if ($name && is_file(UPLOAD_DIR . basename($name))) unlink(UPLOAD_DIR . basename($name));
+    $name = basename((string)$name);
+    // Bestanden die met de repository meekomen (voorbeeldfilm, geluid, archieffoto's) nooit wissen:
+    // seed.sql verwijst ernaar en ze staan in git.
+    if ($name === '' || preg_match('/^(film-1929\.mp4|water\.mp3|archief-[a-z0-9-]+\.jpg)$/', $name)) return;
+    if (is_file(UPLOAD_DIR . $name)) unlink(UPLOAD_DIR . $name);
 }
 
 /** Foutmelding bij een veld, gekoppeld via aria-describedby. */

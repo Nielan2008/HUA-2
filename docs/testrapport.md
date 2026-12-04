@@ -151,6 +151,12 @@ Niet op te lossen in deze app: de kaarttegels van OpenStreetMap (PNG, cache bepa
 | Pagina zoomde per ongeluk bij dubbeltik/knijpen op touch | Standaard browsergedrag | `touch-action: pan-x pan-y`; kaart houdt eigen zoom |
 | Voorgelezen knopnaam bevatte niet de zichtbare tekst (WCAG 2.5.3, spraakbediening) | `aria-label` week af van de zichtbare tekst | Zichtbare tekst + verborgen actie ("…, vaar erheen"); axe/Lighthouse zonder fouten |
 | Op een laptop met muis oogde de app nog steeds ingezoomd | Alle maten waren afgestemd op vingers op een digibord | Met muis/touchpad (`pointer: fine`) compactere maten; met touch blijven de grote aanraakdoelen |
+| Een plek of foto verwijderen in het CMS wiste ook archieffoto's en `water.mp3` uit de repository; daarna verwees `seed.sql` naar bestanden die weg waren | `delete_upload` kende alleen een uitzondering voor de voorbeeldfilm, en die stond alleen in de instellingen | Eén regel in `delete_upload`: bestanden die met de repository meekomen worden nooit gewist |
+| Na "Lees meer" ging een gepauzeerde film toch weer spelen | Bij sluiten werd altijd `play()` aangeroepen | Alleen hervatten als de film speelde toen het venster openging |
+| Na het draaien van een tablet bleef een verplaatste film op zijn oude plek en klopte de staande indeling niet | De zelf gekozen plek bleef staan | Bij een wissel tussen liggende en staande indeling gaat de film terug naar de standaardplek |
+| Schuifbalk kon tijdens slepen met een vinger terugspringen | `:active` werkt niet betrouwbaar met touch | Eigen vlag op pointerdown/pointerup |
+| Snel wisselen van plek kon het geluid van de verkeerde plek laten aanzwellen | De belofte van `play()` gebruikte de variabele van het nieuwste geluid | Elk geluid fadet alleen zichzelf in |
+| Speurtocht zonder vragen toonde meteen "0 van 0 goed" | Geen controle op het aantal vragen | Knop Speurtocht verborgen als er geen vragen zijn |
 | Kaart kreeg focus zonder naam; schermlezer las "12345678+−…" voor | Leaflet maakt de kaart focusbaar (pijltjes = schuiven) zonder label | `role="group"` + naam "Kaart van de vaartocht. Verschuif de kaart met de pijltjestoetsen." (NL/EN) |
 | Met Tab kwam je eerst langs de kaart, pas daarna bij de film | Kaart stond eerder in de HTML dan de film | Film eerst in de HTML; layout is absoluut gepositioneerd, dus niets verschuift |
 | Stomme film zonder tekstalternatief (WCAG 1.2.1) | Alleen de plaatsnaam was gekoppeld | Verborgen beschrijving gekoppeld met `aria-describedby`: stomme film uit 1929, het kaartje beschrijft wat je ziet |
