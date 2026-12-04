@@ -5,7 +5,7 @@
 | **Opdrachtgever** | Het Utrechts Archief (HUA), Ellen Blom, educator |
 | **Opdrachtnemer** | Snelle Boot (solo, 3e jaars Webdevelopment) |
 | **Datum briefing** | 28 oktober 2026, toelichting 11 november 2026 |
-| **Oplevering** | maandag 7 december 2026, 10:00–12:00, auditorium HUA, Hamburgerstraat 28, Utrecht |
+| **Oplevering** | woensdag 9 december 2026, 10:00–12:00, auditorium HUA, Hamburgerstraat 28, Utrecht |
 
 ## 1. Aanleiding
 
@@ -78,10 +78,10 @@ Bezoekers kijken met nieuwe ogen naar de Oudegracht: ze zien hoe het er in 1929 
 
 ## 7. Randvoorwaarden
 
-- **Planning:** 5 weken; week 1 voorbereiding, week 2–3 bouwen en testen, week 4 afronden, week 5 presentatie (7 december).
+- **Planning:** 5 weken; week 1 voorbereiding, week 2–3 bouwen en testen, week 4 afronden, week 5 presentatie (9 december).
 - **Werkwijze:** solo; dagelijks committen en pushen; Trello of GitHub Projects voor planning.
 - **AI** mag gebruikt worden.
-- **Bronmateriaal** ("Bronmateriaal en info") wordt nog aangeleverd; tot die tijd werken we met voorbeeldcontent.
+- **Bronmateriaal** ("Bronmateriaal en info") is op 4 december ingevoerd: 8 plekken (bruggen 1, 2, 3, 5 en tussenplekken 1a–1c, 2a) met de teksten van HUA en 22 archieffoto's. Het filmfragment loopt van net voor de Gaardbrug tot het stadhuis onder de Stadhuisbrug.
 
 ## 8. Op te leveren
 

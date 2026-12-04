@@ -57,7 +57,7 @@ src/
     config.php  db.php  auth.php  csrf.php  upload.php  helpers.php
   uploads/                geüploade media (uitvoeren van scripts uitgeschakeld)
   database/
-    schema.sql  seed.sql  voorbeeldcontent tot het bronmateriaal er is
+    schema.sql  seed.sql  content uit het bronmateriaal van HUA
 ```
 
 ## 4. Datamodel
@@ -106,7 +106,7 @@ route_points   (koppelt videotijd aan een positie op de kaart)
 - Tik op een hotspot op de kaart of in de filmstrook → de film springt naar `video_time` (`video.currentTime = …`). Een korte "vaar"-animatie van de bootmarker over de route geeft richting aan (vooruit of terug). Bij `prefers-reduced-motion` springt de marker direct.
 
 ### 5.4 Filmstrook / positie-indicator (W3)
-- Een horizontale strook onderin met de hele vaartocht van Gaardbrug tot Bezembrug: miniatuurbeelden per hotspot, de namen van de bruggen en een voortgangsindicator.
+- Een horizontale strook onderin met de hele vaartocht van de Gaardbrug tot de Stadhuisbrug: miniatuurbeelden per hotspot, de namen van de bruggen en een voortgangsindicator.
 - Slepen met de vinger over de strook spoelt door de film (Pointer Events, werkt met touch, muis en pen). Knoppen "◀ vorige plek" en "volgende plek ▶" bieden een alternatief voor slepen (WCAG 2.5.7).
 
 ### 5.5 Attract-modus (M8, W8)

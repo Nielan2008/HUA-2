@@ -1,14 +1,14 @@
 # Ontmoet de Oudegracht
 
-Interactieve webapplicatie + CMS voor de tentoonstelling *Ontmoet de Oudegracht* (maart 2027) van Het Utrechts Archief, rond de filmopname uit 1929 van de Oudegracht (Gaardbrug → Bezembrug).
+Interactieve webapplicatie + CMS voor de tentoonstelling *Ontmoet de Oudegracht* (maart 2027) van Het Utrechts Archief, rond de filmopname uit 1929 van de Oudegracht (net voor de Gaardbrug → Stadhuisbrug, volgens het bronmateriaal van HUA).
 
 **Team:** Snelle Boot · solo, 3e jaars Webdevelopment
-**Oplevering:** maandag 7 december 2026, 10:00, Het Utrechts Archief
+**Oplevering:** woensdag 9 december 2026, 10:00, Het Utrechts Archief
 
 ## Structuur
 
 ```
-docs/            debriefing, technisch ontwerp, plan van aanpak, offerte, testrapport, logboek
+docs/            debriefing, technisch ontwerp, plan van aanpak, offerte (md + docx), testrapport, gebruikerstest, logboek
 src/public/      webapplicatie voor het digibord (HTML/CSS/JS, Leaflet lokaal)
 src/api/         content.php: alle content in één JSON-call
 src/admin/       CMS voor medewerkers (PHP)
@@ -65,5 +65,6 @@ Het volledige testrapport staat in [docs/testrapport.md](docs/testrapport.md).
 - [Offerte](docs/offerte.md)
 - [Planning](docs/planning.md)
 - [Testrapport](docs/testrapport.md)
+- [Gebruikerstest](docs/gebruikerstest.md)
 - [Logboek](docs/logboek.md)
 - [Beveiliging](docs/beveiliging.md)

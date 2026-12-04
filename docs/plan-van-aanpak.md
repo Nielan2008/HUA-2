@@ -10,7 +10,7 @@ Het Utrechts Archief (HUA) opent in maart 2027 de tentoonstelling *Ontmoet de Ou
 
 **Doel:** families laten ontdekken hoe de Oudegracht en de werven er in 1929 uitzagen en hoe de plek veranderd is, op een groot touch-digibord in de tentoonstelling.
 
-**Resultaat op 7 december 2026:**
+**Resultaat op 9 december 2026:**
 - een werkende webapplicatie voor het digibord (film + meelopende kaart + hotspots + filmstrook);
 - een CMS waarmee medewerkers zonder technische kennis alle content beheren;
 - de documentatie, een demonstratievideo en een eindpresentatie bij HUA.
@@ -52,7 +52,7 @@ Het project wordt solo uitgevoerd in vijf weken, in korte iteraties: na elke ite
 | Logboek | commitgeschiedenis + `docs/logboek.md` | doorlopend |
 | Testrapport | `docs/testrapport.md` | week 4 |
 | Demonstratievideo | link in `README.md` | week 4 |
-| Eindpresentatie | `docs/presentatie/` | 7 december |
+| Eindpresentatie | `docs/presentatie/` | 9 december |
 
 ## 6. Kwaliteit
 

@@ -13,6 +13,9 @@ De volledige geschiedenis staat in de commits (`git log`). Hier de hoofdlijnen p
 | 27 nov 2026 | Feedback: responsive, touch, punten in de film | Schaal op schermgrootte, paneel onder de kaart, geen per-ongeluk-zoom op touch; klikbare punten in de film, in te stellen in het CMS door in de film te tikken |
 | 27 nov 2026 | Beveiligingsaudit CMS | 11 problemen gevonden en opgelost (o.a. `.git` openbaar, foutmeldingen zichtbaar, brute force per account); 2FA, wachtwoord vergeten, verplicht eigen wachtwoord; 51 geautomatiseerde aanvalstests |
 | 27 nov 2026 | Eigen concept "patrijspoort" | Kaart over het hele scherm in sepia, film in een rond scheepsraampje, kaart vaart mee met de boot, vaarlijn als voortgang; onderscheidend ten opzichte van de standaardindeling film \| kaart |
+| 2 dec 2026 | Strook onderin | Knoppen en voortgangsbal op de vaarlijn uitgelijnd |
+| 4 dec 2026 | Bronmateriaal HUA ingevoerd | 8 echte plekken met teksten van HUA (NL + vertaling EN), 22 archieffoto's uit de beeldbank (verkleind, met catalogusnummer en fotograaf), vaarroute langs de echte bruggen (OpenStreetMap). Archieffoto in het infokaartje en een veegbare galerij bij "Lees meer". Speurtocht aangepast aan de nieuwe teksten |
+| 4 dec 2026 | Documenten | Offerte volgens GLU-format (fictief, € 60/uur, donatie aan goed doel, ook als Word); gebruikerstest-protocol; presentatiedatum gecorrigeerd naar 9 december |
 | 27 nov 2026 | Film groter, achtergrond naar keuze | Film in een groot 4:3-raam; in het CMS kiezen tussen OpenStreetMap en een eigen afbeelding (historische kaart), geplaatst met twee versleepbare hoeken |
 
 ## Gebruik van AI
@@ -21,6 +24,6 @@ AI (Claude) is gebruikt bij het schrijven van code en documentatie, zoals toeges
 
 ## Open punten
 
-- Echte film en bronmateriaal van HUA invoeren zodra ze binnen zijn; daarna de vaarroute opnieuw vastleggen.
+- Echte film invoeren zodra die binnen is; daarna filmtijden en punten in de film per plek bijstellen in het CMS.
 - Usability-test met een gezin, NVDA-test, test op het digibord.
-- Demonstratievideo en eindpresentatie (7 december).
+- Demonstratievideo en eindpresentatie (9 december).

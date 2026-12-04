@@ -1,85 +1,74 @@
 # Offerte — Ontmoet de Oudegracht
 
+> **Fictieve offerte.** Deze offerte hoort bij een schoolopdracht van het Grafisch Lyceum Utrecht (Webdevelopment, module 6.1). Er wordt niets gefactureerd. De bedragen laten zien wat de opdracht zou kosten als een startend bureau hem uitvoert. In plaats van betaling doet Het Utrechts Archief een donatie aan een goed doel (zie onder). Opgesteld volgens het *Offerte-format* van het GLU. Een Word-versie in dat format staat in [offerte.docx](offerte.docx).
+
 | | |
 |---|---|
-| **Offertenummer** | OG-2026-001 |
-| **Datum** | 11 november 2026 |
-| **Geldig tot** | 11 december 2026 |
 | **Aan** | Het Utrechts Archief, t.a.v. Ellen Blom, Hamburgerstraat 28, 3512 NS Utrecht |
-| **Van** | Snelle Boot (Webdevelopment, 3e jaar) |
+| **Van** | Snelle Boot, p/a Grafisch Lyceum Utrecht, Koningin Wilhelminalaan 7, 3527 LA Utrecht, bureau@glu.nl |
+| **Offertenr.** | OG-2026-001 |
+| **Datum** | 11 november 2026 |
 | **Betreft** | Interactieve webapplicatie en CMS voor de tentoonstelling *Ontmoet de Oudegracht* |
 
 Beste Ellen,
 
-Hartelijk dank voor de briefing en de toelichting op 11 november. Hieronder vindt u onze offerte voor de ontwikkeling van de interactieve webapplicatie rond de filmopname van de Oudegracht uit 1929, inclusief een CMS voor uw medewerkers.
+Dank u wel voor de briefing en de toelichting op 11 november. Wij maken graag de webapplicatie voor *Ontmoet de Oudegracht*. De film uit 1929 staat centraal in een groot "scheepsraam". Daaronder vaart een kaart mee, en de archieffoto's verschijnen op de plekken waar de boot langskomt. Uw medewerkers beheren alles zelf in een eenvoudig CMS.
+
+Deze offerte en het opstellen ervan zijn onderdeel van ons leerproces. Feedback is zeer welkom! In deze offerte staat wat de opdracht zou kosten als wij hem uitvoeren als startend bureau.
+
+Samenwerken met het Grafisch Lyceum Utrecht is een wederzijdse investering. Studenten werken de nodige uren aan uw opdracht. Daar staat tegenover: een duidelijke briefing, eerlijke feedback en het geduld om samen te werken met jonge mediamakers. Zo kunnen wij met elkaar waardevol onderwijs aanbieden.
+
+Vragen? Neem gerust contact op. Alvast hartelijk dank voor de samenwerking!
 
 ## 1. Wat u krijgt
 
-- Een webapplicatie voor het touch-digibord: de film uit 1929 met een kaart die live meevaart, informatie bij plekken langs de gracht en de mogelijkheid om naar een plek te "varen" door erop te tikken.
-- Een filmstrook onderin als positie-indicator, een intro-uitleg, een colofon en de huisstijl van Het Utrechts Archief.
-- Toegankelijk volgens WCAG 2.1 AA.
-- Extra's: omgevingsgeluiden, Nederlands en Engels, een attract-modus als niemand het scherm aanraakt, een speurtocht voor kinderen en toen-en-nu-foto's.
-- Een eenvoudig CMS waarmee uw medewerkers zonder technische kennis plekken, teksten, foto's, geluiden en quizvragen beheren, met inlog voor beheerders en redacteuren.
+- **Webapplicatie voor het touch-digibord.** De film uit 1929 met een kaart die live meevaart. Bij elke plek uit het bronmateriaal ziet u informatie en archieffoto's, en u kunt naar een plek "varen" door erop te tikken. Onderin staat een strook als positie-indicator, verder een intro, een colofon en de huisstijl van HUA.
+- **Toegankelijk** volgens WCAG 2.1 AA.
+- **Extra's:** omgevingsgeluiden, Nederlands en Engels, een attract-modus als niemand het scherm aanraakt, een speurtocht voor kinderen en toen-en-nu-foto's.
+- **CMS** zonder technische kennis te bedienen: plekken, teksten, foto's, geluiden, vaarroute, quizvragen en kaartachtergrond. Inlog voor beheerders en redacteuren, met 2FA.
 
 Zie de [debriefing](debriefing.md) en het [technisch ontwerp](technisch-ontwerp.md) voor de volledige uitwerking.
 
-## 2. Begroting
+## 2. Offerte
 
-Uurtarief: **€ 65,00** excl. btw (junior webdeveloper).
+| Omschrijving | Uren | Tarief | Bedrag |
+|---|---:|---:|---:|
+| Analyse, debriefing en afstemming met HUA | 8 | € 60,00 | € 480,00 |
+| Technisch ontwerp en plan van aanpak | 12 | € 60,00 | € 720,00 |
+| Vormgeving in huisstijl HUA, digibord-layout | 16 | € 60,00 | € 960,00 |
+| Webapp kern: film, meelopende kaart, synchronisatie, hotspots, infopaneel | 40 | € 60,00 | € 2.400,00 |
+| Filmstrook, intro, colofon, varen naar een plek | 16 | € 60,00 | € 960,00 |
+| CMS: inlog en rollen, hotspots, route, media, instellingen | 36 | € 60,00 | € 2.160,00 |
+| Extra's: NL/EN, attract-modus, geluid, speurtocht, toen-en-nu | 28 | € 60,00 | € 1.680,00 |
+| Toegankelijkheid (WCAG 2.1 AA) en performance | 12 | € 60,00 | € 720,00 |
+| Testen (functioneel, gebruikers, toegankelijkheid, devices) en testrapport | 16 | € 60,00 | € 960,00 |
+| Content uit het bronmateriaal invoeren, installatie-instructie | 6 | € 60,00 | € 360,00 |
+| Demonstratievideo en presentatie | 8 | € 60,00 | € 480,00 |
+| Projectmanagement en overleg | 8 | € 60,00 | € 480,00 |
+| **Subtotaal fictief** | **206** | | **€ 12.360,00** |
+| **Afgesproken donatie aan SOS Kinderdorpen \| Plastic Soup Foundation** | | | **Nader te bepalen** |
 
-| # | Onderdeel | Uren | Bedrag |
-|---|---|---:|---:|
-| 1 | Analyse, debriefing en afstemming met HUA | 8 | € 520,00 |
-| 2 | Technisch ontwerp en plan van aanpak | 12 | € 780,00 |
-| 3 | Vormgeving in huisstijl HUA, digibord-layout | 16 | € 1.040,00 |
-| 4 | Webapp kern: film, meelopende kaart, synchronisatie, hotspots, infopaneel | 40 | € 2.600,00 |
-| 5 | Filmstrook, intro, colofon, varen naar een punt | 16 | € 1.040,00 |
-| 6 | CMS: inlog en rollen, hotspots, route, media, instellingen | 36 | € 2.340,00 |
-| 7 | Extra's: NL/EN, attract-modus, geluid, speurtocht, toen-en-nu | 28 | € 1.820,00 |
-| 8 | Toegankelijkheid (WCAG 2.1 AA) en performance | 12 | € 780,00 |
-| 9 | Testen (functioneel, usability, toegankelijkheid, devices) en testrapport | 16 | € 1.040,00 |
-| 10 | Content invoeren (startset), installatie-instructie | 6 | € 390,00 |
-| 11 | Demonstratievideo en presentatie | 8 | € 520,00 |
-| 12 | Projectmanagement en overleg | 8 | € 520,00 |
-| | **Totaal** | **206** | **€ 13.390,00** |
-| | Btw 21% | | € 2.811,90 |
-| | **Totaal incl. btw** | | **€ 16.201,90** |
-
-### Optioneel (niet in de prijs)
-
-| Optie | Prijs |
-|---|---|
-| Hosting en domein, per jaar | vanaf € 120,00 excl. btw |
-| Onderhoud en support na oplevering, per uur | € 65,00 excl. btw |
-| Extra taal (vertaling aangeleverd door HUA), per taal | 6 uur, € 390,00 excl. btw |
-| Offline-modus met vooraf gecachte kaart (als er geen internet is in de zaal) | 6 uur, € 390,00 excl. btw |
+Alle genoemde bedragen zijn exclusief 21% btw.
 
 ## 3. Planning
 
 | Mijlpaal | Datum |
 |---|---|
 | Opdracht en vragen afgestemd | 13 november 2026 |
-| Werkende kern (film + kaart + hotspots), demo voor HUA | 20 november 2026 |
+| Werkende kern (film + kaart + hotspots) | 20 november 2026 |
 | Alle functies en CMS gereed | 27 november 2026 |
-| Testen afgerond, content ingevoerd | 3 december 2026 |
-| Oplevering en presentatie bij HUA | 7 december 2026, 10:00 |
+| Bronmateriaal ingevoerd, testen afgerond | 4 december 2026 |
+| Oplevering en presentatie bij HUA | woensdag 9 december 2026, 10:00 |
 
 ## 4. Voorwaarden
 
-1. Prijzen zijn in euro's en exclusief btw, tenzij anders vermeld.
-2. Het Utrechts Archief levert de film (bij voorkeur als MP4), het bronmateriaal, de teksten en eventuele vertalingen uiterlijk 27 november 2026 aan. Bij latere aanlevering wordt voorbeeldcontent opgeleverd die via het CMS te vervangen is.
-3. HUA zorgt voor de rechten op het aangeleverde beeld- en geluidsmateriaal.
-4. Meerwerk buiten deze offerte gebeurt alleen na schriftelijk akkoord, tegen het genoemde uurtarief.
-5. Na oplevering is er twee weken garantie op fouten die binnen deze opdracht vallen.
-6. De broncode wordt bij oplevering overgedragen; HUA mag de applicatie onbeperkt gebruiken binnen en buiten de tentoonstelling.
-7. Betaling: 30% bij akkoord, 70% bij oplevering, binnen 30 dagen na factuurdatum.
+- Deze offerte is gebaseerd op het uurtarief van **€ 60,- voor ontwerpen en codeerwerkzaamheden**.
+- Het Utrechts Archief levert de film, het bronmateriaal en de teksten aan en zorgt voor de rechten op het beeld- en geluidsmateriaal.
+- De broncode wordt bij oplevering overgedragen. HUA mag de applicatie gebruiken in de tentoonstelling.
+- Gelieve de donatie aan het goede doel voor deze opdracht over te maken binnen 2 weken na afronding van de opdracht.
 
-> Deze offerte is opgesteld als onderdeel van een schoolopdracht (Webdevelopment, module 6.1). Bedragen zijn realistisch begroot, maar worden niet gefactureerd.
+Vragen of opmerkingen? Neem gerust contact op. We kijken uit naar een fijne samenwerking!
 
-## 5. Akkoord
+Met vriendelijke groet,
 
-| Voor akkoord, Het Utrechts Archief | Voor akkoord, opdrachtnemer |
-|---|---|
-| Naam: | Naam: |
-| Datum: | Datum: |
-| Handtekening: | Handtekening: |
+Snelle Boot
