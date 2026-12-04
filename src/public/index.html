@@ -48,7 +48,7 @@
       <h2 id="film-label" class="sr-only" data-i18n="film">Film uit 1929</h2>
       <video id="video" playsinline muted loop preload="auto" aria-describedby="caption"></video>
       <div id="pins" class="pins"></div>
-      <button type="button" class="btn play" id="play-btn" aria-label="Pauzeer de film">❚❚</button>
+      <button type="button" class="btn play" id="play-btn" aria-label="Pauzeer de film"><span class="when-playing"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span><span class="when-paused"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span></button>
       <p id="caption" class="caption" aria-hidden="true"></p>
       <button type="button" class="frame-btn move" id="move-btn" aria-label="Verplaats de film">✥</button>
       <button type="button" class="frame-btn resize" id="resize-btn" aria-label="Maak de film groter of kleiner">⤡</button>
@@ -78,12 +78,12 @@
 
   <nav class="strip" id="strip" aria-labelledby="strip-label" tabindex="-1">
     <h2 id="strip-label" class="sr-only" data-i18n="places">Plekken langs de gracht</h2>
-    <button type="button" class="btn nav" id="prev-btn" aria-label="Vorige plek">◀</button>
+    <button type="button" class="btn nav" id="prev-btn" aria-label="Vorige plek"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 5v14L5 12z"/></svg></button>
     <div class="track" id="track">
       <div class="progress" id="progress"></div>
       <ol id="stops"></ol>
     </div>
-    <button type="button" class="btn nav" id="next-btn" aria-label="Volgende plek">▶</button>
+    <button type="button" class="btn nav" id="next-btn" aria-label="Volgende plek"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></button>
   </nav>
 
   <p id="live" class="sr-only" aria-live="polite"></p>

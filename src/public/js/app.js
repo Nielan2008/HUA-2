@@ -367,7 +367,7 @@ function leaveAttract() {
 }
 
 function updatePlayLabel() {
-  $('play-btn').textContent = video.paused ? '▶' : '❚❚';
+  $('play-btn').classList.toggle('paused', video.paused);
   $('play-btn').setAttribute('aria-label', t(video.paused ? 'play' : 'pause'));
 }
 

@@ -55,6 +55,13 @@ img { max-width: 100%; }
   cursor: pointer; touch-action: manipulation;
 }
 .btn:active { transform: scale(.97); }
+/* Iconen als SVG: altijd precies in het midden, los van het lettertype.
+   De driehoek staat een fractie naar de punt toe, zodat hij optisch gecentreerd is. */
+.btn:has(> .icon), .play { display: inline-grid; place-items: center; }
+.icon { display: block; width: 1.1em; height: 1.1em; fill: currentColor; }
+.play > span { display: grid; }
+.play .when-paused, .play.paused .when-playing { display: none; }
+.play.paused .when-paused { display: grid; }
 .btn.primary { color: var(--wit); background: var(--hua-rood); border-color: var(--hua-rood); }   /* zoals "Zoeken >" op de site */
 .btn[aria-pressed="false"] { opacity: .75; text-decoration: line-through; }
 .row { display: flex; gap: .6rem; flex-wrap: wrap; }
