@@ -1,6 +1,6 @@
 # Beveiliging CMS — Ontmoet de Oudegracht
 
-Versie 1.0 · 27 november 2026 · hoort bij het [technisch ontwerp](technisch-ontwerp.md) §8
+Versie 1.0 · 27 november 2026 · hoort bij het [technisch ontwerp](technisch-ontwerp.md) §10
 
 B12–B15 kwamen uit een tweede, automatische review van de eerste oplossingen.
 
