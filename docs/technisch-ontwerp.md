@@ -133,6 +133,7 @@ De briefing beschrijft een film met een kaart ernaast. Om op te vallen tussen de
 - De kaart vult het hele scherm, in warme 1929-tinten (sepia).
 - De film speelt in een groot rechthoekig scheepsraam in de verhouding van de film (4:3), in een vergulde schilderijlijst met kralenrand: de film hangt als een museumstuk aan de muur. De film is het belangrijkste onderdeel, dus het raam neemt ruim de helft van het scherm in en er valt niets van het beeld weg. (Een eerste versie had een rond raampje; dat was te klein en sneed de film af.)
 - Spoelen door de film: slepen in de film (naar rechts = terug, zoals bij foto's vegen), scrollen met de muis of de schuifbalk onderin de lijst. Een korte tik blijft een tik, zodat de punten in de film klikbaar blijven.
+- De bezoeker kan de film verplaatsen (slepen aan de lijst of de greep bovenin) en groter of kleiner maken (greep rechtsonder); beide ook met de pijltjestoetsen. Staat de film rechts, dan schuiven het infokaartje en de boot naar de andere kant. In de attract-modus gaat de film terug naar de standaardplek, zodat de volgende bezoeker opnieuw begint.
 - De kaart schuift onder het raampje door, zodat de boot steeds op dezelfde plek naast het raampje vaart, verbonden met een stippellijn. Zo voel je het meevaren in plaats van het op een kaartje te volgen.
 - Klikbare punten in de film blijven binnen het raam.
 - Een bezoeker die zelf over de kaart schuift, kan vrij rondkijken; de knop "Volg de boot" (of een tik op een plek) zet het meevaren weer aan. De attract-modus begint altijd weer met meevaren.

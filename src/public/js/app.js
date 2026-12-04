@@ -80,6 +80,8 @@ function render() {
   $('next-btn').setAttribute('aria-label', t('nextPlace'));
   $('compare-range').setAttribute('aria-label', t('compare'));
   scrub.setAttribute('aria-label', t('scrub'));
+  $('move-btn').setAttribute('aria-label', t('moveFilm'));
+  $('resize-btn').setAttribute('aria-label', t('resizeFilm'));
   updatePlayLabel();
 
   const s = content.settings;
@@ -233,7 +235,9 @@ function boatAnchor() {
   const portrait = m.clientHeight > m.clientWidth;
   return portrait
     ? { x: p.x + p.w / 2, y: Math.min(p.y + p.h + Math.max(60, m.clientHeight * 0.08), m.clientHeight * 0.7) }
-    : { x: Math.min(p.x + p.w + Math.max(70, m.clientWidth * 0.07), m.clientWidth * 0.8), y: p.y + p.h * 0.4 };
+    : p.x + p.w / 2 < m.clientWidth / 2
+      ? { x: Math.min(p.x + p.w + Math.max(70, m.clientWidth * 0.07), m.clientWidth * 0.8), y: p.y + p.h * 0.4 }
+      : { x: Math.max(p.x - Math.max(70, m.clientWidth * 0.07), m.clientWidth * 0.2), y: p.y + p.h * 0.4 };
 }
 
 /** Stippellijn van de rand van het raam naar de boot. */
@@ -340,6 +344,8 @@ function checkIdle() {
 
 async function enterAttract() {
   attract = true;
+  film.removeAttribute('style');   // volgende bezoeker begint met de film op de standaardplek
+  document.body.classList.remove('film-right');
   $('idle-warning').hidden = true;
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
   quiz.stop();
@@ -403,18 +409,46 @@ track.addEventListener('pointermove', e => { if (track.hasPointerCapture(e.point
 const film = document.querySelector('.film');
 const seekTo = s => { sail = null; video.currentTime = Math.max(0, Math.min(duration() - 0.1, s)); };
 scrub.addEventListener('input', () => seekTo((scrub.value / 1000) * duration()));
+// Lijst verplaatsen en groter/kleiner maken. Posities relatief aan het speelvlak.
+function placeFilm(x, y, w) {
+  const W = film.offsetParent.clientWidth, H = film.offsetParent.clientHeight, M = 24;   // M: ruimte voor de grepen
+  const maxW = Math.min(W - 2 * M, ((H - 2 * M) * 4) / 3);
+  w = Math.max(Math.min(260, maxW), Math.min(w, maxW));
+  Object.assign(film.style, { width: `${w}px`, transform: 'none' });
+  const left = Math.max(M, Math.min(W - film.offsetWidth - M, x));
+  film.style.left = `${left}px`;
+  film.style.top = `${Math.max(M, Math.min(H - film.offsetHeight - M, y))}px`;
+  // infokaartje naar de kant waar de film niet staat
+  document.body.classList.toggle('film-right', left + film.offsetWidth / 2 > W / 2);
+  updateTether();
+}
+function filmBox() {
+  const s = film.offsetParent.getBoundingClientRect(), r = film.getBoundingClientRect();
+  return { left: r.left - s.left, top: r.top - s.top, w: r.width };
+}
+
 let drag = null;
+const capture = e => { try { film.setPointerCapture(e.pointerId); } catch { /* pointer al weg */ } };
 film.addEventListener('pointerdown', e => {
+  const resize = e.target.id === 'resize-btn';
+  if (resize || e.target === film || e.target.id === 'move-btn') {   // e.target === film: de gouden lijst
+    e.preventDefault();
+    drag = { mode: resize ? 'resize' : 'move', x: e.clientX, y: e.clientY, ...filmBox() };
+    capture(e);
+    return;
+  }
   if (e.target.closest('button, input')) return;   // punten en knoppen blijven gewoon tikbaar
-  drag = { x: e.clientX, t: video.currentTime, playing: !video.paused, on: false };
+  drag = { mode: 'scrub', x: e.clientX, t: video.currentTime, playing: !video.paused, on: false };
 });
 film.addEventListener('pointermove', e => {
   if (!drag) return;
-  const dx = e.clientX - drag.x;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (drag.mode === 'move') return placeFilm(drag.left + dx, drag.top + dy, drag.w);
+  if (drag.mode === 'resize') return placeFilm(drag.left, drag.top, drag.w + Math.max(dx, (dy * 4) / 3));
   if (!drag.on) {
     if (Math.abs(dx) < 10) return;   // klein bewegen telt als tik
     drag.on = true;
-    film.setPointerCapture(e.pointerId);
+    capture(e);
     film.classList.add('scrubbing');
     video.pause();
   }
@@ -426,11 +460,29 @@ const endDrag = () => {
 };
 film.addEventListener('pointerup', endDrag);
 film.addEventListener('pointercancel', endDrag);
+// Toetsenbord: pijltjes op de grepen (zelfde functie zonder slepen)
+$('move-btn').addEventListener('keydown', e => {
+  const d = { ArrowLeft: [-30, 0], ArrowRight: [30, 0], ArrowUp: [0, -30], ArrowDown: [0, 30] }[e.key];
+  if (!d) return;
+  e.preventDefault();
+  const b = filmBox();
+  placeFilm(b.left + d[0], b.top + d[1], b.w);
+});
+$('resize-btn').addEventListener('keydown', e => {
+  const d = { ArrowUp: 40, ArrowRight: 40, ArrowDown: -40, ArrowLeft: -40 }[e.key];
+  if (!d) return;
+  e.preventDefault();
+  const b = filmBox();
+  placeFilm(b.left, b.top, b.w + d);
+});
 film.addEventListener('wheel', e => { e.preventDefault(); seekTo(video.currentTime + (e.deltaY || e.deltaX) / 50); }, { passive: false });
 
 $('quiz-btn').addEventListener('click', () => { $('info').hidden = true; quiz.start(); });
 // Paneelhoogte verandert de kaartgrootte; Leaflet moet dat weten.
-new ResizeObserver(() => { map.invalidate(); positionPins(); updateTether(); }).observe($('map'));
+new ResizeObserver(() => {
+  if (film.style.width) { const b = filmBox(); placeFilm(b.left, b.top, b.w); }   // verplaatste film binnen beeld houden
+  map.invalidate(); positionPins(); updateTether();
+}).observe($('map'));
 $('follow-btn').addEventListener('click', () => map.follow());
 $('sound-btn').addEventListener('click', () => {
   soundOn = !soundOn;

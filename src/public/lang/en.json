@@ -42,5 +42,7 @@
   "readMore": "read more",
   "follow": "Follow the boat",
   "archive": "From the archive",
-  "scrub": "Scrub through the film"
+  "scrub": "Scrub through the film",
+  "moveFilm": "Move the film (drag, or use the arrow keys)",
+  "resizeFilm": "Make the film bigger or smaller (drag, or use the arrow keys)"
 }

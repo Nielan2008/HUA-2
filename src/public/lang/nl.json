@@ -42,5 +42,7 @@
   "readMore": "lees meer",
   "follow": "Volg de boot",
   "archive": "Uit het archief",
-  "scrub": "Spoel door de film"
+  "scrub": "Spoel door de film",
+  "moveFilm": "Verplaats de film (sleep, of gebruik de pijltjestoetsen)",
+  "resizeFilm": "Maak de film groter of kleiner (sleep, of gebruik de pijltjestoetsen)"
 }
