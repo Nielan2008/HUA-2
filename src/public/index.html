@@ -36,6 +36,18 @@
   <main class="stage">
     <!-- Concept "patrijspoort": de kaart vult het scherm, de film speelt in een rond scheepsraampje
          en de kaart schuift eronder door alsof je meevaart. -->
+    <section class="film porthole" aria-labelledby="film-label">
+      <h2 id="film-label" class="sr-only" data-i18n="film">Film uit 1929</h2>
+      <p id="film-desc" class="sr-only" data-i18n="filmDesc">Stomme film uit 1929 zonder geluid, gefilmd vanaf een boot op de Oudegracht. In het kaartje staat bij elke plek wat je ziet.</p>
+      <video id="video" playsinline muted loop preload="auto" aria-describedby="film-desc caption"></video>
+      <div id="pins" class="pins"></div>
+      <button type="button" class="btn play" id="play-btn" aria-label="Pauzeer de film"><span class="when-playing"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span><span class="when-paused"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span></button>
+      <p id="caption" class="caption" aria-hidden="true"></p>
+      <button type="button" class="frame-btn move" id="move-btn" aria-label="Verplaats de film">✥</button>
+      <button type="button" class="frame-btn resize" id="resize-btn" aria-label="Maak de film groter of kleiner">⤡</button>
+      <input type="range" id="scrub" class="scrub" min="0" max="1000" step="1" value="0" aria-label="Spoel door de film">
+    </section>
+
     <section class="mapwrap" aria-labelledby="map-label">
       <h2 id="map-label" class="sr-only" data-i18n="map">Kaart van de vaartocht</h2>
       <div id="map"></div>
@@ -44,16 +56,6 @@
 
     <div id="tether" class="tether" aria-hidden="true"></div>
 
-    <section class="film porthole" aria-labelledby="film-label">
-      <h2 id="film-label" class="sr-only" data-i18n="film">Film uit 1929</h2>
-      <video id="video" playsinline muted loop preload="auto" aria-describedby="caption"></video>
-      <div id="pins" class="pins"></div>
-      <button type="button" class="btn play" id="play-btn" aria-label="Pauzeer de film"><span class="when-playing"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span><span class="when-paused"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span></button>
-      <p id="caption" class="caption" aria-hidden="true"></p>
-      <button type="button" class="frame-btn move" id="move-btn" aria-label="Verplaats de film">✥</button>
-      <button type="button" class="frame-btn resize" id="resize-btn" aria-label="Maak de film groter of kleiner">⤡</button>
-      <input type="range" id="scrub" class="scrub" min="0" max="1000" step="1" value="0" aria-label="Spoel door de film">
-    </section>
 
     <article id="info" class="panel" aria-labelledby="info-title">
       <img id="info-img" class="info-img" alt="" hidden>

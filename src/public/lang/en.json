@@ -43,6 +43,8 @@
   "follow": "Follow the boat",
   "archive": "From the archive",
   "scrub": "Scrub through the film",
+  "filmDesc": "Silent film from 1929 without sound, filmed from a boat on the Oudegracht. The card describes what you see at each place.",
+  "mapLabel": "Map of the boat trip. Move the map with the arrow keys.",
   "moveFilm": "Move the film (drag, or use the arrow keys)",
   "resizeFilm": "Make the film bigger or smaller (drag, or use the arrow keys)"
 }

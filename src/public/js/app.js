@@ -31,6 +31,7 @@ const scrub = $('scrub');
 const duration = () => video.duration || content?.route.at(-1)?.[0] || 1;
 
 const nr = h => content.hotspots.indexOf(h) + 1;
+$('map').setAttribute('role', 'group');
 const map = createMap($('map'), {
   onSelect: goTo,
   label: h => t('goTo', { n: nr(h), title: h.title }),
@@ -79,6 +80,7 @@ function render() {
   $('prev-btn').setAttribute('aria-label', t('prev'));
   $('next-btn').setAttribute('aria-label', t('nextPlace'));
   $('compare-range').setAttribute('aria-label', t('compare'));
+  $('map').setAttribute('aria-label', t('mapLabel'));   // Leaflet maakt de kaart focusbaar (pijltjes = schuiven) maar geeft geen naam
   scrub.setAttribute('aria-label', t('scrub'));
   $('move-btn').setAttribute('aria-label', t('moveFilm'));
   $('resize-btn').setAttribute('aria-label', t('resizeFilm'));

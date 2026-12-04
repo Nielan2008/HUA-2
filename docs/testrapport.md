@@ -97,6 +97,11 @@ Uitgevoerd met `bash tests/security.sh` (58 aanvallen, alle geslaagd op 4 decemb
 | Lighthouse CMS-login | Toegankelijkheid en Best practices 100; SEO 54 is bewust (`noindex`) |
 | Film verplaatsen, groter maken, spoelen, punt in de film, taal, speurtocht | Werkt; geen consolefouten |
 | Telefoon 390×844 | Geen horizontaal scrollen; grepen verborgen (film is al schermbreed) |
+| Afbeeldingen: alt-tekst | 37 afbeeldingen, alle met `alt`; leeg alleen bij kaarttegels (decoratief) en het logo in een knop met naam; archieffoto's met beschrijving in NL en EN |
+| Knoppen en velden met een naam (schermlezer) | Alle zichtbare knoppen, links en velden hebben een naam |
+| Toetsenbord: 27 keer Tab vanaf de start | Volgorde: overslaan-link, kopbalk, film (afspelen, verplaatsen, groter, spoelen), kaart, plekken, strook; overal een zichtbare focusrand, niets buiten beeld |
+| Intro met het toetsenbord | Focus staat op "Start de vaartocht", Enter sluit de intro |
+| Doven: geen informatie alleen via geluid | Geluid is alleen sfeer (water); alles wat je hoort of ziet staat ook als tekst |
 
 ## 4c. Snelheid (Lighthouse / Chrome Performance)
 
@@ -146,5 +151,8 @@ Niet op te lossen in deze app: de kaarttegels van OpenStreetMap (PNG, cache bepa
 | Pagina zoomde per ongeluk bij dubbeltik/knijpen op touch | Standaard browsergedrag | `touch-action: pan-x pan-y`; kaart houdt eigen zoom |
 | Voorgelezen knopnaam bevatte niet de zichtbare tekst (WCAG 2.5.3, spraakbediening) | `aria-label` week af van de zichtbare tekst | Zichtbare tekst + verborgen actie ("…, vaar erheen"); axe/Lighthouse zonder fouten |
 | Op een laptop met muis oogde de app nog steeds ingezoomd | Alle maten waren afgestemd op vingers op een digibord | Met muis/touchpad (`pointer: fine`) compactere maten; met touch blijven de grote aanraakdoelen |
+| Kaart kreeg focus zonder naam; schermlezer las "12345678+−…" voor | Leaflet maakt de kaart focusbaar (pijltjes = schuiven) zonder label | `role="group"` + naam "Kaart van de vaartocht. Verschuif de kaart met de pijltjestoetsen." (NL/EN) |
+| Met Tab kwam je eerst langs de kaart, pas daarna bij de film | Kaart stond eerder in de HTML dan de film | Film eerst in de HTML; layout is absoluut gepositioneerd, dus niets verschuift |
+| Stomme film zonder tekstalternatief (WCAG 1.2.1) | Alleen de plaatsnaam was gekoppeld | Verborgen beschrijving gekoppeld met `aria-describedby`: stomme film uit 1929, het kaartje beschrijft wat je ziet |
 | Op een telefoon stak de greep voor het formaat buiten beeld | Grepen ook op smalle schermen | Grepen en verplaatsen uit op schermen tot 600px |
 | Kaarttegels toonden "Access blocked" van OpenStreetMap | De nieuwe header `Referrer-Policy: same-origin` stuurde geen Referer mee; OSM eist die | Alleen de kaarttegels sturen het domein mee (`strict-origin-when-cross-origin`); de rest blijft `same-origin` |

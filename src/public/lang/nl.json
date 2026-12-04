@@ -43,6 +43,8 @@
   "follow": "Volg de boot",
   "archive": "Uit het archief",
   "scrub": "Spoel door de film",
+  "filmDesc": "Stomme film uit 1929 zonder geluid, gefilmd vanaf een boot op de Oudegracht. In het kaartje staat bij elke plek wat je ziet.",
+  "mapLabel": "Kaart van de vaartocht. Verschuif de kaart met de pijltjestoetsen.",
   "moveFilm": "Verplaats de film (sleep, of gebruik de pijltjestoetsen)",
   "resizeFilm": "Maak de film groter of kleiner (sleep, of gebruik de pijltjestoetsen)"
 }
