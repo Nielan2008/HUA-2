@@ -16,6 +16,8 @@ De volledige geschiedenis staat in de commits (`git log`). Hier de hoofdlijnen p
 | 2 dec 2026 | Strook onderin | Knoppen en voortgangsbal op de vaarlijn uitgelijnd |
 | 4 dec 2026 | Bronmateriaal HUA ingevoerd | 8 echte plekken met teksten van HUA (NL + vertaling EN), 22 archieffoto's uit de beeldbank (verkleind, met catalogusnummer en fotograaf), vaarroute langs de echte bruggen (OpenStreetMap). Archieffoto in het infokaartje en een veegbare galerij bij "Lees meer". Speurtocht aangepast aan de nieuwe teksten |
 | 4 dec 2026 | Documenten | Offerte volgens GLU-format (fictief, € 60/uur, donatie aan goed doel, ook als Word); gebruikerstest-protocol; presentatiedatum gecorrigeerd naar 9 december |
+| 4 dec 2026 | Presentatie en video | Presentatie van 12 dia's met sprekersnotities (`docs/presentatie/`, PowerPoint + PDF); draaiboek voor de demonstratievideo (`docs/demonstratievideo.md`) |
+| 4 dec 2026 | Toegankelijkheid hertest | Alt-teksten en namen gecontroleerd, Tab-volgorde getest; film eerst in de tabvolgorde, kaart met naam, tekstalternatief voor de stomme film |
 | 4 dec 2026 | Huisstijl volgens de website | CSS van hetutrechtsarchief.nl geanalyseerd: rood `#d72f19`, groen `#247065`, `#333`, `#f6f6f6`, rechte hoeken, Akzidenz-Grotesk Next, logo op een rood blok. App en CMS omgezet (eerst de kleuren uit de manual: paars en groenbeige) |
 | 4 dec 2026 | Film verplaatsen en groter maken | Slepen aan de lijst, grepen voor verplaatsen en formaat (ook met pijltjestoetsen); infokaartje en boot wijken uit; reset in de attract-modus |
 | 4 dec 2026 | Schilderijlijst en spoelen | Film in een vergulde schilderijlijst; terugspoelen door te slepen of te scrollen in de film, of met een schuifbalk |
@@ -29,4 +31,4 @@ AI (Claude) is gebruikt bij het schrijven van code en documentatie, zoals toeges
 
 - Echte film invoeren zodra die binnen is; daarna filmtijden en punten in de film per plek bijstellen in het CMS.
 - Usability-test met een gezin, NVDA-test, test op het digibord.
-- Demonstratievideo en eindpresentatie (9 december).
+- Demonstratievideo opnemen volgens het draaiboek en de link invullen; presentatie oefenen (9 december).

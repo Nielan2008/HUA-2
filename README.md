@@ -8,7 +8,7 @@ Interactieve webapplicatie + CMS voor de tentoonstelling *Ontmoet de Oudegracht*
 ## Structuur
 
 ```
-docs/            debriefing, technisch ontwerp, plan van aanpak, offerte (md + docx), testrapport, gebruikerstest, logboek
+docs/            debriefing, technisch ontwerp, plan van aanpak, offerte (md + docx), testrapport, gebruikerstest, logboek, demonstratievideo, presentatie/
 src/public/      webapplicatie voor het digibord (HTML/CSS/JS, Leaflet lokaal)
 src/api/         content.php: alle content in één JSON-call
 src/admin/       CMS voor medewerkers (PHP)
@@ -82,5 +82,7 @@ Het volledige testrapport staat in [docs/testrapport.md](docs/testrapport.md).
 - [Planning](docs/planning.md)
 - [Testrapport](docs/testrapport.md)
 - [Gebruikerstest](docs/gebruikerstest.md)
+- [Demonstratievideo](docs/demonstratievideo.md): link en draaiboek
+- [Presentatie](docs/presentatie/ontmoet-de-oudegracht.pdf) (ook als [PowerPoint](docs/presentatie/ontmoet-de-oudegracht.pptx))
 - [Logboek](docs/logboek.md)
 - [Beveiliging](docs/beveiliging.md)
