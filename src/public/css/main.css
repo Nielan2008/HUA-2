@@ -87,49 +87,57 @@ img { max-width: 100%; }
    Maat via container query units (cqw/cqh = breedte/hoogte van het speelvlak), met vw/vh als terugval. */
 .stage { container-type: size; }
 .porthole {
-  --ring: clamp(10px, 1.6vmin, 22px);
+  --ring: clamp(16px, 2.6vmin, 36px);   /* breedte van de lijst */
   position: absolute; z-index: 800;
   left: clamp(.75rem, 2.5vw, 2.5rem); top: 50%; transform: translateY(-50%);
   width: min(56vw, 66vh);
   width: min(60cqw, calc(86cqh * 4 / 3));
   aspect-ratio: 4 / 3;
-  border-radius: calc(var(--ring) * 2.2); background: #000;
-  border: var(--ring) solid var(--hua-paars);
+  background: #000;
+  /* Vergulde lijst: elke kant een eigen tint, zodat de hoeken in verstek lijken (licht van linksboven) */
+  border: var(--ring) solid; border-color: #e6c665 #9c7712 #6f530a #c9a23a;
+  touch-action: none;   /* slepen in de film = spoelen */
   box-shadow:
-    0 0 0 3px var(--hua-groenbeige),
-    0 0 0 8px var(--hua-paars),
-    0 22px 60px rgba(1, 0, 68, .5);
+    0 0 0 2px #3d2c03,                  /* buitenrand */
+    0 0 0 6px #d4b04a, 0 0 0 8px #3d2c03, /* extra profiellijst */
+    0 24px 60px rgba(1, 0, 68, .55);
 }
-.porthole video {
-  display: block; width: 100%; height: 100%; object-fit: cover;
-  border-radius: calc(var(--ring) * 1.2);
-}
-/* Klinknagels: een rij gouden stippen in de rand */
+.porthole video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Kralenrand: een rij gouden bolletjes midden op de lijst */
 .porthole::before {
-  content: ""; position: absolute; inset: calc(var(--ring) * -1); padding: var(--ring);
-  border-radius: inherit; pointer-events: none;
-  --rivet: radial-gradient(circle, var(--hua-groenbeige) 0 calc(var(--ring) * .2), transparent calc(var(--ring) * .25));
-  background:   /* boven- en onderrand: rij; linker- en rechterrand: kolom */
-    var(--rivet) top left / calc(var(--ring) * 2.5) var(--ring) repeat-x,
-    var(--rivet) bottom left / calc(var(--ring) * 2.5) var(--ring) repeat-x,
-    var(--rivet) top left / var(--ring) calc(var(--ring) * 2.5) repeat-y,
-    var(--rivet) top right / var(--ring) calc(var(--ring) * 2.5) repeat-y;
+  /* strook van --bead dik, precies midden op de lijst */
+  --bead-size: calc(var(--ring) * .42);
+  content: ""; position: absolute; inset: calc(var(--ring) * -.71); padding: var(--bead-size);
+  pointer-events: none;
+  --bead: radial-gradient(circle at 40% 35%, #fff3c4 0 10%, #e9c75e 25%, #7a5a0c 55%, transparent 60%);
+  background:
+    var(--bead) top left / var(--bead-size) var(--bead-size) repeat-x,
+    var(--bead) bottom left / var(--bead-size) var(--bead-size) repeat-x,
+    var(--bead) top left / var(--bead-size) var(--bead-size) repeat-y,
+    var(--bead) top right / var(--bead-size) var(--bead-size) repeat-y;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
           mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
-.porthole::after {   /* glans op het glas */
-  content: ""; position: absolute; inset: 0; border-radius: calc(var(--ring) * 1.2); pointer-events: none;
-  background: linear-gradient(155deg, rgba(255, 255, 255, .12), transparent 35%);
-  box-shadow: inset 0 0 30px rgba(0, 0, 0, .45);
+.porthole::after {   /* binnenlijst (gouden lip) en schaduw op het doek */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 0 3px #f2d98a, inset 0 0 0 5px #3d2c03, inset 0 0 28px rgba(0, 0, 0, .55);
 }
+.porthole.scrubbing { cursor: grabbing; }
+/* Schuifbalk om door de film te spoelen */
+.scrub {
+  position: absolute; z-index: 2; left: 1rem; right: 1rem; bottom: .5rem;
+  height: var(--touch); margin: 0; accent-color: var(--hua-groenbeige); cursor: pointer; touch-action: none;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .8));
+}
+body.attract-on .scrub { visibility: hidden; }
 .play {
   position: absolute; z-index: 2; left: .8rem; top: .8rem;
   border-radius: 50%; padding: 0; font-size: 1.1em;
   background: rgba(255, 255, 255, .92); border-color: var(--hua-paars);
 }
 .caption {
-  position: absolute; z-index: 2; left: 50%; bottom: 1rem; transform: translateX(-50%);
+  position: absolute; z-index: 2; left: 50%; bottom: calc(var(--touch) + .75rem); transform: translateX(-50%);
   margin: 0; padding: .3em .9em; max-width: 90%; white-space: nowrap;
   font-size: 1.5em; font-weight: 700; text-align: center;
   color: var(--wit); background: rgba(1, 0, 68, .88); border-radius: 999px;

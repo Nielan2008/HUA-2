@@ -27,6 +27,7 @@ let lastMapTime = -1;
 let wantedLang = 'nl';  // taal die geladen moet worden, ook na een mislukte poging
 
 const t = (key, vars = {}) => (strings[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+const scrub = $('scrub');
 const duration = () => video.duration || content?.route.at(-1)?.[0] || 1;
 
 const nr = h => content.hotspots.indexOf(h) + 1;
@@ -78,6 +79,7 @@ function render() {
   $('prev-btn').setAttribute('aria-label', t('prev'));
   $('next-btn').setAttribute('aria-label', t('nextPlace'));
   $('compare-range').setAttribute('aria-label', t('compare'));
+  scrub.setAttribute('aria-label', t('scrub'));
   updatePlayLabel();
 
   const s = content.settings;
@@ -138,6 +140,7 @@ function tick(now) {
       updateTether();
     }
     $('progress').style.width = `${Math.min(100, (time / duration()) * 100)}%`;
+    if (!scrub.matches(':active')) scrub.value = Math.round((video.currentTime / duration()) * 1000);
     const h = activeHotspot(content.hotspots, video.currentTime);
     if (h !== active) setActive(h);
   }
@@ -395,6 +398,35 @@ track.addEventListener('pointerdown', e => {
   seekToFraction(e.clientX);
 });
 track.addEventListener('pointermove', e => { if (track.hasPointerCapture(e.pointerId)) seekToFraction(e.clientX); });
+
+// Spoelen in de film: schuifbalk, slepen (veeg naar rechts = terug, zoals bij foto's) of scrollen
+const film = document.querySelector('.film');
+const seekTo = s => { sail = null; video.currentTime = Math.max(0, Math.min(duration() - 0.1, s)); };
+scrub.addEventListener('input', () => seekTo((scrub.value / 1000) * duration()));
+let drag = null;
+film.addEventListener('pointerdown', e => {
+  if (e.target.closest('button, input')) return;   // punten en knoppen blijven gewoon tikbaar
+  drag = { x: e.clientX, t: video.currentTime, playing: !video.paused, on: false };
+});
+film.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x;
+  if (!drag.on) {
+    if (Math.abs(dx) < 10) return;   // klein bewegen telt als tik
+    drag.on = true;
+    film.setPointerCapture(e.pointerId);
+    film.classList.add('scrubbing');
+    video.pause();
+  }
+  seekTo(drag.t - (dx / film.clientWidth) * Math.min(duration(), 60));   // hele breedte = max. 1 minuut film
+});
+const endDrag = () => {
+  if (drag?.on) { film.classList.remove('scrubbing'); if (drag.playing) video.play().catch(() => {}); }
+  drag = null;
+};
+film.addEventListener('pointerup', endDrag);
+film.addEventListener('pointercancel', endDrag);
+film.addEventListener('wheel', e => { e.preventDefault(); seekTo(video.currentTime + (e.deltaY || e.deltaX) / 50); }, { passive: false });
 
 $('quiz-btn').addEventListener('click', () => { $('info').hidden = true; quiz.start(); });
 // Paneelhoogte verandert de kaartgrootte; Leaflet moet dat weten.
