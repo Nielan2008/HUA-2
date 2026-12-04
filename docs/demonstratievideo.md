@@ -1,6 +1,6 @@
 # Demonstratievideo — Ontmoet de Oudegracht
 
-**Link naar de video:** _nog in te vullen na het uploaden_ (YouTube "niet vermeld", OneDrive of Google Drive)
+**Link naar de video:** <https://youtu.be/E-Oydb4qvAI>
 
 > Het videobestand staat niet in git: GitHub weigert bestanden boven 100 MB, en een schermopname wordt al snel groter. Daarom staat hier de link.
 

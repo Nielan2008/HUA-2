@@ -82,7 +82,7 @@ Het volledige testrapport staat in [docs/testrapport.md](docs/testrapport.md).
 - [Planning](docs/planning.md)
 - [Testrapport](docs/testrapport.md)
 - [Gebruikerstest](docs/gebruikerstest.md)
-- [Demonstratievideo](docs/demonstratievideo.md): link en draaiboek
+- **Demonstratievideo:** <https://youtu.be/E-Oydb4qvAI> ([draaiboek](docs/demonstratievideo.md))
 - [Presentatie](docs/presentatie/ontmoet-de-oudegracht.pdf) (ook als [PowerPoint](docs/presentatie/ontmoet-de-oudegracht.pptx))
 - [Logboek](docs/logboek.md)
 - [Beveiliging](docs/beveiliging.md)
