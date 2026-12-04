@@ -5,3 +5,12 @@ DirectoryIndex index.php index.html
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json image/svg+xml
 </IfModule>
+
+# Alleen de methodes die de site gebruikt. TRACE (Cross-Site Tracing) en andere worden geweigerd.
+<If "%{REQUEST_METHOD} !~ /^(GET|HEAD|POST)$/">
+  Require all denied
+</If>
+# Geen PHP-versie in de antwoorden (Apache-versie: ServerTokens Prod in httpd.conf, zie README)
+<IfModule mod_headers.c>
+  Header always unset X-Powered-By
+</IfModule>

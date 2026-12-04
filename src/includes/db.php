@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 // Nooit foutdetails (paden, SQL) aan bezoekers tonen; wel loggen voor de beheerder.
 ini_set('display_errors', '0');
+header_remove('X-Powered-By');   // geen PHP-versie prijsgeven aan aanvallers
 ini_set('log_errors', '1');
 set_exception_handler(function (Throwable $e): void {
     error_log('HUA: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());

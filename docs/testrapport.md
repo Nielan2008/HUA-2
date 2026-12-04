@@ -87,6 +87,7 @@ Uitgevoerd met `bash tests/security.sh` (58 aanvallen, alle geslaagd op 4 decemb
 |---|---|
 | Unittest route, TOTP-vectoren, PHP-lint van alle bestanden, JS-syntax, taalbestanden | Geslaagd |
 | 58 aanvallen (`tests/security.sh`) | 58/58 geslaagd |
+| 45 extra aanvallen (`tests/aanvallen-extra.sh`): XSS via URL en CMS, PHP/SVG/HTML-uploads, JPEG met PHP erin, path traversal, rechten van de redacteur, sessies, wachtwoord vergeten, rommel-invoer, serverheaders | 45/45 geslaagd (na het verwijderen van `X-Powered-By` en het weigeren van onnodige HTTP-methodes, zie beveiliging B18–B19) |
 | Stored XSS: `<img onerror>`, `<script>` en `<svg onload>` in titel, korte tekst, alt-tekst, bronvermelding en introtitel | Alles als tekst getoond, niets uitgevoerd (app gebruikt alleen `textContent`, CMS `e()`) |
 | API met rare invoer (`lang=xx`, SQL in `lang`, `lang[]=`, `<script>`) | Altijd 200 met NL-content; geen fouten of details |
 | Gevoelige bestanden (`config.php`, `.sql`, `.git`, `tests/`, `tools/`, `mail.log`, mappen) | 403/404 |

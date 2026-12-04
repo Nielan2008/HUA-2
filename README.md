@@ -48,7 +48,7 @@ De film in `src/uploads/film-1929.mp4` is een **voorbeeldfilm** tot HUA de echte
 
 ## Op een echte server
 
-1. Laat de document root naar `src/` wijzen (dan staan `docs/`, `tests/`, `tools/` en `.git` niet online) en gebruik HTTPS.
+1. Laat de document root naar `src/` wijzen (dan staan `docs/`, `tests/`, `tools/` en `.git` niet online) en gebruik HTTPS. Zet in `httpd.conf`: `ServerTokens Prod`, `ServerSignature Off` en `TraceEnable Off`, zodat de server geen versies prijsgeeft en TRACE weigert.
 2. Maak een eigen databasegebruiker met alleen de rechten die de app nodig heeft, niet `root`:
    ```sql
    CREATE USER 'oudegracht'@'localhost' IDENTIFIED BY '<lang willekeurig wachtwoord>';
@@ -68,7 +68,8 @@ Al een database met content? Gebruik dan `src/database/migratie-beveiliging.sql`
 ```
 node tests/route.test.mjs       # koppeling film en kaart
 php tests/totp.test.php         # 2FA-codes (RFC 6238)
-bash tests/security.sh          # 55 aanvallen op het CMS (alleen op een testdatabase)
+bash tests/security.sh          # 58 aanvallen op het CMS (alleen op een testdatabase)
+bash tests/aanvallen-extra.sh   # 45 extra aanvallen: XSS, uploads, traversal, rechten (alleen op een testdatabase)
 ```
 
 Het volledige testrapport staat in [docs/testrapport.md](docs/testrapport.md).
