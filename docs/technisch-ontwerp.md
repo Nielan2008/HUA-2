@@ -144,19 +144,23 @@ De briefing beschrijft een film met een kaart ernaast. Om op te vallen tussen de
 
 Alle eisen uit de briefing blijven gelden: de kaart loopt live mee (M2), punten aantikken laat de film varen (M4), en alles is met touch te bedienen (M5).
 
-| Token | Waarde | Gebruik |
-|---|---|---|
-| `--hua-paars` | `#010044` | Hoofdkleur: kopbalk, tekst op licht, knoppen |
-| `--hua-groenbeige` | `#B2910A` | Accent: hotspotmarkers, voortgangsbalk, decoratieve vlakken |
-| `--hua-rood` | `#EE2D27` | Alleen voor de actieve hotspot of foutmeldingen, spaarzaam |
-| `--hua-groen` | `#008899` | Secundair accent (kaartroute) |
-| `--wit` | `#FFFFFF` | Achtergrond van panelen |
+**Huisstijl volgens de website.** De briefing vraagt: "neem kleuren, lettertype, logo en stijlkenmerken over van hetutrechtsarchief.nl en bestudeer de css". Op 4 december 2026 is de CSS van de site (`app-1504c7bd.css`) geanalyseerd. De site gebruikt andere kleuren dan de huisstijlmanual (paars `#010044` en groenbeige `#B2910A`). De opdracht noemt de website als uitgangspunt, dus app en CMS volgen nu de site.
 
-**Contrastcontrole:** paars op wit ≈ 18:1 (prima). Groenbeige op wit ≈ 3,0:1, dus **niet geschikt voor lopende tekst** (minimaal 4,5:1). Alleen voor grote elementen en UI-onderdelen (minimaal 3:1) of met paarse tekst erop.
+| Token | Waarde | Op de site | Gebruik in de app |
+|---|---|---|---|
+| `--hua-rood` | `#d72f19` | logo, knop "Zoeken", rode blokken (93× in de CSS) | primaire knoppen, logoblok, markers, schuine streepjes, gevaren route |
+| `--hua-groen` | `#247065` | groene titelbalken en nieuwskaarten (69×) | infokaartje, label van het punt in de film, actieve plek, boot, CMS-kopbalk |
+| `--hua-groen-2` | `#288074` | tweede groentint (38×) | strepen in de voortgangsbalk |
+| `--hua-blauw` | `#455cc7` | accentblauw (55×) | focusrand voor het toetsenbord |
+| `--tekst` | `#333` | lopende tekst (56×) | tekst |
+| `--licht` | `#f6f6f6` | lichtgrijze achtergrond | achtergrond |
+| `--rand` | `#e1e1e1` | randen | onderrand kopbalk |
 
-**Typografie:** de huisstijlmanual noemt Berthold Akzidenz Grotesk, met Arial/Helvetica als alternatief. Webgebruik van Akzidenz vraagt een licentie (vraag 13 in de debriefing); tot die tijd: `font-family: "Akzidenz-Grotesk", Arial, Helvetica, sans-serif`. Eerst nog de CSS van hetutrechtsarchief.nl controleren op het huidige webfont.
+**Contrast (WCAG 2.1 AA):** wit op rood 4,9:1, wit op groen 5,9:1, `#333` op wit 12,6:1. Alles minimaal 4,5:1. Lighthouse toegankelijkheid: 100.
 
-**Stijlkenmerken:** de schuine streepjes `/ / /` en gekleurde vlakken uit de manual als decoratie, bijvoorbeeld als scheiding in panelen en in het intro-venster.
+**Typografie:** de site laadt `akzidenz-grotesk-next` via Adobe Fonts. Die licentie hoort bij het domein van HUA, dus de app vraagt hetzelfde lettertype op en valt terug op Arial/Helvetica: `font-family: "akzidenz-grotesk-next", "Akzidenz-Grotesk", Arial, Helvetica, sans-serif`. Op de computers van HUA, waar het lettertype al staat, verschijnt Akzidenz.
+
+**Stijlkenmerken overgenomen van de site:** rechte hoeken (de site gebruikt `border-radius: 0`); een witte kopbalk met navigatie met `›`; "English" cursief; het logo als witte woordmerk op een rood blok (`logo-default.svg` van de site); groene blokken met witte tekst over een foto, zoals de nieuwskaarten; rode knoppen. De schuine streepjes `/ / /` uit het logo komen terug als decoratie. Alleen de vergulde lijst om de film wijkt bewust af: de film hangt als een museumstuk aan de muur.
 
 **Schaal voor het digibord:** basis-lettergrootte met `clamp()` (ongeveer 24–28 px op het bord), aanraakdoelen minimaal 64 × 64 px (ruim boven de WCAG-eis van 24 px), belangrijke bediening in de onderste twee derde van het scherm zodat kinderen erbij kunnen.
 

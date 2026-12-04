@@ -120,7 +120,7 @@ Niet op te lossen in deze app: de kaarttegels van OpenStreetMap (PNG, cache bepa
 | Lighthouse Accessibility, CMS (hotspot bewerken) | 100 |
 | Toetsenbord: alle knoppen, kaartmarkers (Enter) en strook bereikbaar, zichtbare focusrand | Geslaagd |
 | Schermlezerstructuur (a11y-tree): koppen, landmarks, knoplabels "Vaar naar …", live-regio | Geslaagd |
-| Contrast: paars op wit 18:1; paars op groenbeige 6,4:1; groenbeige niet voor tekst | Geslaagd |
+| Contrast (kleuren van de website): wit op rood `#d72f19` 4,9:1; wit op groen `#247065` 5,9:1; `#333` op wit 12,6:1 | Geslaagd |
 | Aanraakdoelen ≥ 64×64 px in de app | Geslaagd |
 | `prefers-reduced-motion`: geen animaties, boot springt direct | Geslaagd (code) |
 | Formulieren CMS: labels, `aria-invalid`, `aria-describedby` op fouten | Geslaagd |

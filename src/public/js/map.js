@@ -16,8 +16,8 @@ export function createMap(el, { onSelect, label, onFollowChange }) {
   }).addTo(map);
   let imageLayer = null;
 
-  const routeLine = L.polyline([], { color: '#008899', weight: 6, opacity: 0.6, dashArray: '2 10' }).addTo(map);
-  const trail = L.polyline([], { color: '#010044', weight: 7 }).addTo(map);
+  const routeLine = L.polyline([], { color: '#247065', weight: 6, opacity: 0.6, dashArray: '2 10' }).addTo(map);
+  const trail = L.polyline([], { color: '#d72f19', weight: 7 }).addTo(map);
   const boat = L.marker([52.094, 5.117], {
     icon: L.divIcon({ className: 'boat-icon', iconSize: [34, 34] }),
     interactive: false, keyboard: false, zIndexOffset: 1000,

@@ -18,8 +18,8 @@ if (mapEl && window.L) {
     maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(map);
   if (route.length) {
-    const line = L.polyline(route, { color: '#008899', weight: 5 }).addTo(map);
-    route.forEach(p => L.circleMarker(p, { radius: 5, color: '#010044' }).addTo(map));
+    const line = L.polyline(route, { color: '#247065', weight: 5 }).addTo(map);
+    route.forEach(p => L.circleMarker(p, { radius: 5, color: '#d72f19' }).addTo(map));
     map.fitBounds(line.getBounds(), { padding: [30, 30] });
   }
   let marker = null;
@@ -99,7 +99,7 @@ if (bgEl && window.L) {
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(map);
   const route = JSON.parse(bgEl.dataset.route || '[]').map(p => [Number(p[1]), Number(p[2])]);
-  const line = route.length ? L.polyline(route, { color: '#008899', weight: 5 }).addTo(map) : null;
+  const line = route.length ? L.polyline(route, { color: '#247065', weight: 5 }).addTo(map) : null;
   const input = document.getElementById('map_bounds');
   const opacity = document.getElementById('bg-opacity');
   const corner = L.divIcon({ className: 'bg-corner', iconSize: [28, 28] });

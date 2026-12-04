@@ -104,7 +104,7 @@ function page_header(string $title, ?array $user): void
 <body>
   <a class="skip" href="#main">Naar de inhoud</a>
   <header class="top">
-    <img src="../public/img/logo-hua.svg" alt="Het Utrechts Archief" width="48" height="48">
+    <img src="../public/img/logo-het-utrechts-archief.svg" alt="Het Utrechts Archief" width="48" height="48">
     <p class="app">CMS Ontmoet de Oudegracht</p>
     <?php if ($user): ?>
       <nav aria-label="Hoofdmenu">
